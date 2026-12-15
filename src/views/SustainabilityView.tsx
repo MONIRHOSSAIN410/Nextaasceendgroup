@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Leaf, Sun, Trees, ShieldCheck, HeartHandshake, CheckCircle2, Award, ArrowRight } from 'lucide-react';
 import { PageView } from '../types';
 
@@ -23,22 +23,21 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({
     <div className="pb-16 space-y-16">
       
       {/* 1. Header Banner */}
-      <section className="relative pt-28 pb-16 bg-neutral-900 text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      <section className="relative grid min-h-[60svh] place-items-center overflow-hidden bg-neutral-900 py-24 text-white lg:min-h-svh">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 [clip-path:inset(0)]">
           <img
-            src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80"
-            alt="Sustainability"
-            className="w-full h-full object-cover opacity-25"
+            src="/assets/images/sustainability-environment-hero.webp"
+            alt=""
+            fetchPriority="high"
+            className="fixed inset-0 h-svh w-full object-cover object-center motion-reduce:absolute motion-reduce:h-full"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent" />
+          <div className="absolute inset-0 bg-neutral-950/45" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3">
-         
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
-            Sustainability & Environmental 
+          <h1 className="text-[2.125rem] sm:text-[3.25rem] lg:text-6xl font-semibold font-heading text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.95),0_5px_18px_rgba(0,0,0,0.75)]">
+            Sustainability &amp; Environment
           </h1>
-        
         </div>
       </section>
 
@@ -81,7 +80,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({
           <section className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 lg:p-12 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
               <div className="text-center pb-2">
-                <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-green-600 dark:text-white">
+                <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white">
                   Our Philosophy: The Balance of Progress
                 </h2>
                 <div className="w-12 h-1 bg-green-600 mx-auto mt-3 rounded-full" />
@@ -117,7 +116,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({
           {/* Strategic Objectives (From Video) */}
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-green-600 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white">
                 Strategic Objectives
               </h2>
               <p className="text-xs sm:text-sm text-neutral-500 mt-1">
@@ -157,7 +156,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 lg:p-12 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6 text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            <h2 className="text-2xl font-bold font-heading text-green-600 dark:text-white">
+            <h2 className="text-2xl font-semibold font-heading text-green-600 dark:text-white">
               Aasceend Foundation: Impacting Lives Across Bangladesh
             </h2>
             <p>

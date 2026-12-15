@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Phone, Download, Send, Building } from 'lucide-react';
 import { PROJECTS } from '../data/mockData';
+import { NavbarBrand } from './Header';
 
 interface LeadModalProps {
   isOpen: boolean;
@@ -60,11 +61,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
         {/* Header */}
         <div className="bg-green-800 text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img 
-              src="/assets/images/aasceend_logo_white.png" 
-              alt="Aasceend" 
-              className="h-7 w-auto object-contain"
-            />
+            <NavbarBrand />
             <div className="h-5 w-px bg-green-600 hidden sm:block" />
             <h3 className="font-heading font-bold text-sm sm:text-base">
               {type === 'callback' ? 'Request Immediate Call Back' : 'Download Project Brochure'}

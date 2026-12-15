@@ -1,5 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Barlow+Condensed:wght@300;400;500;600;700&family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rajdhani:wght@300;400;500;600;700&family=Syne:wght@400..800&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Manrope", system-ui, sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Manrope', sans-serif;
+}
+
+:where(h4, h5, h6, .font-heading):lang(en) {
+  font-family: var(--font-heading);
+}
+
+:where(h1, h2, h3, h4, h5, h6, .font-heading):lang(en) {
+  font-weight: 700;
+}
+
+p:lang(en) {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+p:lang(en):is(.font-medium, .font-semibold, .font-bold, .font-extrabold, .font-black) {
+  font-weight: 500;
+}
 
 @custom-variant dark (&:where(.never-dark, .never-dark *));
 @custom-variant hover (&:hover);
@@ -7,11 +36,10 @@
 @layer base {
   :root {
     color-scheme: light;
-    --font-family: "Barlow", sans-serif;
   }
   
   html {
-    font-family: var(--font-family);
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: clip;
     width: 100%;
@@ -22,10 +50,6 @@
     overflow-x: clip;
     width: 100%;
     max-width: 100%;
-  }
-
-  h1, h2, h3, h4, .font-heading {
-    font-family: var(--font-family);
   }
 
   button, a, [role="button"], input, select, textarea {

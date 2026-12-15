@@ -1,16 +1,30 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Menu,
   X,
   ChevronDown,
   ChevronRight,
-  Building2,
-  ShieldCheck,
-  Award,
   Phone
 } from 'lucide-react';
 import { PageView } from '../types';
 import { PROJECTS, DIVISIONS } from '../data/mockData';
+
+const BRAND_LOGO = '/assets/images/aasceend-group-logo.svg';
+
+export function NavbarBrand() {
+  return (
+    <img src={BRAND_LOGO} alt="" width={1176} height={432} className="block h-auto w-29 shrink-0" />
+  );
+}
+
+
+const LEADERSHIP_TITLES = {
+  ceo: 'Founder, Senior Chief Advisor, Managing Director & CEO',
+  chairman: 'Founder, Chief Advisor, Chairman & COO',
+  viceChairman: 'Founder, Vice Chief Advisor, Vice Chairman',
+  deputyMd: 'Founder, Vice Chief Advisor, Deputy Managing Director',
+};
 
 const PROPERTY_DEV_PROJECTS = [
   { id: 'purbachal-aasceend-town', name: 'Purbachal Aasceend Town' },
@@ -28,7 +42,7 @@ const HOTEL_RESORT_PROJECTS = [
   { id: 'eden-paradise-resort', name: 'EDEN Paradise Resort' },
   { id: 'aasceend-riviera-resort', name: 'Aasceend Rivera Resort' },
   { id: 'signature-bay-hotel', name: 'Signature Bay Hotel' },
-  { id: 'chhoya-soa-resort', name: 'Soa Resort' },
+  { id: 'soa-resort', name: 'Soa Resort' },
 ];
 
 const NAVBAR_DIVISIONS = (() => {
@@ -67,6 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
   onRequestCall
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const [mobileAccordions, setMobileAccordions] = useState<
     Record<string, boolean>
   >({
@@ -85,7 +100,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const toggleMobileAccordion = (section: string) => {
     setMobileAccordions(prev => ({
-      ...prev,
       [section]: !prev[section]
     }));
   };
@@ -251,7 +265,7 @@ export const Header: React.FC<HeaderProps> = ({
           setActiveDropdown(null);
           closeAllSubmenus();
         }}
-        className={`w-full z-50 transition-all duration-300 ease-in-out bg-black border-b border-neutral-800 shadow-md py-3.5 fixed top-0 left-0 right-0 ${
+        className={`w-full z-50 transition-all duration-300 ease-in-out border-b border-neutral-800 bg-black shadow-md py-3.5 fixed top-0 left-0 right-0 ${
           showHeader
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : '-translate-y-full opacity-0 pointer-events-none'
@@ -270,19 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center group text-left cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
             aria-label="Aasceend Group"
           >
-            <div className="flex items-center">
-              <img 
-                src="/assets/images/aasceend_logo_official_green_dark_bg.png" 
-                alt="Aasceend Group" 
-                className="h-8 sm:h-10 w-auto object-contain"
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (target.src !== '/assets/images/aasceend_logo_white.png') {
-                    target.src = '/assets/images/aasceend_logo_white.png';
-                  }
-                }}
-              />
-            </div>
+            <NavbarBrand />
           </a>
 
           {/* Desktop Navigation Links */}
@@ -292,7 +294,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNav({ type: 'home' })}
-              className={`px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 currentView.type === 'home'
                   ? 'text-emerald-400 font-bold'
                   : 'text-neutral-200 hover:text-emerald-400 font-medium'
@@ -307,8 +309,8 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'about' ? null : 'about')}
                 onMouseEnter={() => setActiveDropdown('about')}
-                className={`flex items-center gap-1 px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  ['about', 'leader', 'investor', 'privacy', 'accreditations'].includes(currentView.type)
+                className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  ['about', 'leader', 'investor', 'accreditations'].includes(currentView.type)
                     ? 'text-green-400 font-bold'
                     : 'text-neutral-200 hover:text-green-400 font-medium'
                 }`}
@@ -320,29 +322,23 @@ export const Header: React.FC<HeaderProps> = ({
               {activeDropdown === 'about' && (
                 <div 
                   onMouseLeave={() => setActiveDropdown(null)}
-                  className="absolute left-0 top-full w-80 bg-white backdrop-blur-md rounded-xl shadow-2xl border border-neutral-200 py-2.5 z-50 text-neutral-800 text-sm"
+                  className="absolute left-0 top-full w-80 bg-white backdrop-blur-md rounded-xl shadow-2xl border border-neutral-200 border-b-0 py-2.5 z-50 text-neutral-800 text-xs"
                 >
                   <button
                     type="button"
                     onClick={() => handleNav({ type: 'about' })}
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center gap-2.5 transition-colors text-neutral-800 cursor-pointer"
                   >
-                    <Building2 className="w-4 h-4 text-green-700" />
                     <span>About Us</span>
                   </button>
-                  <div className="h-px bg-neutral-200 my-1" />
                   
-                  <div className="px-4 py-1 text-[11px] font-semibold text-neutral-600 uppercase tracking-wider">
-                    Leadership Team
-                  </div>
-
                   <button
                     type="button"
                     onClick={() => handleNav({ type: 'leader', leaderId: 'ceo' })}
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-xs text-neutral-800">Founder, Senior Chief Advisor, MD &amp; CEO</span>
-                    <span className="text-[11px] text-neutral-700 font-semibold">Khondokar Mohibur Rahman</span>
+                    <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.ceo}</span>
+                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Khondokar Mohibur Rahman</span>
                   </button>
 
                   <button
@@ -350,8 +346,8 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleNav({ type: 'leader', leaderId: 'co-chairman' })}
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-xs text-neutral-800">Founder, Chief Advisor, Chairman &amp; COO</span>
-                    <span className="text-[11px] text-neutral-700 font-semibold">Khandoker Asadur Rahman</span>
+                    <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.chairman}</span>
+                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Khandoker Asadur Rahman</span>
                   </button>
 
                   <button
@@ -359,8 +355,8 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleNav({ type: 'leader', leaderId: 'vice-chairman' })}
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-xs text-neutral-800">Founder, Vice Chief Advisor, Vice Chairman</span>
-                    <span className="text-[11px] text-neutral-700 font-semibold">Md. Mahafuzur Rahaman</span>
+                    <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.viceChairman}</span>
+                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Md. Mahafuzur Rahaman</span>
                   </button>
 
                   <button
@@ -368,27 +364,16 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleNav({ type: 'leader', leaderId: 'deputy-md' })}
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-xs text-neutral-800">Founder, Chief Advisor, Deputy Managing Director</span>
-                    <span className="text-[11px] text-neutral-700 font-semibold">Khandoker Moinur Rahman</span>
+                    <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.deputyMd}</span>
+                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Khandoker Moinur Rahman</span>
                   </button>
 
-                  <div className="h-px bg-neutral-200 my-1" />
-
-                  <button
-                    type="button"
-                    onClick={() => handleNav({ type: 'privacy' })}
-                    className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center gap-2.5 transition-colors text-neutral-800 cursor-pointer"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-green-700" />
-                    <span>Privacy Policy</span>
-                  </button>
 
                   <button
                     type="button"
                     onClick={() => handleNav({ type: 'accreditations' })}
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center gap-2.5 transition-colors text-neutral-800 cursor-pointer"
                   >
-                    <Award className="w-4 h-4 text-green-700" />
                     <span>Accreditations &amp; Awards</span>
                   </button>
                 </div>
@@ -401,7 +386,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'divisions' ? null : 'divisions')}
                 onMouseEnter={() => setActiveDropdown('divisions')}
-                className={`flex items-center gap-1 px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   currentView.type === 'division' || currentView.type === 'sector'
                     ? 'text-green-400 font-bold'
                     : 'text-neutral-200 hover:text-green-400 font-medium'
@@ -552,7 +537,7 @@ export const Header: React.FC<HeaderProps> = ({
                             }`}
                           >
                             <span className="font-medium text-xs pr-2 leading-tight">{div.name}</span>
-                            <ChevronRight className={`w-3.5 h-3.5 flex-shrink-0 transition-transform ${hotelSubmenuOpen ? 'text-green-600 translate-x-0.5' : 'text-neutral-500'}`} />
+                            <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${hotelSubmenuOpen ? 'text-green-600 translate-x-0.5' : 'text-neutral-500'}`} />
                           </button>
 
                           {/* Flyout Submenu for Hotels & Resorts */}
@@ -613,7 +598,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'projects' ? null : 'projects')}
                 onMouseEnter={() => setActiveDropdown('projects')}
-                className={`flex items-center gap-1 px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   currentView.type === 'project'
                     ? 'text-emerald-400 font-bold'
                     : 'text-neutral-200 hover:text-green-400 font-medium'
@@ -642,7 +627,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-800 cursor-pointer"
                     >
                       <div>
-                        <div className="font-medium text-xs text-neutral-800">{proj.name}</div>
+                        <div className="font-semibold text-xs text-neutral-800">{proj.name}</div>
                         <div className="text-[10px] text-neutral-600">{proj.totalLandArea} · {proj.totalPlots} Plots</div>
                       </div>
                       <ChevronRight className="w-3 h-3 text-neutral-500" />
@@ -664,7 +649,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-800 cursor-pointer"
                     >
                       <div>
-                        <div className="font-medium text-xs text-neutral-800">{proj.name}</div>
+                        <div className="font-semibold text-xs text-neutral-800">{proj.name}</div>
                         <div className="text-[10px] text-neutral-600">{proj.tagline}</div>
                       </div>
                       <ChevronRight className="w-3 h-3 text-neutral-500" />
@@ -680,7 +665,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'media' ? null : 'media')}
                 onMouseEnter={() => setActiveDropdown('media')}
-                className={`flex items-center gap-1 px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   currentView.type === 'media'
                     ? 'text-green-400 font-bold'
                     : 'text-neutral-200 hover:text-green-400 font-medium'
@@ -735,7 +720,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'sustainability' ? null : 'sustainability')}
                 onMouseEnter={() => setActiveDropdown('sustainability')}
-                className={`flex items-center gap-1 px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   currentView.type === 'sustainability'
                     ? 'text-green-500 font-bold'
                     : 'text-neutral-200 hover:text-green-500 font-medium'
@@ -778,7 +763,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNav({ type: 'contact' })}
-              className={`px-2.5 2xl:px-3 py-2 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 currentView.type === 'contact'
                   ? 'text-green-400 font-bold'
                   : 'text-neutral-200 hover:text-green-400 font-medium'
@@ -794,10 +779,10 @@ export const Header: React.FC<HeaderProps> = ({
               href="https://wa.me/8801896006310"
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white px-3.5 xl:px-4 py-2 rounded-lg text-sm font-bold tracking-wide shadow-sm transition-transform active:scale-95 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white h-9 px-3.5 xl:px-4 rounded-lg text-sm font-bold leading-none tracking-wide shadow-sm transition-transform active:scale-95 whitespace-nowrap"
             >
               <Phone className="w-4 h-4 shrink-0" />
-              <span className="font-mono text-sm font-bold">01896-006310</span>
+              <span className="font-mono text-sm font-bold leading-none">01896-006310</span>
             </a>
 
          {/* Mobile Hamburger Menu Toggle */}
@@ -818,21 +803,29 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer Menu */}
 {mobileMenuOpen && (
-  <div className="fixed inset-0 z-[9999] xl:hidden">
+  <div className="fixed inset-0 z-9999 xl:hidden">
 
     {/* Background Overlay */}
     <button
       type="button"
       aria-label="Close menu"
       onClick={() => setMobileMenuOpen(false)}
-      className="absolute inset-0 bg-black/60 backdrop-blur-xs cursor-pointer"
+      className="absolute inset-0 bg-black/20 cursor-pointer"
     />
 
     {/* Drawer */}
-    <div className="absolute top-0 right-0 h-full w-[min(100%,380px)] bg-white text-neutral-800 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-300">
+    <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+      initial={prefersReducedMotion ? false : { x: '-100%' }}
+      animate={{ x: 0 }}
+      transition={{ duration: 0.26, ease: 'easeOut' }}
+      className="absolute inset-0 flex h-full w-full flex-col overflow-hidden bg-[#11251e]/95 text-white shadow-xl"
+    >
 
       {/* Top Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100 bg-neutral-50/50">
+      <div className="flex shrink-0 items-center justify-between px-5 py-5 sm:px-8">
 
         {/* Logo */}
         <a
@@ -844,15 +837,7 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Aasceend Home"
           className="flex items-center cursor-pointer"
         >
-          <img
-            src="/assets/images/aasceend_logo_official_green.png"
-            alt="Aasceend Group"
-            className="h-9 w-auto object-contain"
-            onError={(e) => {
-              e.currentTarget.src =
-                '/assets/aistudio/10._Aasceend_Group_2-01_1444aef8.png';
-            }}
-          />
+          <NavbarBrand />
         </a>
 
         {/* Close Button */}
@@ -860,7 +845,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close menu"
-            className="w-9 h-9 flex items-center justify-center rounded-lg text-neutral-600 hover:text-green-700 hover:bg-neutral-100 transition-colors cursor-pointer"
+            autoFocus
+            className="flex size-10 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>
@@ -868,10 +854,10 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Menu Content */}
-      <div className="flex-1 overflow-y-auto px-5 py-2">
+      <div className="min-h-0 flex-1 overscroll-contain overflow-y-auto px-5 pt-4 pb-8 sm:px-8">
 
         {/* Phone Button */}
-        <div className="py-3 border-b border-neutral-100">
+        <div className="py-3 border-b border-white/15">
           <a
             href="https://wa.me/8801896006310"
             target="_blank"
@@ -887,93 +873,77 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => handleNav({ type: 'home' })}
-          className={`w-full flex items-center py-3.5 text-left text-sm border-b border-neutral-100 transition-colors cursor-pointer ${
+          className={`w-full flex items-center py-4 text-left text-base border-b border-white/15 transition-colors cursor-pointer ${
             currentView.type === 'home'
-              ? 'text-green-700 font-bold'
-              : 'text-neutral-700 hover:text-green-700 font-medium'
+              ? 'text-emerald-300 font-bold'
+              : 'text-neutral-200 hover:text-emerald-300 font-medium'
           }`}
         >
           Home
         </button>
 
         {/* 1. ABOUT AASCEEND Accordion */}
-        <div className="border-b border-neutral-100">
+        <div>
           <button
             type="button"
             onClick={() => toggleMobileAccordion('about')}
-            aria-expanded={mobileAccordions.about}
-            className="w-full flex items-center justify-between py-4 text-left text-xs font-bold tracking-wide text-green-700 cursor-pointer"
+            aria-expanded={Boolean(mobileAccordions.about)}
+            className="w-full flex items-center justify-between py-4 text-left text-base font-medium tracking-wide text-white cursor-pointer"
           >
             <span>ABOUT AASCEEND</span>
             <ChevronDown
-              className={`w-4 h-4 text-neutral-400 transition-transform duration-300 ${
-                mobileAccordions.about ? 'rotate-180 text-green-700' : ''
+              className={`w-4 h-4 text-neutral-300 transition-transform duration-300 ${
+                mobileAccordions.about ? 'rotate-180 text-emerald-300' : ''
               }`}
             />
           </button>
 
           {mobileAccordions.about && (
-            <div className="pb-3 pt-1 space-y-1 animate-in fade-in duration-200">
+            <div className="ml-3 space-y-1 border-l border-white/15 pb-3 pl-3 pt-1">
               <button
                 onClick={() => handleNav({ type: 'about' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex items-center gap-2.5 text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex items-center gap-2.5 text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <Building2 className="w-4 h-4 text-green-700" />
                 <span>About Us</span>
               </button>
 
-              <div className="px-3 pt-1 pb-0.5 text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
-                Leadership Team
-              </div>
-
               <button
                 onClick={() => handleNav({ type: 'leader', leaderId: 'ceo' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex flex-col text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <span className="font-bold text-neutral-800 text-[11px]">MD &amp; CEO</span>
-                <span className="text-[10px] text-neutral-500">Khondokar Mohibur Rahman</span>
+                <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.ceo}</span>
+                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Khondokar Mohibur Rahman</span>
               </button>
 
               <button
                 onClick={() => handleNav({ type: 'leader', leaderId: 'co-chairman' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex flex-col text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <span className="font-bold text-neutral-800 text-[11px]">Chairman &amp; COO</span>
-                <span className="text-[10px] text-neutral-500">Khandoker Asadur Rahman</span>
+                <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.chairman}</span>
+                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Khandoker Asadur Rahman</span>
               </button>
 
               <button
                 onClick={() => handleNav({ type: 'leader', leaderId: 'vice-chairman' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex flex-col text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <span className="font-bold text-neutral-800 text-[11px]">Vice Chairman</span>
-                <span className="text-[10px] text-neutral-500">Md. Mahafuzur Rahaman</span>
+                <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.viceChairman}</span>
+                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Md. Mahafuzur Rahaman</span>
               </button>
 
               <button
                 onClick={() => handleNav({ type: 'leader', leaderId: 'deputy-md' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex flex-col text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <span className="font-bold text-neutral-800 text-[11px]">Deputy MD</span>
-                <span className="text-[10px] text-neutral-500">Khandoker Moinur Rahman</span>
+                <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.deputyMd}</span>
+                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Khandoker Moinur Rahman</span>
               </button>
 
-              <div className="h-px bg-neutral-100 my-1" />
-
-              <button
-                type="button"
-                onClick={() => handleNav({ type: 'privacy' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex items-center gap-2.5 text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
-              >
-                <ShieldCheck className="w-4 h-4 text-green-700" />
-                <span>Privacy Policy</span>
-              </button>
 
               <button
                 onClick={() => handleNav({ type: 'accreditations' })}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-green-50 flex items-center gap-2.5 text-xs font-medium text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex items-center gap-2.5 text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <Award className="w-4 h-4 text-green-700" />
                 <span>Accreditations &amp; Awards</span>
               </button>
             </div>
@@ -981,22 +951,22 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* 2. SISTER CONCERNS Accordion */}
-        <div className="border-b border-neutral-100">
+        <div className="border-b border-white/15">
           <button
             onClick={() => toggleMobileAccordion('divisions')}
-            aria-expanded={mobileAccordions.divisions}
-            className="w-full flex items-center justify-between py-4 text-left text-xs font-bold tracking-wide text-green-700 cursor-pointer"
+            aria-expanded={Boolean(mobileAccordions.divisions)}
+            className="w-full flex items-center justify-between py-4 text-left text-base font-medium tracking-wide text-white cursor-pointer"
           >
             <span>SISTER CONCERNS</span>
             <ChevronDown
-              className={`w-4 h-4 text-neutral-400 transition-transform duration-300 ${
-                mobileAccordions.divisions ? 'rotate-180 text-green-700' : ''
+              className={`w-4 h-4 text-neutral-300 transition-transform duration-300 ${
+                mobileAccordions.divisions ? 'rotate-180 text-emerald-300' : ''
               }`}
             />
           </button>
 
           {mobileAccordions.divisions && (
-            <div className="pb-3 pt-1 space-y-1 animate-in fade-in duration-200">
+            <div className="ml-3 space-y-1 border-l border-white/15 pb-3 pl-3 pt-1">
               {NAVBAR_DIVISIONS.map((div) => {
                 const hasSubmenu = ['real-estate', 'town-development', 'hotel-resort'].includes(div.id);
                 const isSubOpen = Boolean(mobileSubmenus[div.id]);
@@ -1004,11 +974,11 @@ export const Header: React.FC<HeaderProps> = ({
                 return (
                   <div key={div.id} className="rounded-xl overflow-hidden">
                     <div className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg transition-colors ${
-                      isSubOpen ? 'bg-neutral-100' : 'hover:bg-neutral-50'
+                      isSubOpen ? 'bg-white/15' : 'hover:bg-white/10'
                     }`}>
                       <button
                         onClick={() => handleNav({ type: 'division', divisionId: div.id })}
-                        className="flex-1 text-left text-xs sm:text-sm font-semibold text-neutral-800 hover:text-green-700 transition-colors leading-tight cursor-pointer"
+                        className="flex-1 text-left text-xs sm:text-sm font-semibold text-neutral-100 hover:text-emerald-300 transition-colors leading-tight cursor-pointer"
                       >
                         {div.name}
                       </button>
@@ -1018,11 +988,11 @@ export const Header: React.FC<HeaderProps> = ({
                           type="button"
                           onClick={(e) => toggleMobileSubmenu(div.id, e)}
                           aria-label={`Toggle ${div.name} submenu`}
-                          className="p-1.5 rounded-md hover:bg-neutral-200 text-neutral-500 hover:text-green-700 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-md hover:bg-white/10 text-neutral-300 hover:text-emerald-300 transition-colors cursor-pointer"
                         >
                           <ChevronDown
                             className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                              isSubOpen ? 'rotate-180 text-green-700' : ''
+                              isSubOpen ? 'rotate-180 text-emerald-300' : ''
                             }`}
                           />
                         </button>
@@ -1031,7 +1001,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                     {/* Nested Submenu */}
                     {hasSubmenu && isSubOpen && (
-                      <div className="pl-3.5 pr-2 py-2 my-1 space-y-2 bg-neutral-50/90 rounded-xl border-l-2 border-green-600 ml-2 animate-in fade-in duration-200">
+                      <div className="pl-3.5 pr-2 py-2 my-1 space-y-2 bg-white/5 rounded-xl border-l-2 border-green-600 ml-2 animate-in fade-in duration-200">
                         {div.id === 'real-estate' && (
                           <>
                             {/* <button
@@ -1039,10 +1009,10 @@ export const Header: React.FC<HeaderProps> = ({
                               className="w-full text-left py-2 px-2.5 text-xs font-bold text-green-800 hover:text-green-900 bg-green-100/80 hover:bg-green-100 rounded-lg flex items-center justify-between transition-colors shadow-xs cursor-pointer"
                             >
                               <span>Real Estate Sector (All 4 Companies)</span>
-                              <ChevronRight className="w-3.5 h-3.5 text-green-700" />
+                              <ChevronRight className="w-3.5 h-3.5 text-emerald-300" />
                             </button> */}
 
-                            <div className="text-[10px] uppercase font-bold text-neutral-500 px-2 pt-1 tracking-wider">
+                            <div className="rounded-md bg-emerald-900 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
                               Township Projects
                             </div>
                             <div className="space-y-0.5">
@@ -1050,10 +1020,10 @@ export const Header: React.FC<HeaderProps> = ({
                                 <button
                                   key={proj.id}
                                   onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-700 hover:text-green-700 hover:bg-white rounded-md transition-colors flex items-center justify-between cursor-pointer"
+                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{proj.name}</span>
-                                  <ChevronRight className="w-3 h-3 text-neutral-400" />
+                                  <ChevronRight className="w-3 h-3 text-neutral-300" />
                                 </button>
                               ))}
                             </div>
@@ -1062,7 +1032,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                         {div.id === 'town-development' && (
                           <>
-                            <div className="text-[10px] uppercase font-bold text-neutral-500 px-2 pt-0.5 tracking-wider">
+                            <div className="rounded-md bg-emerald-900 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
                               Township Projects
                             </div>
                             <div className="space-y-0.5">
@@ -1070,10 +1040,10 @@ export const Header: React.FC<HeaderProps> = ({
                                 <button
                                   key={proj.id}
                                   onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-700 hover:text-green-700 hover:bg-white rounded-md transition-colors flex items-center justify-between cursor-pointer"
+                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{proj.name}</span>
-                                  <ChevronRight className="w-3 h-3 text-neutral-400" />
+                                  <ChevronRight className="w-3 h-3 text-neutral-300" />
                                 </button>
                               ))}
                             </div>
@@ -1082,18 +1052,18 @@ export const Header: React.FC<HeaderProps> = ({
 
                         {div.id === 'hotel-resort' && (
                           <>
-                            <div className="text-[10px] uppercase font-bold text-neutral-500 px-2 pt-0.5 tracking-wider">
-                              Hotels &amp; Resorts 
+                            <div className="rounded-md bg-emerald-900 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
+                              Hotels &amp; Resorts Projects
                             </div>
                             <div className="space-y-0.5">
                               {HOTEL_RESORT_PROJECTS.map((proj) => (
                                 <button
                                   key={proj.id}
                                   onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-700 hover:text-green-700 hover:bg-white rounded-md transition-colors flex items-center justify-between cursor-pointer"
+                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{proj.name}</span>
-                                  <ChevronRight className="w-3 h-3 text-neutral-400" />
+                                  <ChevronRight className="w-3 h-3 text-neutral-300" />
                                 </button>
                               ))}
                             </div>
@@ -1109,23 +1079,23 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* 3. PROJECTS Accordion */}
-        <div className="border-b border-neutral-100">
+        <div className="border-b border-white/15">
           <button
             onClick={() => toggleMobileAccordion('projects')}
-            aria-expanded={mobileAccordions.projects}
-            className="w-full flex items-center justify-between py-4 text-left text-xs font-bold tracking-wide text-green-700 cursor-pointer"
+            aria-expanded={Boolean(mobileAccordions.projects)}
+            className="w-full flex items-center justify-between py-4 text-left text-base font-medium tracking-wide text-white cursor-pointer"
           >
             <span>PROJECTS</span>
             <ChevronDown
-              className={`w-4 h-4 text-neutral-400 transition-transform duration-300 ${
-                mobileAccordions.projects ? 'rotate-180 text-green-700' : ''
+              className={`w-4 h-4 text-neutral-300 transition-transform duration-300 ${
+                mobileAccordions.projects ? 'rotate-180 text-emerald-300' : ''
               }`}
             />
           </button>
 
           {mobileAccordions.projects && (
-            <div className="pb-3 pt-1 space-y-2 animate-in fade-in duration-200">
-              <div className="text-[10px] uppercase font-bold text-neutral-400 px-2 pt-1 tracking-wider">
+            <div className="ml-3 space-y-2 border-l border-white/15 pb-3 pl-3 pt-1">
+              <div className="text-[10px] uppercase font-bold text-neutral-300 px-2 pt-1 tracking-wider">
                 Mega Townships
               </div>
               <div className="space-y-0.5">
@@ -1133,20 +1103,20 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     key={proj.id}
                     onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                    className="w-full text-left py-1.5 px-2 text-xs text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-md flex items-center justify-between transition-colors cursor-pointer"
+                    className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <div>
-                      <div className="font-semibold text-neutral-800">{proj.name}</div>
-                      <div className="text-[10px] text-neutral-500">{proj.totalLandArea}</div>
+                      <div className="font-semibold text-neutral-100">{proj.name}</div>
+                      <div className="text-[10px] text-neutral-300">{proj.totalLandArea}</div>
                     </div>
-                    <ChevronRight className="w-3 h-3 text-neutral-400" />
+                    <ChevronRight className="w-3 h-3 text-neutral-300" />
                   </button>
                 ))}
               </div>
 
-              <div className="h-px bg-neutral-100 my-1" />
+              <div className="h-px bg-white/15 my-1" />
 
-              <div className="text-[10px] uppercase font-bold text-neutral-400 px-2 pt-1 tracking-wider">
+              <div className="text-[10px] uppercase font-bold text-neutral-300 px-2 pt-1 tracking-wider">
                 Hospitality &amp; Resorts
               </div>
               <div className="space-y-0.5">
@@ -1154,13 +1124,13 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     key={proj.id}
                     onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                    className="w-full text-left py-1.5 px-2 text-xs text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-md flex items-center justify-between transition-colors cursor-pointer"
+                    className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <div>
-                      <div className="font-semibold text-neutral-800">{proj.name}</div>
-                      <div className="text-[10px] text-neutral-500">{proj.location}</div>
+                      <div className="font-semibold text-neutral-100">{proj.name}</div>
+                      <div className="text-[10px] text-neutral-300">{proj.location}</div>
                     </div>
-                    <ChevronRight className="w-3 h-3 text-neutral-400" />
+                    <ChevronRight className="w-3 h-3 text-neutral-300" />
                   </button>
                 ))}
               </div>
@@ -1169,37 +1139,37 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* 4. MEDIA Accordion */}
-        <div className="border-b border-neutral-100">
+        <div className="border-b border-white/15">
           <button
             onClick={() => toggleMobileAccordion('media')}
-            aria-expanded={mobileAccordions.media}
-            className="w-full flex items-center justify-between py-4 text-left text-xs font-bold tracking-wide text-green-700 cursor-pointer"
+            aria-expanded={Boolean(mobileAccordions.media)}
+            className="w-full flex items-center justify-between py-4 text-left text-base font-medium tracking-wide text-white cursor-pointer"
           >
             <span>MEDIA CENTER</span>
             <ChevronDown
-              className={`w-4 h-4 text-neutral-400 transition-transform duration-300 ${
-                mobileAccordions.media ? 'rotate-180 text-green-700' : ''
+              className={`w-4 h-4 text-neutral-300 transition-transform duration-300 ${
+                mobileAccordions.media ? 'rotate-180 text-emerald-300' : ''
               }`}
             />
           </button>
 
           {mobileAccordions.media && (
-            <div className="pb-3 pt-1 space-y-1 animate-in fade-in duration-200">
+            <div className="ml-3 space-y-1 border-l border-white/15 pb-3 pl-3 pt-1">
               <button
                 onClick={() => handleNav({ type: 'media', tab: 'news' })}
-                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-lg transition-colors cursor-pointer"
+                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 News &amp; Events
               </button>
               <button
                 onClick={() => handleNav({ type: 'media', tab: 'photos' })}
-                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-lg transition-colors cursor-pointer"
+                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 Photo Gallery
               </button>
               <button
                 onClick={() => handleNav({ type: 'media', tab: 'videos' })}
-                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-lg transition-colors cursor-pointer"
+                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 Video Gallery
               </button>
@@ -1208,31 +1178,31 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* 5. SUSTAINABILITY Accordion */}
-        <div className="border-b border-neutral-100">
+        <div className="border-b border-white/15">
           <button
             onClick={() => toggleMobileAccordion('sustainability')}
-            aria-expanded={mobileAccordions.sustainability}
-            className="w-full flex items-center justify-between py-4 text-left text-xs font-bold tracking-wide text-green-700 cursor-pointer"
+            aria-expanded={Boolean(mobileAccordions.sustainability)}
+            className="w-full flex items-center justify-between py-4 text-left text-base font-medium tracking-wide text-white cursor-pointer"
           >
             <span>SUSTAINABILITY</span>
             <ChevronDown
-              className={`w-4 h-4 text-neutral-400 transition-transform duration-300 ${
-                mobileAccordions.sustainability ? 'rotate-180 text-green-700' : ''
+              className={`w-4 h-4 text-neutral-300 transition-transform duration-300 ${
+                mobileAccordions.sustainability ? 'rotate-180 text-emerald-300' : ''
               }`}
             />
           </button>
 
           {mobileAccordions.sustainability && (
-            <div className="pb-3 pt-1 space-y-1 animate-in fade-in duration-200">
+            <div className="ml-3 space-y-1 border-l border-white/15 pb-3 pl-3 pt-1">
               <button
                 onClick={() => handleNav({ type: 'sustainability', tab: 'environment' })}
-                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-lg transition-colors cursor-pointer"
+                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 Environment &amp; Ecology
               </button>
               <button
                 onClick={() => handleNav({ type: 'sustainability', tab: 'csr' })}
-                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-700 hover:text-green-700 hover:bg-neutral-50 rounded-lg transition-colors cursor-pointer"
+                className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 Corporate Social Responsibility (CSR)
               </button>
@@ -1244,14 +1214,14 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => handleNav({ type: 'contact' })}
-          className="w-full text-left py-5 text-sm font-semibold text-neutral-700 hover:text-green-700 transition-colors cursor-pointer"
+          className="w-full text-left py-4 text-base font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
         >
           Contact Us
         </button>
 
       </div>
 
-    </div>
+    </motion.div>
   </div>
 )}
 

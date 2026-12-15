@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import { 
   Building, 
@@ -355,6 +355,8 @@ const StatCounter: React.FC<StatCounterProps> = ({
 };
 
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall }) => {
+  const [touchSector, setTouchSector] = useState<string | null>(null);
+  const sectorPointerType = React.useRef('');
   const atAGlanceRef = React.useRef<HTMLDivElement>(null);
   const isAtAGlanceInView = useInView(atAGlanceRef, { once: true, margin: '-50px' });
 
@@ -426,7 +428,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
   // Project Category Filter
 
   const [projectFilter, setProjectFilter] = useState<'all' | 'township' | 'hospitality'>('all');
-  const [activeSectorHover, setActiveSectorHover] = useState<string | null>(null);
 
 
   const EXCLUDED_FEATURED_PROJECT_IDS = new Set([
@@ -501,11 +502,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       
       {/* 1. HERO SECTION WITH RUNNING REAL ESTATE CAROUSEL */}
     
-<section id="hero-section" className="relative min-h-[75vh] sm:min-h-[85vh] lg:min-h-screen flex items-center pt-24 pb-16 lg:pb-24 overflow-hidden">
+<section id="hero-section" className="relative bg-green-950 min-h-svh lg:min-h-screen flex items-center pt-24 pb-8 lg:pb-24 overflow-hidden">
         
   {/* Carousel Background Images with Smooth Crossfade */}
   <div className="absolute inset-0 z-0">
-    <AnimatePresence mode="sync">
+    <AnimatePresence initial={false} mode="sync">
       <motion.div
         key={HERO_SLIDES[currentSlide].id}
         initial={{ opacity: 0, scale: 1.06 }}
@@ -525,8 +526,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     </AnimatePresence>
   </div>
 
-  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-    <div className="max-w-3xl text-white text-left">
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/25 to-black/45 lg:hidden" />
+
+  <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="relative max-w-3xl text-center text-white lg:text-left">
       <motion.div 
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
@@ -534,8 +537,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
         className="space-y-6"
       >
         <h1
-          style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.85), 0 4px 24px rgba(0, 0, 0, 0.5)' }}
-          className="text-[2.65rem] sm:text-6xl lg:text-7xl font-extrabold font-heading tracking-tight text-white leading-[1.08]"
+          style={{ fontWeight: 800, textShadow: '0 2px 12px rgba(0, 0, 0, 0.85), 0 4px 24px rgba(0, 0, 0, 0.5)' }}
+          className="text-[2.65rem] sm:text-6xl lg:text-7xl font-heading tracking-tight text-white leading-[1.08]"
         >
           Aasceend Group
         </h1>
@@ -544,24 +547,24 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           style={{ textShadow: '0 2px 10px rgba(0, 0, 0, 0.85), 0 4px 18px rgba(0, 0, 0, 0.45)' }}
           className="text-2xl sm:text-3xl lg:text-4xl font-semibold font-heading text-white leading-snug"
         >
-          Your Dreams, Our Commitment.
+          Your Dreams,<br className="lg:hidden" />{' '}Our Commitment.
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 pt-1">
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 lg:justify-start">
           <button
             onClick={() => onNavigate({ type: 'project', projectId: HERO_SLIDES[currentSlide].projectId })}
-            className="bg-[#006838] hover:bg-[#00552e] text-white text-base sm:text-lg font-bold px-7 py-4 rounded-xl shadow-lg shadow-black/40 flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="bg-[#006838] hover:bg-[#00552e] text-white font-sans text-sm sm:text-base font-medium leading-snug px-7 py-4 rounded-xl shadow-lg shadow-black/40 flex items-center gap-3 transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <span>{HERO_SLIDES[currentSlide].title}</span>
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="size-4 shrink-0" />
           </button>
         </div>
 
 
 
         {/* Circular Arrow Navigation Controls (White Opacity) */}
-        <div className="pt-10 sm:pt-14">
-          <div className="inline-flex items-center gap-3.5">
+        <div className="flex justify-end pt-10 sm:pt-14 lg:justify-start">
+          <div className="inline-flex items-center gap-1 rounded-xl bg-[#073c28]/85 p-1 lg:gap-3.5 lg:rounded-none lg:bg-transparent lg:p-0">
             {[
               {
                 label: 'Previous Slide',
@@ -581,7 +584,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                 type="button"
                 onClick={onClick}
                 aria-label={label}
-                className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full ${bgClass} text-white border border-white/35 backdrop-blur-md shadow-lg shadow-black/25 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer`}
+                className={`w-11 h-11 sm:w-12 sm:h-12 rounded-lg lg:rounded-full ${bgClass} text-white border border-white/35 backdrop-blur-md shadow-lg shadow-black/25 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer`}
               >
                 <Icon className="w-5 h-5 drop-shadow" strokeWidth={2.2} />
               </button>
@@ -605,11 +608,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     {/* Section Header */}
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
       <div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-green-800 dark:text-green-400 tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-semibold text-green-800 dark:text-green-400 leading-tight tracking-wide">
           FEATURED PROJECTS
         </h2>
 
-        <p className="text-sm text-green-950/80 dark:text-emerald-100/80 mt-2 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-green-950/80 dark:text-green-100/80 mt-3 max-w-2xl leading-[1.75]">
           Modern master-planned residential townships, scenic riverfront
           communities, and luxury 5-star hotel & resort destinations
           across prime corridors in Bangladesh.
@@ -617,18 +620,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center p-1 bg-white dark:bg-neutral-800 rounded-xl border border-green-200 dark:border-green-800 shadow-sm text-xs shrink-0 self-start md:self-auto gap-1">
+      <div className="flex flex-wrap items-center p-1 bg-white dark:bg-neutral-800 rounded-xl border border-green-200 dark:border-green-800 shadow-sm text-sm shrink-0 self-start md:self-auto gap-1">
 
         <button
           onClick={() => setProjectFilter("all")}
-          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-medium leading-snug transition-colors cursor-pointer flex items-center gap-2 ${
             projectFilter === "all"
               ? "bg-[#006838] text-white shadow-sm"
               : "text-green-900 dark:text-green-200 hover:text-[#006838] hover:bg-green-50 dark:hover:bg-neutral-700"
           }`}
         >
           <span>All Projects</span>
-          <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
+          <span className={`text-[11px] px-1.5 py-0.5 rounded-full tabular-nums font-medium ${
             projectFilter === "all"
               ? "bg-white/20 text-white"
               : "bg-green-100 dark:bg-neutral-700 text-green-800 dark:text-green-300"
@@ -639,14 +642,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
         <button
           onClick={() => setProjectFilter("township")}
-          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-medium leading-snug transition-colors cursor-pointer flex items-center gap-2 ${
             projectFilter === "township"
               ? "bg-[#006838] text-white shadow-sm"
               : "text-green-900 dark:text-green-200 hover:text-[#006838] hover:bg-emerald-50 dark:hover:bg-neutral-700"
           }`}
         >
           <span>Townships</span>
-          <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
+          <span className={`text-[11px] px-1.5 py-0.5 rounded-full tabular-nums font-medium ${
             projectFilter === "township"
               ? "bg-white/20 text-white"
               : "bg-green-100 dark:bg-neutral-700 text-green-800 dark:text-green-300"
@@ -657,14 +660,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
         <button
           onClick={() => setProjectFilter("hospitality")}
-          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-medium leading-snug transition-colors cursor-pointer flex items-center gap-2 ${
             projectFilter === "hospitality"
               ? "bg-[#006838] text-white shadow-sm"
               : "text-green-900 dark:text-green-200 hover:text-[#006838] hover:bg-emerald-50 dark:hover:bg-neutral-700"
           }`}
         >
           <span>Resorts & Hotels</span>
-          <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
+          <span className={`text-[11px] px-1.5 py-0.5 rounded-full tabular-nums font-medium ${
             projectFilter === "hospitality"
               ? "bg-white/20 text-white"
               : "bg-emerald-100 dark:bg-neutral-700 text-green-800 dark:text-green-300"
@@ -690,6 +693,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
       >
         {filteredProjects.map((proj, idx) => {
+
           return (
             <motion.div
               key={proj.id}
@@ -780,11 +784,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                   <h3
                     className="
                       w-full
-                      font-extrabold
+                      font-semibold
                       font-heading
                       text-[#074b31]
                       dark:text-green-400
-                      tracking-tight
+                      tracking-normal
                       text-center
                       leading-snug
                       wrap-break-word
@@ -814,8 +818,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold font-heading text-[#0a6139] dark:text-green-400 tracking-tight">
-              Building Trust Through Planning, Transparency, And Vision
+            <h2 className="text-[1.65rem] sm:text-4xl lg:text-[2.625rem] font-semibold text-[#0a6139] dark:text-green-400 leading-[1.28] text-balance">
+              Building Trust Through Planning, Transparency, and Vision
             </h2>
             <div className="w-20 h-1 mx-auto mt-4 rounded-full text-white" />
           </div> 
@@ -839,17 +843,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                   {/* Green Glass Door Shine / Reflection Highlight */}
                   <div className="absolute inset-0 bg-linear-to-br from-white/40 via-green-500/4 to-transparent pointer-events-none rounded-2xl" />
 
-                  {/* Green Glass Door Handle Accent Line */}
-                  <div className="absolute right-3.5 top-8 bottom-8 w-[3.5px] rounded-full bg-green-600/30 group-hover:bg-[#006838] dark:group-hover:bg-green-400 transition-colors duration-300" />
-
                   <div className="relative z-10">
                     <div className="w-12 h-12 rounded-xl bg-green-600/10 border border-green-600/25 backdrop-blur-sm text-[#0a7c30] dark:text-green-400 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#035e33] group-hover:text-white group-hover:border-[#074629dc] transition-all duration-300">
                       <IconComponent className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white group-hover:text-[#1e8809] dark:group-hover:text-green-400 transition-colors mb-2.5">
+                    <h3 className="text-lg sm:text-xl font-semibold leading-snug text-balance text-neutral-900 dark:text-white group-hover:text-[#1e8809] dark:group-hover:text-green-400 transition-colors mb-2.5">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pr-3">
+                    <p className="text-sm sm:text-[15px] text-neutral-700 dark:text-neutral-300 leading-[1.8] text-pretty">
                       {pillar.description}
                     </p>
                   </div>
@@ -861,149 +862,149 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       </section>
 
       {/* 4. AT A GLANCE BANNER SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section aria-labelledby="at-a-glance-heading">
         <motion.div 
           ref={atAGlanceRef}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative rounded-3xl overflow-hidden shadow-2xl border border-green-900/60 min-h-95 md:min-h-105 lg:min-h-112.5 flex items-center"
+          className="relative isolate overflow-hidden bg-slate-950 lg:min-h-138 flex items-center"
         >
-          {/* Background Image (Clean Cinematic Banner) */}
-          <img 
-            src="/assets/images/at_a_glance_bg.jpg" 
-            alt="Aasceend Group At A Glance" 
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-
-          {/* Contrast & Vignette Overlay - Lightweight so background image remains vibrant and visible */}
-          <div className="absolute inset-0 bg-black/35 sm:bg-linear-to-r sm:from-black/20 sm:via-black/5 sm:to-black/25 pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 [clip-path:inset(0)]"
+          >
+            <img
+              src="/assets/images/at_a_glance_bg.jpg"
+              alt=""
+              decoding="async"
+              className="fixed inset-0 size-full object-cover object-left brightness-125 md:object-center motion-reduce:absolute"
+            />
+          </div>
 
           {/* Banner Content Container */}
-          <div className="relative z-10 w-full px-5 sm:px-10 md:px-12 lg:px-14 py-8 sm:py-12 lg:py-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-6 items-center">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28 [text-shadow:0_1px_3px_#000,0_2px_8px_#000a]">
+            <div className="grid items-start gap-8 md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-50">
               
-              {/* Left Column: Title "AT A GLANCE" in vibrant Yellow */}
-              <div className="lg:col-span-4 xl:col-span-4 flex items-center lg:pl-2 xl:pl-4">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-4xl font-black italic uppercase tracking-wider text-[#FFE500] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] drop-shadow-[0_0_24px_rgba(255,229,0,0.6)]">
+              {/* Section title */}
+              <div className="">
+                <h2 id="at-a-glance-heading" className="font-heading text-[32px] font-semibold uppercase leading-tight text-[#FFE500] lg:text-[42px]">
                   AT A GLANCE
                 </h2>
               </div>
 
               {/* Right Column: 6 Stats Grid (2 Columns x 3 Rows) */}
-              <div className="lg:col-span-8 xl:col-span-8 flex justify-start lg:justify-end lg:pl-6 xl:pl-12">
-                <div className="w-full max-w-xl lg:max-w-lg lg:ml-auto grid grid-cols-2 gap-y-6 sm:gap-y-7 lg:gap-y-8 gap-x-4 sm:gap-x-8 lg:gap-x-10">
+              <div className="min-w-0">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:gap-y-18">
                   
                   {/* 1. Active Concerns */}
-                  <div className="flex items-start gap-3 sm:gap-3.5">
-                    <div className="w-8 sm:w-9 h-8 sm:h-9 shrink-0 flex items-center justify-center pt-0.5 text-[#FFE500]">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 -translate-x-1 sm:-translate-x-2 lg:-translate-x-3">
+                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
                       <Briefcase 
-                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_0_10px_rgba(255,229,0,0.45)] drop-shadow-[0_0_10px_rgba(255,229,0,0.45)]" 
-                        strokeWidth={2.2} 
+                        className="size-full" 
+                        strokeWidth={1.5} 
                       />
                     </div>
-                    <div>
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-none mb-1 drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                    <div className="contents">
+                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
 
                         <StatCounter value={12} trigger={isAtAGlanceInView} duration={1.8} />
 
-                        <StatCounter value={14} trigger={isAtAGlanceInView} duration={1.8} />
+                       
 
                       </div>
-                      <div className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
                         ACTIVE CONCERNS
                       </div>
                     </div>
                   </div>
 
                   {/* 2. Employees */}
-                  <div className="flex items-start gap-3 sm:gap-3.5">
-                    <div className="w-8 sm:w-9 h-8 sm:h-9 shrink-0 flex items-center justify-center pt-0.5 text-[#FFE500]">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 pl-2 sm:pl-3 lg:pl-4">
+                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
                       <Users 
-                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] drop-shadow-[0_0_10px_rgba(255,229,0,0.45)]" 
-                        strokeWidth={2.2} 
+                        className="size-full" 
+                        strokeWidth={1.5} 
                       />
                     </div>
-                    <div>
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-none mb-1 drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                    <div className="contents">
+                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
                         <StatCounter value={1000} suffix="+" trigger={isAtAGlanceInView} duration={2.2} />
                       </div>
-                      <div className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
                         EMPLOYEES
                       </div>
                     </div>
                   </div>
 
                   {/* 3. Sectors */}
-                  <div className="flex items-start gap-3 sm:gap-3.5">
-                    <div className="w-8 sm:w-9 h-8 sm:h-9 shrink-0 flex items-center justify-center pt-0.5 text-[#FFE500]">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 -translate-x-1 sm:-translate-x-2 lg:-translate-x-3">
+                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
                       <PieChart 
-                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] drop-shadow-[0_0_10px_rgba(255,229,0,0.45)]" 
-                        strokeWidth={2.2} 
+                        className="size-full" 
+                        strokeWidth={1.5} 
                       />
                     </div>
-                    <div>
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-none mb-1 drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                    <div className="contents">
+                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
                         <StatCounter value={9} padZero={true} trigger={isAtAGlanceInView} duration={1.8} />
                       </div>
-                      <div className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
                         SECTORS
                       </div>
                     </div>
                   </div>
 
                   {/* 4. Land Projects */}
-                  <div className="flex items-start gap-3 sm:gap-3.5">
-                    <div className="w-8 sm:w-9 h-8 sm:h-9 shrink-0 flex items-center justify-center pt-0.5 text-[#FFE500]">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 pl-2 sm:pl-3 lg:pl-4">
+                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
                       <LandPlot 
-                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] drop-shadow-[0_0_10px_rgba(255,229,0,0.45)]" 
-                        strokeWidth={2.2} 
+                        className="size-full" 
+                        strokeWidth={1.5} 
                       />
                     </div>
-                    <div>
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-none mb-1 drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                    <div className="contents">
+                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
                         <StatCounter value={7} padZero={true} trigger={isAtAGlanceInView} duration={1.8} />
                       </div>
-                      <div className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
                         LAND PROJECTS
                       </div>
                     </div>
                   </div>
 
                   {/* 5. Resort & Hotel Projects */}
-                  <div className="flex items-start gap-3 sm:gap-3.5">
-                    <div className="w-8 sm:w-9 h-8 sm:h-9 shrink-0 flex items-center justify-center pt-0.5 text-[#FFE500]">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 -translate-x-1 sm:-translate-x-2 lg:-translate-x-3">
+                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
                       <Hotel 
-                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] drop-shadow-[0_0_10px_rgba(255,229,0,0.45)]" 
-                        strokeWidth={2.2} 
+                        className="size-full" 
+                        strokeWidth={1.5} 
                       />
                     </div>
-                    <div>
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-none mb-1 drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                    <div className="contents">
+                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
                         <StatCounter value={5} padZero={true} trigger={isAtAGlanceInView} duration={1.8} />
                       </div>
-                      <div className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
                         RESORT & HOTEL PROJECTS
                       </div>
                     </div>
                   </div>
 
                   {/* 6. Apartment Projects */}
-                  <div className="flex items-start gap-3 sm:gap-3.5">
-                    <div className="w-8 sm:w-9 h-8 sm:h-9 shrink-0 flex items-center justify-center pt-0.5 text-[#FFE500]">
+                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 pl-2 sm:pl-3 lg:pl-4">
+                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
                       <Building2 
-                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] drop-shadow-[0_0_10px_rgba(255,229,0,0.45)]" 
-                        strokeWidth={2.2} 
+                        className="size-full" 
+                        strokeWidth={1.5} 
                       />
                     </div>
-                    <div>
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-none mb-1 drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                    <div className="contents">
+                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
                         <StatCounter value={34} suffix="+" trigger={isAtAGlanceInView} duration={2.0} />
                       </div>
-                      <div className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
                         APARTMENT PROJECTS
                       </div>
                     </div>
@@ -1017,238 +1018,113 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
         </motion.div>
       </section>
 
-      {/* 5. OUR BUSINESS SECTORS (EXACTLY AS SEEN IN VIDEO) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        {/* Section Header Matching Other Sections */}
-        <div className="text-center mb-8 sm:mb-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-[#07681c] dark:text-green-400 uppercase tracking-wider">
-            Our Business Sectors
-          </h2>
-          <div className="w-12 h-1 bg-[#ffffff] mx-auto mt-2.5 rounded-full" />
-        </div>
+      <section aria-labelledby="business-sectors-heading" className="mx-auto max-w-340 px-4 pt-10 pb-14 sm:px-6 lg:px-8 lg:pt-14 lg:pb-18">
+        <h2 id="business-sectors-heading" className="mb-8 text-center text-2xl uppercase tracking-wide text-[#07681c] sm:mb-10 sm:text-3xl lg:text-4xl">
+          Our Business Sectors
+        </h2>
 
-        {/* 9-Card Flush Grid (3 rows x 3 columns on md+) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-0.5 bg-neutral-200/80 dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-xl border border-neutral-200 dark:border-neutral-800">
-          {BUSINESS_SECTORS.map((sector, idx) => {
-            const isHovered = activeSectorHover === sector.id;
-            return (
-              <div
-                key={sector.id}
-                onMouseEnter={() => setActiveSectorHover(sector.id)}
-                onMouseLeave={() => setActiveSectorHover(null)}
-                onPointerEnter={() => setActiveSectorHover(sector.id)}
-                onPointerLeave={() => setActiveSectorHover(null)}
-                onTouchStart={() => {
-                  setActiveSectorHover(sector.id);
-                }}
-                onClick={() => {
-                  if (sector.id === 'real-estate') {
-                    onNavigate({ type: 'sector', sectorId: 'real-estate' });
-                  } else if (sector.id === 'hotels-resorts') {
-                    onNavigate({ type: 'sector', sectorId: 'hotels-resorts' });
-                  } else {
-                    onNavigate({ type: 'division', divisionId: sector.divisionId });
-                  }
-                }}
-                className={`group relative h-60 sm:h-72 md:h-88 lg:h-105 overflow-hidden cursor-pointer select-text ${
-                  idx === 8 ? 'sm:col-span-2 md:col-span-1' : ''
-                }`}
-              >
-                {/* Background Image */}
-                <img
-                  src={sector.image}
-                  alt={sector.name}
-                  loading="lazy"
-                  decoding="async"
-                  className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-                    isHovered ? 'scale-105' : 'group-hover:scale-105'
-                  }`}
-                />
+        <div className="grid grid-cols-1 gap-2 rounded-xl bg-[#112720] p-2 sm:gap-3 sm:p-3 md:grid-cols-3 lg:h-[clamp(23rem,82vw,56rem)] lg:grid-cols-4">
+          {['grid-rows-[minmax(0,0.93fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.16fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.04fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.94fr)]'].map((rows, column) => (
+            <div key={rows} className={`contents lg:grid lg:min-h-0 lg:min-w-0 lg:gap-3 ${rows}`}>
+              {BUSINESS_SECTORS.filter((_, index) => (index === BUSINESS_SECTORS.length - 1 ? 3 : index % 4) === column).map((sector) => {
+                const isPreviewing = touchSector === sector.id;
+                const page: PageView =
+                  sector.id === 'real-estate' || sector.id === 'hotels-resorts'
+                    ? { type: 'sector', sectorId: sector.id }
+                    : { type: 'division', divisionId: sector.divisionId };
 
-                {/* Subtle Soft Top Gradient only behind text for crystal-clear readability without darkening the image */}
-                <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/50 via-black/15 to-transparent pointer-events-none" />
+                return (
+                  <article
+                    key={sector.id}
+                    style={{ order: BUSINESS_SECTORS.indexOf(sector) }}
+                    data-touch-preview={isPreviewing ? "" : undefined}
+                    className="group relative isolate aspect-[4/5] min-h-52 min-w-0 overflow-hidden rounded-md border-b border-emerald-200/25 bg-[#173b2d] sm:min-h-60 sm:rounded-lg lg:aspect-auto lg:min-h-0"
+                  >
+                    <img
+                      src={sector.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105 motion-safe:group-data-[touch-preview]:scale-105"
+                    />
+                    <button
+                      type="button"
+                      aria-labelledby={`business-sector-${sector.id}`}
+                      onPointerDown={(event) => {
+                        sectorPointerType.current = event.pointerType;
+                      }}
+                      onTouchStart={() => {
+                        sectorPointerType.current = 'touch';
+                      }}
+                      onKeyDown={() => {
+                        sectorPointerType.current = '';
+                      }}
+                      onClick={() => {
+                        const pointerType = sectorPointerType.current;
+                        sectorPointerType.current = '';
+                        const previewOnTap =
+                          pointerType === 'touch' ||
+                          pointerType === 'pen' ||
+                          (pointerType === 'mouse' && window.matchMedia('(max-width: 1023px)').matches);
+                        if (previewOnTap && !isPreviewing) {
+                          setTouchSector(sector.id);
+                          return;
+                        }
+                        setTouchSector(null);
+                        onNavigate(page);
+                      }}
+                      className="absolute inset-0 z-10 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-200"
+                    />
 
-                {/* Hover Green Overlay */}
-                <div className={`absolute inset-0 bg-[#006838]/85 transition-opacity duration-300 pointer-events-none ${
-                  isHovered ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-active:opacity-100'
-                }`} />
+                    <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#061b14] via-[#061b14]/55 to-transparent transition-opacity [@media(hover:none)]:opacity-0 lg:[@media(hover:hover)]:bg-none lg:[@media(hover:hover)]:bg-[#006838]/85 duration-300 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100 lg:[@media(hover:hover)]:group-focus-within:opacity-100 motion-reduce:transition-none" />
 
-                {/* Card Content at Top */}
-                <div className="absolute inset-x-0 top-0 p-4 sm:p-5 lg:p-6 flex flex-col items-start z-10 text-left">
-                  {/* Sector Title */}
-                  <h3 className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] font-bold font-heading text-white uppercase leading-tight tracking-wide drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                    {sector.titleLines.map((line, idx) => (
-                      <React.Fragment key={idx}>
-                        {line}
-                        {idx < sector.titleLines.length - 1 && <br />}
-                      </React.Fragment>
-                    ))}
-                  </h3>
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/90 via-[#071d16]/70 to-transparent opacity-0 transition-opacity duration-300 group-data-[touch-preview]:opacity-100 [@media(hover:none)]:group-has-[:focus-visible]:opacity-100 motion-reduce:transition-none" />
 
-                  {/* Animated Divider Line (expands from left to right) */}
-                  <div className={`w-16 sm:w-20 h-[2.5px] bg-white rounded-full my-2.5 sm:my-3 origin-left transition-transform duration-500 ease-out shadow-[0_1px_4px_rgba(0,0,0,0.8)] ${
-                    isHovered ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-active:scale-x-100'
-                  }`} />
+                    <div
+                      className={`pointer-events-none relative z-20 max-h-full overflow-y-auto p-3 text-white [text-shadow:0_1px_3px_#000b] transition-[opacity,translate,visibility] duration-500 sm:p-2.5 lg:p-4 motion-reduce:transition-none ${
+                        isPreviewing
+                          ? 'visible translate-y-0 opacity-100'
+                          : '[@media(hover:none)]:invisible [@media(hover:none)]:opacity-0 motion-safe:[@media(hover:none)]:-translate-y-2 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 motion-safe:lg:[@media(hover:hover)]:-translate-y-2 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100 lg:[@media(hover:hover)]:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0'
+                      }`}
+                    >
+                      <h3 id={`business-sector-${sector.id}`} className="text-balance wrap-break-word text-sm uppercase leading-snug lg:text-base">
+                        {sector.titleLines.join(' ')}
+                      </h3>
 
-                  {/* Animated Subsidiary / Concern Name or List */}
-                  {sector.concerns ? (
-                    <ul className={`w-full flex flex-col gap-1.5 sm:gap-2 transition-all duration-500 ease-out delay-75 ${
-                      isHovered
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-active:opacity-100 group-active:translate-y-0'
-                    }`}>
-                      {sector.concerns.map((concern, cIdx) => (
-                        <li
-                          key={cIdx}
-                          onClick={(e) => {
-                            if (concern.projectId) {
-                              e.stopPropagation();
-                              onNavigate({ type: 'project', projectId: concern.projectId });
-                            } else if (concern.divisionId) {
-                              e.stopPropagation();
-                              onNavigate({ type: 'division', divisionId: concern.divisionId });
-                            }
-                          }}
-                          className="group/item flex items-start gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] lg:text-xs font-semibold uppercase text-white leading-tight tracking-wide hover:text-[#FFE500] hover:translate-x-1 transition-all duration-200 cursor-pointer drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)]"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FFE500] shrink-0 mt-1 shadow-[0_0_6px_rgba(255,229,0,0.8)] group-hover/item:scale-125 transition-transform" />
-                          <span className="flex-1">{concern.name}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <div className={`w-full flex items-start gap-1.5 sm:gap-2 group/item text-[10px] sm:text-[11px] lg:text-xs font-semibold uppercase text-white leading-tight tracking-wide hover:text-[#FFE500] hover:translate-x-1 transition-all duration-200 cursor-pointer drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)] ${
-                      isHovered
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-active:opacity-100 group-active:translate-y-0'
-                    }`}>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFE500] shrink-0 mt-1 shadow-[0_0_6px_rgba(255,229,0,0.8)] group-hover/item:scale-125 transition-transform" />
-                      <span className="flex-1">{sector.concernName}</span>
+                      {sector.concerns ? (
+                        <ul className="mt-1.5 space-y-1 wrap-break-word text-xs leading-relaxed text-white/95">
+                          {sector.concerns.map((concern) => {
+                            const concernPage: PageView | undefined = concern.projectId
+                              ? { type: 'project', projectId: concern.projectId }
+                              : concern.divisionId
+                                ? { type: 'division', divisionId: concern.divisionId }
+                                : undefined;
+
+                            return (
+                              <li key={concern.name}>
+                                {concernPage ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => onNavigate(concernPage)}
+                                    className="pointer-events-auto cursor-pointer rounded-sm text-left hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-green-200"
+                                  >
+                                    {concern.name}
+                                  </button>
+                                ) : concern.name}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ) : (
+                        <div className="mt-1.5 text-[11px] leading-snug text-green-100">{sector.concernName}</div>
+                      )}
                     </div>
-                  )}
-                  
-                </div>
-
-                {/* Bottom Card Border: Animates from left to right */}
-                <div className={`absolute bottom-0 inset-x-0 h-1 bg-white origin-left transition-transform duration-500 ease-out z-20 ${
-                  isHovered ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-active:scale-x-100'
-                }`} />
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-
-
-      {/* 6. OUR VISION, OUR MISSION, OUR VALUES (Dark Green, Yellow Titles, Hover Scale, No Shadow) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-
-
-
-            <div className="relative overflow-hidden rounded-3xl p-8 sm:p-10 bg-linear-to-br from-[#0c2411] via-[#09190a] to-[#040e06] text-white border border-[#16361a] hover:border-[#FFE500]/60 transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
-            {/* Geometric Polygon Facet Background */}
-            <svg className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <polygon points="0,0 200,80 120,250 0,180" fill="white" opacity="0.4"/>
-              <polygon points="200,80 400,0 350,220 120,250" fill="white" opacity="0.6"/>
-              <polygon points="400,0 400,280 350,220" fill="white" opacity="0.3"/>
-              <polygon points="0,180 120,250 80,450 0,500" fill="white" opacity="0.5"/>
-              <polygon points="120,250 350,220 280,400 80,450" fill="white" opacity="0.7"/>
-              <polygon points="350,220 400,280 400,500 280,400" fill="white" opacity="0.4"/>
-              <polygon points="80,450 280,400 400,500 0,500" fill="white" opacity="0.3"/>
-            </svg>
-            
-            <div className="relative z-10">
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#FFE500] tracking-wide uppercase transition-colors">
-                OUR MISSION
-              </h3>
-              <div className="w-full h-px bg-[#FFE500]/90 group-hover:bg-[#FFE500]/70 my-5 transition-colors" />
-              <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal">
-                To weave excellence with every strand of our work . We shall continue fostering harmony and trust with our partners, customers and communities, creating positive footprints in the fields we operate. The goal is to ensure that we are the best in class in all our endeavors.
-              </p>
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-0.75 origin-left scale-x-0 bg-green-100 transition-transform duration-300 group-hover:scale-x-100 group-focus-within:scale-x-100 group-data-[touch-preview]:scale-x-100 motion-reduce:transition-none" />
+                  </article>
+                );
+              })}
             </div>
-          </div>
-          
-
-          {/* Card 1: OUR VISION */}
-          <div className="relative overflow-hidden rounded-3xl p-8 sm:p-10 bg-linear-to-br from-[#0e2914] via-[#091911] to-[#040e06] text-white border border-[#16361a] hover:border-[#FFE500]/60 transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
-            {/* Geometric Polygon Facet Background */}
-            <svg className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <polygon points="0,0 200,80 120,250 0,180" fill="white" opacity="0.4"/>
-              <polygon points="200,80 400,0 350,220 120,250" fill="white" opacity="0.6"/>
-              <polygon points="400,0 400,280 350,220" fill="white" opacity="0.3"/>
-              <polygon points="0,180 120,250 80,450 0,500" fill="white" opacity="0.5"/>
-              <polygon points="120,250 350,220 280,400 80,450" fill="white" opacity="0.7"/>
-              <polygon points="350,220 400,280 400,500 280,400" fill="white" opacity="0.4"/>
-              <polygon points="80,450 280,400 400,500 0,500" fill="white" opacity="0.3"/>
-            </svg>
-            
-            <div className="relative z-10">
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#FFE500] tracking-wide uppercase transition-colors">
-                OUR VISION
-              </h3>
-              <div className="w-full h-px bg-[#FFE500]/90 group-hover:bg-[#FFE500]/70 my-5 transition-colors" />
-              <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal">
-                Build on a legacy of trust to reach new heights of excellence through responsible business and unwavering commitment
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2: OUR MISSION */}
-
-
-          <div className="relative overflow-hidden rounded-3xl p-8 sm:p-10 bg-linear-to-br from-[#0c2411] via-[#09190a] to-[#040e06] text-white border border-[#16361a] hover:border-[#FFE500]/60 transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
-            {/* Geometric Polygon Facet Background */}
-            <svg className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <polygon points="0,0 200,80 120,250 0,180" fill="white" opacity="0.4"/>
-              <polygon points="200,80 400,0 350,220 120,250" fill="white" opacity="0.6"/>
-              <polygon points="400,0 400,280 350,220" fill="white" opacity="0.3"/>
-              <polygon points="0,180 120,250 80,450 0,500" fill="white" opacity="0.5"/>
-              <polygon points="120,250 350,220 280,400 80,450" fill="white" opacity="0.7"/>
-              <polygon points="350,220 400,280 400,500 280,400" fill="white" opacity="0.4"/>
-              <polygon points="80,450 280,400 400,500 0,500" fill="white" opacity="0.3"/>
-            </svg>
-            
-            <div className="relative z-10">
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#FFE500] tracking-wide uppercase transition-colors">
-                OUR MISSION
-              </h3>
-              <div className="w-full h-px bg-[#FFE500]/90 group-hover:bg-[#FFE500]/70 my-5 transition-colors" />
-              <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal">
-                To weave excellence with every strand of our work. We shall continue fostering harmony and trust with our partners, customers and communities, creating positive footprints in the fields we operate. The goal is to ensure that we are the best in class in all our endeavors.
-              </p>
-            </div>
-          </div>
-
-
-          {/* Card 3: OUR VALUES */}
-          <div className="relative overflow-hidden rounded-3xl p-8 sm:p-10 bg-linear-to-br from-[#0c2411] via-[#09190a] to-[#040e06] text-white border border-[#16361a] hover:border-[#FFE500]/60 transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
-            {/* Geometric Polygon Facet Background */}
-            <svg className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <polygon points="0,0 200,80 120,250 0,180" fill="white" opacity="0.4"/>
-              <polygon points="200,80 400,0 350,220 120,250" fill="white" opacity="0.6"/>
-              <polygon points="400,0 400,280 350,220" fill="white" opacity="0.3"/>
-              <polygon points="0,180 120,250 80,450 0,500" fill="white" opacity="0.5"/>
-              <polygon points="120,250 350,220 280,400 80,450" fill="white" opacity="0.7"/>
-              <polygon points="350,220 400,280 400,500 280,400" fill="white" opacity="0.4"/>
-              <polygon points="80,450 280,400 400,500 0,500" fill="white" opacity="0.3"/>
-            </svg>
-            
-            <div className="relative z-10">
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#FFE500] tracking-wide uppercase transition-colors">
-                OUR VALUES
-              </h3>
-              <div className="w-full h-px bg-[#FFE500]/90 group-hover:bg-[#FFE500]/70 my-5 transition-colors" />
-              <div className="space-y-3.5 text-base sm:text-lg text-neutral-200 font-medium">
-                <div>Trust</div>
-                <div>Integrity</div>
-                <div>Responsibility</div>
-                <div>Creativity</div>
-              </div>
-            </div>
-          </div>
-
+          ))}
         </div>
       </section>
 
@@ -1260,7 +1136,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       >
 
         <div className="mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-[#154b32] uppercase tracking-wider">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#154b32] uppercase leading-tight tracking-wide text-balance">
             WHAT OUR CLIENTS SAY
           </h2>
         </div>
@@ -1324,7 +1200,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                     </div>
 
                     {/* Review text */}
-                    <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed italic mb-6 select-text">
+                    <p className="text-sm text-neutral-700 leading-[1.75] mb-6 select-text">
                       "{testimonial.comment}"
                     </p>
                   </div>
@@ -1352,11 +1228,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-sm text-neutral-900 truncate font-heading tracking-wide">
+                      <h4 className="text-sm font-semibold leading-snug text-neutral-900 wrap-break-word">
                         {testimonial.name}
                       </h4>
                      
-                      <p className="text-[10px] text-neutral-500 truncate">
+                      <p className="mt-1 text-xs leading-relaxed text-neutral-600 wrap-break-word">
                         {testimonial.project}
                       </p>
                     </div>

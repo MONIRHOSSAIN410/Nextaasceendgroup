@@ -1,4 +1,4 @@
-﻿import { ProjectData, DivisionData, LeaderData, NewsItem } from '../types';
+import { ProjectData, DivisionData, LeaderData, NewsItem } from '../types';
 
 export const LEADERS: LeaderData[] = [
   {
@@ -29,7 +29,7 @@ export const LEADERS: LeaderData[] = [
     name: 'Khandoker Asadur Rahman',
     title: 'Founder, Chief Advisor, Chairman & COO',
     roleDescription: 'Aasceend Group',
-    photoUrl: '/assets/images/khandoker_asadur_rahman.jpg',
+    photoUrl: '/assets/images/chairman-coo-portrait.jpg',
     bioParagraphs: [
       '<strong>Khandoker Asadur Rahman</strong> is an influential business leader and the visionary <strong>Founder, Chief Advisor, Chairman & COO</strong> of <strong>Aasceend Group</strong>, one of Bangladesh’s fastest-emerging multi-sector business conglomerates. With a distinguished leadership presence, deep professional insight, and an unwavering commitment to sustainable development, he has played a central role in guiding Aasceend Group toward rapid and transformative growth since its establishment.',
       'Mr. Rahman has been instrumental in shaping the Group’s strategic foundation since its inception in <strong>2022</strong>. With an exceptional ability to foresee market trends and identify future opportunities, he set out to create a modern and forward-thinking corporate institution built on <strong>innovation, ethical governance, and long-term value creation</strong>. His strong principles, strategic clarity, and disciplined approach quickly positioned Aasceend Group as a progressive and reliable entity within Bangladesh’s competitive business arena.',
@@ -71,11 +71,11 @@ export const LEADERS: LeaderData[] = [
   {
     id: 'deputy-md',
     name: 'Khandoker Moinur Rahman',
-    title: 'Founder, Chief Advisor, Deputy Managing Director',
+    title: 'Founder, Vice Chief Advisor, Deputy Managing Director',
     roleDescription: 'Aasceend Group',
-    photoUrl: '/assets/images/khandoker_moinur_rahman.jpg',
+    photoUrl: '/assets/images/deputy-managing-director-portrait.jpg',
     bioParagraphs: [
-      '<strong>Khandoker Moinur Rahman</strong> is a high-energy, results-oriented leader and the <strong>Founder, Chief Advisor, Deputy Managing Director</strong> of <strong>Aasceend Group</strong>, one of Bangladesh’s fastest-growing multi-sector business conglomerates. With a strong focus on modernizing business processes and an unyielding commitment to excellence, he has quickly positioned himself as a driving force in the Group’s operational success. His leadership style is characterized by a “ground-up” approach that ensures flawless execution across all divisions.',
+      '<strong>Khandoker Moinur Rahman</strong> is a high-energy, results-oriented leader and the <strong>Founder, Vice Chief Advisor, Deputy Managing Director</strong> of <strong>Aasceend Group</strong>, one of Bangladesh’s fastest-growing multi-sector business conglomerates. With a strong focus on modernizing business processes and an unyielding commitment to excellence, he has quickly positioned himself as a driving force in the Group’s operational success. His leadership style is characterized by a “ground-up” approach that ensures flawless execution across all divisions.',
       'Since the Group’s inception in <strong>2022</strong>, <strong>Khandoker Moinur Rahman</strong> has been instrumental in translating complex strategies into actionable results. From the very outset, he demonstrated a bold vision to redefine modern business practices through <strong>digital transformation and disciplined project management</strong>. His deep understanding of emerging technologies, coupled with a passion for efficiency, has enabled the Group to maintain its momentum while expanding rapidly into diverse sectors.',
       'Under his dynamic leadership, <strong>Aasceend Group</strong> has thrived through its versatile business entities, including <strong>Aasceend Property Development Ltd.</strong>, <strong>Aasceend Town Development Ltd.</strong>, <strong>Aasceend Holdings Ltd.</strong>, <strong>Aasceend Global Education & Consultancy Ltd.</strong>, <strong>Aasceend Systems Ltd.</strong>, <strong>Aasceend Media Ltd.</strong>, <strong>Aasceend Garments Ltd.</strong>, and the <strong>Aasceend Foundation</strong>. Each entity reflects his commitment to integrity, innovation, and value-driven growth within the country’s competitive landscape.',
       'A hallmark of Khandoker Moinur Rahman’s leadership is his exceptional ability to manage large-scale projects and ensure their successful implementation through <strong>vision-driven teamwork</strong>. His <strong>strategic foresight and dedication to building trusted professional teams</strong> have transformed Aasceend Group into a symbol of reliability and modern entrepreneurship. The Group’s ventures in real estate, town development, and garments highlight his belief in <strong>diversified and sustainable progress</strong>.',
@@ -139,7 +139,7 @@ export const PROJECTS: ProjectData[] = [
 
 'Purbachal 300 Feet Road','120 Feet Jalsiri Avenue Road','Notun Bazar 100 Feet Madani Avenue road','Banshree Staff Quarter Road','Aftabnagar 100 Feet Avenue Road',
 
-'Purbachal 100 Feet Road','120 Feet Road(Jalsiri Avenue Road)','Notun Bazar 100 Feet Madani Avenue','Banshree Staff Quarter Road','Aftabnagar 100 Feet Avenue Road'
+
 
     ],
     investmentReasons: [
@@ -153,11 +153,9 @@ export const PROJECTS: ProjectData[] = [
       '8. Well-organized project layout design by skilled and renowned urban planners.',
       '9. 40% of the land is used for welfare purposes and to maintain environmental balance.',
       '10. Facility to purchase after visiting the project.',
-
       '11. 24-hour security ensure.',
 
-      '11. 24-hour security project.',
-  '12. A 100-feet wide main road inside the project.',
+      '12. A 100-feet wide main road inside the project.',
       '13. There are no roads narrower than 30 feet in the project.'
     ],
     roadNetwork: [
@@ -382,7 +380,7 @@ export const PROJECTS: ProjectData[] = [
 
 
     locationHighlights: [
-      'Just 2 minutes drive from the Dhaka-Mawa Expressway',
+      'Dhaka-Mawa 300 feet expressway',
       '20 minutes from Motijheel ',
      
     ],
@@ -396,14 +394,10 @@ export const PROJECTS: ProjectData[] = [
       'Professionally designed layout by experienced and renowned urban planners.',
       '40% of the total land is allocated for public welfare and environmental balance.',
       'On-site project visit facility available before purchase.',
-      '24/7 security services for complete safety.',
+      '24/7 security services are ensured.',
       '100-feet wide main road inside the project.',
       'No internal road is narrower than 30 feet.',
-
       'Strategic location near Dhaka-Mawa Highway Expressway',
-
-      'Strategic location near Dhaka–Mawa Highway Expressway',
-
       'Attractive investment opportunity',
       'Flexible and buyer-friendly installment facilities',
       'On-site project visit facility available before purchase'
@@ -622,7 +616,7 @@ locationHighlights: [
     tagline: 'Where Modern Luxury Meets Nature’s Serenity',
     category: 'resort',
     heroImage: '/assets/images/eden_paradise_resort_featured.jpg',
-    projectLogoUrl: '/assets/projects/eden_logo_hd.png',
+    projectLogoUrl: '/assets/projects/eden_paradise_logo_transparent.png',
     logoBadgeText: 'EDEN Paradise Resort',
     galleryImages: [
       '/assets/images/eden_paradise_resort_featured.jpg',
@@ -631,12 +625,7 @@ locationHighlights: [
     location: '',
     banglaLocation: 'প্রাকৃতিক গ্রিন হিল ভ্যালি করিডোর',
     totalLandArea: '',
-
-    totalPlots: '',
-
-    
-
-    purchaseStatus: 'Exclusive Membership & Ownership',
+purchaseStatus: 'Exclusive Membership & Ownership',
     plotAreaPercent: 'Natural Forest Reserve & Tea Gardens',
     facilitiesPercent: 'Resort Hub, Spa & Organic Farm',
     standardPlotSizes: 'Custom Timber Villas & Suites',
@@ -771,6 +760,9 @@ locationHighlights: [
   {
     id: 'soa-resort',
     name: 'Soa Resort',
+    googleMapsUrl: 'https://www.google.com/maps/place/SOA+Resort/@23.8713199,90.5123691,415m/data=!3m1!1e3!4m6!3m5!1s0x3755cf00631bd683:0xb34c29abb322649d!8m2!3d23.8712347!4d90.51304!16s%2Fg%2F11zg434jf7',
+    mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1800!2d90.51304!3d23.8712347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755cf00631bd683%3A0xb34c29abb322649d!2sSOA%20Resort!5e0!3m2!1sen!2sbd',
+    satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1800!2d90.51304!3d23.8712347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755cf00631bd683%3A0xb34c29abb322649d!2sSOA%20Resort!5e1!3m2!1sen!2sbd',
     banglaName: '',
     tagline: 'Exquisite Luxury Surrounded by Pristine Nature',
     category: 'resort',
@@ -784,7 +776,6 @@ locationHighlights: [
     location: 'Purbachal,Dhaka',
     banglaLocation: '',
     totalLandArea: '108 Bigha ',
-    totalPlots: 'Multi level Eco Suite & Resorts',
     purchaseStatus: '',
     plotAreaPercent: '',
     facilitiesPercent: '',
@@ -799,7 +790,7 @@ locationHighlights: [
     earthFilling: 'Preserved Natural Terrain & Hill Contour Architecture',
     handoverSchedule: 'Phase 1 Handover December 2026',
     vat: 'Inclusive as per corporate terms',
-    approvalStatus: 'Tourism Board & Department of Environment Approved',
+    approvalStatus: 'BLDA Registered',
     developmentStatus: 'Construction in Progress',
     description: 'Aasceend Group stands as a dynamic and forward-thinking conglomerte,proudly rooted in the vibrant economic landscape of bangladesh. Our very name-meaning "to climb" or "to rise" -reflects our enduring mission:to empower progress and land our nation, our partners,and our people towards a future of prosperity.',
     locationHighlights: [

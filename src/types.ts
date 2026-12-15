@@ -22,7 +22,7 @@ export interface ProjectData {
   logoBadgeText: string;
   location: string;
   totalLandArea: string;
-  totalPlots: string;
+  totalPlots?: string;
   purchaseStatus: string;
   plotAreaPercent: string;
   facilitiesPercent: string;

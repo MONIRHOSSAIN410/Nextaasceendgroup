@@ -1,6 +1,7 @@
-﻿import React from 'react';
+import React from 'react';
 import { Phone, Mail, MapPin, ArrowRight, Facebook, Instagram, Youtube } from 'lucide-react';
 import { PageView } from '../types';
+import { NavbarBrand } from './Header';
 
 interface FooterProps {
   onNavigate: (view: PageView) => void;
@@ -14,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="bg-linear-to-r from-green-900 via-green-800 to-green-900 rounded-2xl p-5 sm:p-8 shadow-xl border border-emerald-700/50 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h3 className="text-xl sm:text-2xl font-bold font-heading text-white mb-1">
+            <h3 className="text-xl sm:text-2xl font-semibold font-heading text-white mb-1">
               Ready to Build Your Dream? Let’s Start the Conversation
             </h3>
             {/* <p className="text-emerald-200 text-sm">
@@ -24,11 +25,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <a
-              href="tel:+8801896006310"
+              href="tel:+8801896006370"
               className="flex items-center gap-2 bg-green-700/80 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold border border-green-500/40 transition-colors"
             >
               <Phone className="w-4 h-4 text-green-300" />
-              <span className="font-mono">+880 1896-006310</span>
+              <span className="font-mono">01896006370</span>
             </a>
 
          
@@ -46,18 +47,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
               className="inline-block text-left cursor-pointer group"
               aria-label="Aasceend Group Home"
             >
-              {/* White background container removed */}
-              <img
-                src="/assets/images/aasceend_logo_official_green_dark_bg.png"
-                alt="Aasceend Group"
-                className="h-10 sm:h-11 w-auto object-contain group-hover:scale-105 transition-transform"
-              />
+              <NavbarBrand />
             </button>
-
-            <p className="text-emerald-100 font-serif italic text-base leading-snug">
-              "Your Dreams, Our Commitment.<br />
-              Building Structures, Creating Ecosystems."
-            </p>
 
             <p className="text-xs text-green-300/80 leading-relaxed max-w-sm">
               A forward-looking conglomerate driving sustainable urban development, technology infrastructure, academic consultancy, and high-impact industrial ventures across Bangladesh.
@@ -101,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
 
           {/* Get In Touch - Offices Column */}
           <div className="lg:col-span-8 space-y-6">
-            <h4 className="text-lg font-bold font-heading text-white border-b border-green-800 pb-2">
+            <h4 className="text-lg font-semibold font-heading text-white border-b border-green-800 pb-2">
               Get In Touch
             </h4>
 
@@ -122,11 +113,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
 
                 <div className="pt-2 border-t border-green-800/40 flex flex-col gap-1 text-xs">
                   <a
-                    href="tel:+8801896006310"
+                    href="tel:+8801896006370"
                     className="flex items-center gap-2 text-green-300 hover:text-white transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5 text-green-400" />
-                    <span className="font-mono">+880 1896-006310</span>
+                    <span className="font-mono">+880-1896006370</span>
                   </a>
                  </div>
               </div>
