@@ -61,7 +61,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3">
          
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+          <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white">
             {division.name}
           </h1>
           <p className="text-base sm:text-lg  font-light max-w-xl mx-auto">
@@ -92,7 +92,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
           />
           <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white max-w-2xl">
-            <h3 className="text-lg sm:text-2xl font-bold font-heading mb-1 text-white">
+            <h3 className="text-lg sm:text-2xl font-semibold font-heading mb-1 text-white">
               {division.concernName}
             </h3>
             {/* <p className="text-xs sm:text-sm text-neutral-200">
@@ -105,7 +105,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
       {/* 3. Approach & Capabilities (6 Cards as shown in video) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-green-600 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white">
             {division.approachTitle}
           </h2>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-xl mx-auto">
@@ -123,7 +123,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
               <div className="w-12 h-12 rounded-2xl bg-green-100 dark:bg-green-950/60 text-green-600 flex items-center justify-center">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white">
+              <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
                 {cap.title}
               </h3>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -139,7 +139,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
         <section className="bg-neutral-100/70 dark:bg-neutral-900/40 py-16 border-y border-neutral-200 dark:border-neutral-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-green-600 dark:text-white uppercase tracking-wider">
+              <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white uppercase tracking-wider">
                 Projects In Progress
               </h2>
               {/* <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
@@ -166,7 +166,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
                       {proj.logoBadgeText}
                     </div>
 
-                    <h3 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white">
+                    <h3 className="text-2xl font-semibold font-heading text-neutral-900 dark:text-white">
                       {proj.name}
                     </h3>
 
@@ -217,7 +217,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
       {/* 5. Vision Statement */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="bg-green-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-green-700 text-center space-y-4">
-          <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
+          <h3 className="text-xl sm:text-2xl font-semibold font-heading text-white">
             Vision in {division.name}
           </h3>
           <p className="text-sm sm:text-base text-green-100 leading-relaxed max-w-2xl mx-auto">
@@ -241,11 +241,11 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
               />
             </div>
           ) : (
-            <div className="w-14 h-14 rounded-2xl bg-green-600 text-white font-extrabold text-2xl flex items-center justify-center mb-3 shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-green-600 text-white font-semibold text-2xl flex items-center justify-center mb-3 shadow-md">
               A
             </div>
           )}
-          <div className="text-lg font-extrabold font-heading text-neutral-900 dark:text-white tracking-wide">
+          <div className="text-lg font-semibold font-heading text-neutral-900 dark:text-white tracking-wide">
             {division.concernLogoText}
           </div>
           {/* <div className="text-xs text-green-600 dark:text-green-400 font-semibold mt-1">

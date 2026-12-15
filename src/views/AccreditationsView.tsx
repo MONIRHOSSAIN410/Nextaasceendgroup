@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+﻿import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { 
   Award, 
@@ -120,7 +120,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+            className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-heading text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
           >
             Accreditations &amp; Awards
           </motion.h1>
@@ -149,7 +149,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
       {/* 2. ACCREDITATIONS CARDS GRID */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-green-600 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white tracking-tight">
             Institutional Certifications
           </h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
@@ -173,7 +173,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
                   <div className="w-12 h-12 rounded-2xl bg-green-100 dark:bg-green-950/60 text-green-600 dark:text-green-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                  <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -222,7 +222,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white space-y-6">
          
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold font-heading tracking-tight leading-snug drop-shadow-md">
+          <h2 className="text-2xl sm:text-4xl font-semibold font-heading tracking-tight leading-snug drop-shadow-md">
             Zero Tolerance on Title Ambiguity. 100% Freehold Ownership Guaranteed.
           </h2>
 
@@ -257,7 +257,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
           <div className="w-12 h-12 bg-green-100 dark:bg-emerald-950/60 text-green-600 dark:text-green-400 rounded-2xl mx-auto flex items-center justify-center">
             <Scale className="w-6 h-6" />
           </div>
-          <h3 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white">
+          <h3 className="text-2xl font-semibold font-heading text-neutral-900 dark:text-white">
             Want to Inspect Project Certifications in Person?
           </h3>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-lg mx-auto leading-relaxed">

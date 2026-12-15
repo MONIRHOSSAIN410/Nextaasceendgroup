@@ -66,7 +66,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white tracking-tight">
             Privacy Policy
           </h1>
         </div>
@@ -104,7 +104,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4 relative overflow-hidden">
               <div className="absolute top-0 left-0 h-1.5 w-full bg-linear-to-r from-green-500 to-green-600" />
               
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-neutral-900 dark:text-white flex items-center gap-2.5">
+              <h2 className="text-xl sm:text-2xl font-semibold font-heading text-neutral-900 dark:text-white flex items-center gap-2.5">
                 <Shield className="w-5 h-5 text-green-600" />
                 <span>Scope &amp; Data Controller Notice</span>
               </h2>
@@ -125,7 +125,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     1
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     Information We May Collect From You
                   </h2>
                 </div>
@@ -198,7 +198,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     2
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     How Do We Use Your Information?
                   </h2>
                 </div>
@@ -260,7 +260,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     3
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     Storing and Securing Your Personal Information
                   </h2>
                 </div>
@@ -328,7 +328,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     4
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     Sharing Your Personal Information
                   </h2>
                 </div>
@@ -390,7 +390,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     5
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     Links to Third-Party Websites
                   </h2>
                 </div>
@@ -408,7 +408,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     6
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     Your Rights
                   </h2>
                 </div>
@@ -461,7 +461,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-sm">
                     7
                   </div>
-                  <h2 className="text-xl font-bold font-heading text-neutral-900 dark:text-white">
+                  <h2 className="text-xl font-semibold font-heading text-neutral-900 dark:text-white">
                     Updates to This Privacy Notice
                   </h2>
                 </div>
@@ -485,7 +485,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                     <Mail className="w-3.5 h-3.5" />
                     <span>8. How to Contact Us</span>
                   </div>
-                  <h2 className="text-2xl font-bold font-heading text-white">
+                  <h2 className="text-2xl font-semibold font-heading text-white">
                     Get in Touch with Our Data Governance Team
                   </h2>
                   <p className="text-xs sm:text-sm text-green-200/90 leading-relaxed">
@@ -495,7 +495,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
 
                 {/* Direct Contact Bar */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  <a
+                  {/* <a
                     href="mailto:info@aasceendgroup.com"
                     className="flex items-center gap-3 p-3.5 rounded-2xl bg-green-900/60 hover:bg-green-800/80 border border-green-700/50 text-white transition-colors min-w-0"
                   >
@@ -504,7 +504,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                       <span className="text-[11px] text-green-300 uppercase tracking-wider block">Official Email</span>
                       <span className="text-xs sm:text-sm font-semibold break-all">info@aasceendgroup.com</span>
                     </div>
-                  </a>
+                  </a> */}
 
                   <a
                     href="tel:+8801896006310"
@@ -579,7 +579,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4">
               <div className="flex items-center gap-2.5 text-green-700 dark:text-green-400">
                 <ShieldCheck className="w-5 h-5" />
-                <h3 className="font-bold font-heading text-sm text-neutral-900 dark:text-white">
+                <h3 className="font-semibold font-heading text-sm text-neutral-900 dark:text-white">
                   Privacy at a Glance
                 </h3>
               </div>

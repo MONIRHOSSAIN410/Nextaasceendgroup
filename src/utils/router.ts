@@ -1,4 +1,4 @@
-﻿import { PageView } from '../types';
+import { PageView } from '../types';
 import { LEADERS, PROJECTS, DIVISIONS } from '../data/mockData';
 
 function normalizeSlug(value: string): string {
@@ -20,7 +20,7 @@ const DIVISION_ALIASES: Record<string, string> = {
 };
 
 const PROJECT_ALIASES: Record<string, string> = {
-  'soa-resort': 'soa-resort',
+  'chhoya-soa-resort': 'soa-resort',
   'ag-six-point-town': 'ag-six-point-town',
   'ag-six-point-resort': 'ag-six-point-resort',
 };
@@ -219,4 +219,32 @@ export function pathToView(pathname: string, hash?: string): PageView {
     default:
       return { type: 'home' };
   }
+}
+
+/** Generates canonical pages and supported legacy paths for static hosting. */
+export function getStaticPaths(): string[][] {
+  const singlePages = [
+    'home', 'about', 'about-us', 'investor', 'investors', 'privacy', 'privacy-policy',
+    'accreditations', 'accreditation', 'awards', 'news', 'photos', 'photo-gallery',
+    'videos', 'video-gallery', 'environment', 'csr', 'contact', 'contact-us',
+  ];
+  const groups: [string[], string[]][] = [
+    [['leader', 'leaders', 'leadership'], LEADERS.map(({ id }) => id)],
+    [['sector', 'sectors'], ['real-estate', 'hotels-resorts', 'hotel-resort']],
+    [['division', 'divisions', 'sister-concerns', 'concerns'], [
+      ...DIVISIONS.map(({ id }) => id),
+      ...Object.keys(DIVISION_ALIASES),
+    ]],
+    [['project', 'projects'], [...PROJECTS.map(({ id }) => id), ...Object.keys(PROJECT_ALIASES)]],
+    [['media'], ['news', 'photos', 'photo', 'videos', 'video']],
+    [['sustainability'], ['environment', 'csr']],
+  ];
+
+  return [
+    ...singlePages.map((page) => [page]),
+    ...groups.flatMap(([prefixes, ids]) => prefixes.flatMap((prefix) => [
+      [prefix],
+      ...[...new Set(ids)].map((id) => [prefix, id]),
+    ])),
+  ];
 }

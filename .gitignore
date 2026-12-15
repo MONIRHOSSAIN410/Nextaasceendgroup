@@ -10,3 +10,7 @@ coverage/
 *.webm
 *.mov
 config.bat
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

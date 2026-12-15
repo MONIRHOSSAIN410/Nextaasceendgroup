@@ -1,16 +1,5 @@
 ﻿import React from 'react';
-import { 
-  ShieldCheck, 
-  Clock, 
-  TrendingUp, 
-  Scale, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Building, 
-  CheckCircle2,
-  FileCheck
-} from 'lucide-react';
+import { ShieldCheck,Clock,TrendingUp,Scale,Phone,MapPin} from 'lucide-react';
 import { PageView } from '../types';
 
 interface InvestorViewProps {
@@ -47,7 +36,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
       {/* 3. Why Invest with Aasceend? (4 Pillars from video) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-green-600 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white">
             Why Invest with Aasceend?
           </h2>
           <div className="w-16 h-1 bg-green-600 mx-auto mt-3 rounded-full"/>
@@ -60,7 +49,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white mb-2">
+              <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white mb-2">
                 100% Legal Certainty
               </h3>
               <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -86,7 +75,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white mb-2">
+              <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white mb-2">
                 Strategic Land Bank
               </h3>
             
@@ -98,7 +87,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
               <Scale className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white mb-2">
+              <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white mb-2">
                 Governance & Ethics
               </h3>
               <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -113,7 +102,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
       {/* 4. Our Vision for the Future */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="bg-neutral-100 dark:bg-neutral-800/60 rounded-3xl p-8 sm:p-10 border border-neutral-200 dark:border-neutral-700 text-center space-y-3">
-          <h3 className="text-2xl font-bold font-heading text-green-600 dark:text-white">
+          <h3 className="text-2xl font-semibold font-heading text-green-600 dark:text-white">
             Our Vision for the Future
           </h3>
           <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl mx-auto">
@@ -126,7 +115,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
       <section className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="bg-green-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-green-700 space-y-6">
           <div className="text-center">
-            <h3 className="text-2xl font-bold font-heading text-white">
+            <h3 className="text-2xl font-semibold font-heading text-white">
               Contact Our Investor Relations Team
             </h3>
             <p className="text-xs text-green-200 mt-1">
@@ -149,12 +138,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
-              <Mail className="w-4 h-4 text-green-400 shrink-0" />
-              <span>
-                <strong>Email:</strong> <span className="text-white">info@aasceend.com</span>
-              </span>
-            </div>
+            
           </div>
 
           <div className="pt-2 text-center">

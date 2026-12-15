@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Play, 
   ArrowRight, 
@@ -41,19 +41,20 @@ export const MediaView: React.FC<MediaViewProps> = ({
     <div className="pb-16 space-y-12">
       
       {/* 1. Header Hero Banner */}
-      <section className="relative pt-28 pb-16 bg-neutral-900 text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      <section className="relative pt-28 pb-16 bg-neutral-900 text-white overflow-hidden lg:flex lg:min-h-svh lg:items-center lg:justify-center lg:pb-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 [clip-path:inset(0)]">
           <img
-            src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1600&q=80"
-            alt="Media Center"
-            className="w-full h-full object-cover opacity-25"
+            src="/assets/images/media-center-hero.webp"
+            alt=""
+            fetchPriority="high"
+            className="fixed inset-0 h-svh w-full object-cover object-center motion-reduce:absolute motion-reduce:h-full"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-950/75 to-slate-950/35" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3">
          
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white capitalize">
+          <h1 className={"font-semibold font-heading text-white capitalize " + (activeTab === 'videos' ? 'text-4xl sm:text-6xl lg:text-8xl' : 'text-3xl sm:text-5xl')}>
             {activeTab === 'news' ? 'News & Events' : activeTab === 'photos' ? 'Photo Gallery' : 'Video Gallery'}
           </h1>
           {/* <p className="text-sm sm:text-base text-white font-light">
@@ -117,20 +118,58 @@ export const MediaView: React.FC<MediaViewProps> = ({
         
         {/* NEWS & EVENTS TAB */}
         {activeTab === 'news' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {NEWS_ITEMS.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setSelectedPhoto(item.image)}
-                className="bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-xl transition-all duration-300 aspect-4/3 cursor-pointer"
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-            ))}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            {NEWS_ITEMS.map((item) => {
+              const dateParts = /^([A-Za-z]+) (\d{1,2}(?:[–-]\d{1,2})?), (\d{4})$/.exec(item.date);
+              const dateHighlight = dateParts ? dateParts[2] : item.date;
+              const dateNote = dateParts ? `${dateParts[1]} ${dateParts[3]}` : '';
+
+              return (
+                <article key={item.id} className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-emerald-900/40 bg-[#006838] text-white shadow-sm">
+                  <div className="aspect-video overflow-hidden bg-[#233c30]">
+                    <img
+                      src={item.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105"
+                    />
+                  </div>
+
+                  <div className="relative flex flex-1 flex-col border-t border-emerald-100/20 px-4 pb-5 sm:px-5">
+                    <span className="sr-only">{item.date}</span>
+                    <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <div aria-hidden="true" className="flex items-end gap-2">
+                        <span
+                          className="-mt-8 shrink-0 bg-clip-text font-sans text-[clamp(2.75rem,6vw,4.75rem)] font-medium leading-none tracking-tight text-transparent"
+                          style={{
+                            backgroundImage: 'linear-gradient(to bottom, transparent 46%, #86efac 46%)',
+                            WebkitTextStroke: '1px #86efac',
+                          }}
+                        >
+                          {dateHighlight}
+                        </span>
+                        {dateNote && <span className="whitespace-nowrap pb-0.5 text-xs text-emerald-100 sm:text-sm">{dateNote}</span>}
+                      </div>
+                      <span className="rounded-full border border-emerald-100/45 px-2.5 py-0.5 text-[11px] leading-snug text-emerald-100">
+                        {item.category}
+                      </span>
+                    </div>
+
+                    <h2 id={`media-${item.id}`} className="mt-3 text-base uppercase leading-snug tracking-wide text-white sm:text-lg">
+                      {item.title}
+                    </h2>
+                  </div>
+
+                  <button
+                    type="button"
+                    aria-labelledby={`media-${item.id}`}
+                    onClick={() => setSelectedPhoto(item.image)}
+                    className="absolute inset-0 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-200"
+                  />
+                </article>
+              );
+            })}
           </div>
         )}
 
@@ -207,7 +246,7 @@ export const MediaView: React.FC<MediaViewProps> = ({
                 </div>
 
                 <div className="p-5">
-                  <h3 className="text-sm font-bold font-heading text-neutral-900 dark:text-white line-clamp-2 leading-snug group-hover:text-emerald-600 transition-colors">
+                  <h3 className="text-sm font-semibold font-heading text-neutral-900 dark:text-white line-clamp-2 leading-snug group-hover:text-emerald-600 transition-colors">
                     {vid.title}
                   </h3>
                   <div className="text-[11px] text-green-600 dark:text-green-400 font-semibold mt-2 flex items-center gap-1">

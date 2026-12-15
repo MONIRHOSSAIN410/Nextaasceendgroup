@@ -192,7 +192,7 @@ export const RealEstateSectorView: React.FC<RealEstateSectorViewProps> = ({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="w-full text-center text-3xl font-bold font-heading leading-tight sm:text-4xl lg:text-8xl tracking-tighter drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+            className="w-full text-center text-3xl font-semibold font-heading leading-tight sm:text-4xl lg:text-8xl tracking-tighter drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
           >
              {currentSector.title}
 
@@ -203,7 +203,7 @@ export const RealEstateSectorView: React.FC<RealEstateSectorViewProps> = ({
       {/* 2. Companies Card Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-5xl mx-auto mb-12">
-          <h2 className="text-base sm:text-2xl md:text-3xl lg:text-4xl font-extrabold font-heading text-[#09663a] uppercase tracking-wide whitespace-nowrap">
+          <h2 className="text-base sm:text-2xl md:text-3xl lg:text-4xl font-semibold font-heading text-[#09663a] uppercase tracking-wide whitespace-nowrap">
             {currentSector.sectionTitle}
           </h2>
           <div className="w-16 h-1 bg-[#0a7040] mx-auto mt-3 rounded-full" />
@@ -260,7 +260,7 @@ export const RealEstateSectorView: React.FC<RealEstateSectorViewProps> = ({
                         {company.category}
                       </div>
                     )}
-                    <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-neutral-900 leading-tight hover:text-green-700 transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-semibold font-heading text-neutral-900 leading-tight hover:text-green-700 transition-colors">
                       {company.name}
                     </h3>
                     {company.banglaName && (

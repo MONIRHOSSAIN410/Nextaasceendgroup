@@ -307,7 +307,7 @@ export const SisterConcernsCarousel: React.FC<SisterConcernsCarouselProps> = ({
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28 select-text">
       <div className="text-center mb-8">
-        <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#154b32] uppercase tracking-wider">
+        <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-[#154b32] uppercase tracking-wider">
           SISTER CONCERNS
         </h2>
         <div className="w-12 h-1  mx-auto mt-2 rounded-full" />

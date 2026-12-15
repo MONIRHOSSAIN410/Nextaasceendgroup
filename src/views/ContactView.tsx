@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare, ExternalLink, Facebook, Instagram, Youtube } from 'lucide-react';
 import { PageView } from '../types';
@@ -69,7 +69,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="w-full text-center text-4xl sm:text-6xl lg:text-8xl font-bold font-heading leading-tight tracking-tighter text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+            className="w-full text-center text-4xl sm:text-6xl lg:text-8xl font-semibold font-heading leading-tight tracking-tighter text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
           >
             Get In Touch
           </motion.h1>
@@ -185,7 +185,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
             
             {/* Direct Communication */}
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
-              <h3 className="text-lg font-bold font-heading text-green-700 dark:text-white border-b border-neutral-100 dark:border-neutral-800 pb-3">
+              <h3 className="text-lg font-semibold font-heading text-green-700 dark:text-white border-b border-neutral-100 dark:border-neutral-800 pb-3">
                 Direct Communication
               </h3>
               
@@ -201,13 +201,13 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
                 </a>
 
                 <a 
-                  href="tel:+8801896006310" 
+                  href="tel:+8801896006370" 
                   className="flex items-center gap-3 text-neutral-700 dark:text-neutral-300 hover:text-green-600 transition-colors"
                 >
                   <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-950/60 text-green-600 flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <span className="font-mono font-bold text-green-700 dark:text-green-400">+88 01896 006310</span>
+                  <span className="font-mono font-bold text-green-700 dark:text-green-400">01896006370</span>
                 </a>
 
                 <a 
@@ -305,7 +305,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
       <section className="w-full bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           {/* <div>
-            <h3 className="text-lg font-bold font-heading text-neutral-900 dark:text-white">
+            <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
               Corporate Headquarters Location
             </h3>
             <p className="text-xs text-neutral-500">

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { PageView } from '../types';
 import { LEADERS } from '../data/mockData';
 
@@ -9,10 +9,10 @@ interface LeaderViewProps {
 }
 
 const LEADER_HEADINGS: Record<string, string> = {
-  ceo: 'MESSAGE FROM MD & CEO',
+  ceo: 'MESSAGE FROM  Managing Director & CEO',
   'co-chairman': 'MESSAGE FROM CHAIRMAN & COO',
   'vice-chairman': 'MESSAGE FROM VICE CHAIRMAN',
-  'deputy-md': 'MESSAGE FROM DEPUTY MD',
+  'deputy-md': 'MESSAGE FROM DEPUTY Managing Director',
 };
 
 export const LeaderView: React.FC<LeaderViewProps> = ({
@@ -37,7 +37,7 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold font-heading text-white leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold font-heading text-white leading-tight">
             {currentLeader.title}
           </h1>
         </div>
@@ -89,8 +89,8 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
             </div>
 
             {/* Right / Bottom Column: Fixed Heading, Scrollable Message Body, Fixed Signature */}
-            <div className="lg:col-span-7 lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-light tracking-wide text-neutral-800 uppercase leading-tight mb-4 sm:mb-5 lg:mb-6 shrink-0">
+            <div className="@container lg:col-span-7 lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3">
+              <h2 style={{ fontWeight: 600 }} className={`tracking-normal text-neutral-800 uppercase leading-snug mb-4 sm:mb-5 lg:mb-6 shrink-0 ${currentLeader.id === 'co-chairman' ? 'whitespace-nowrap text-[min(40px,5.5cqi)]' : 'text-balance text-2xl sm:text-3xl lg:text-[40px]'}`}>
                 {headingText}
               </h2>
 
