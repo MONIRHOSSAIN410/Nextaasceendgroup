@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
-    "start": "serve out -l 3000",
+    "dev": "node init && next dev --hostname 0.0.0.0",
+    "build": "node init && next build",
+    "start": "node init && serve out -l 3000",
     "preview": "npm run start",
     "lint": "next typegen && tsc --noEmit"
   },
