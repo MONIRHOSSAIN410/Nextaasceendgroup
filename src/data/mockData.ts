@@ -112,7 +112,7 @@ export const PROJECTS: ProjectData[] = [
     location: 'Nogorpara bazar,Kayet para,Rupganj,Narayanganj',
     banglaLocation: 'নগরপাড়া বাজার, কায়েতপাড়া, রূপগঞ্জ, নারায়ণগঞ্জ',
     totalLandArea: '1,300 Bigha',
-    totalPlots: '6400',
+    totalPlots: '6,400',
 
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14605.18!2d90.4891579!3d23.7624828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7000c37367b%3A0xa80943e53cdba861!2sPurbachal%20Aasceend%20Town!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14605.18!2d90.4891579!3d23.7624828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7000c37367b%3A0xa80943e53cdba861!2sPurbachal%20Aasceend%20Town!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sb',
@@ -133,7 +133,7 @@ export const PROJECTS: ProjectData[] = [
     vat: '5% of the total value of the Plot',
     approvalStatus: 'BLDA Registered, NHA & RAJUK Endorsed',
     developmentStatus: 'Ongoing',
-    description: 'Purbachal Aasceend Town is a thoughtfully planned and modern township designed for the future of comfortable living. Strategically developed to offer a perfect balance between urban convenience and natural serenity, this project creates an environment where residents can truly experience the true essence of living close to nature. With its peaceful, noise-free surroundings and beautifully landscaped spaces, Purbachal Aasceend Town provides an ideal setting for a relaxed and harmonious lifestyle—away from the chaos of the city yet seamlessly connected to its opportunities.',
+    description: 'Purbachal Aasceend Town is a thoughtfully planned township that brings modern living closer to nature. Its landscaped green spaces and peaceful surroundings create room for quiet walks, time outdoors and everyday moments with family. The township offers a more relaxed pace of life while keeping residents connected to the city and its opportunities. For those who value both a calm home environment and the convenience of urban living, Purbachal Aasceend Town brings the two together in one community.',
     locationHighlights: [
   
 
@@ -1688,6 +1688,15 @@ export const SISTER_CONCERNS: SisterConcernEntry[] = [
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'news-award-presentation',
+    title: 'Award Presentation Ceremony',
+    date: 'December 16, 2026',
+    category: 'Awards',
+    summary: 'Attendees gather on stage for the presentation of commemorative plaques.',
+    image: '/assets/images/news-award-presentation.webp',
+    readTime: '1 min read'
+  },
+  {
     id: 'news-1',
     title: 'Aasceend Group Showcases Flagship Township Projects at Real Estate Expo',
     date: '2026',
@@ -1719,7 +1728,7 @@ export const NEWS_ITEMS: NewsItem[] = [
 
 
 export const GALLERY_PHOTOS = [
-  { url: '/assets/sectors/property_development.jpg', title: 'Real Estate — Aasceend Property Development Limited', category: 'Real Estate' },
+  { url: '/assets/sectors/real_estate_business_sector.jpg', title: 'Real Estate — Aasceend Property Development Limited', category: 'Real Estate' },
   { url: '/assets/sectors/hotels_resorts.jpg', title: 'Hotels & Resorts — Aasceend Hotels & Resorts Limited', category: 'Hotels & Resorts' },
   { url: '/assets/sectors/global_education_featured.jpg', title: 'Global Education — Aasceend Global Education & Consultancy Limited', category: 'Global Education' },
   { url: '/assets/sectors/agro_fisheries.jpg', title: 'Agro & Fisheries — Aasceend Agro & Fisheries Limited', category: 'Agro & Fisheries' },
@@ -1733,6 +1742,12 @@ export const GALLERY_PHOTOS = [
 
 
 export const GALLERY_VIDEOS = [
+  {
+    title: 'Aasceend Group – Architectural Showcase',
+    duration: '1:00',
+    thumbnail: '/assets/images/aasceend-group-architectural-showcase.webp',
+    videoUrl: '/assets/videos/aasceend-group-architectural-showcase.mp4'
+  },
   {
     title: 'Purbachal Aasceend Town - Apartments & Customized Payment Plan',
     duration: '0:10',

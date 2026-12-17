@@ -9,6 +9,8 @@ function hasNestedScroll(event: WheelEvent) {
   });
 }
 
+const wheelEasingTimeMs = 115;
+
 export function enableSoftWheelScroll() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
@@ -38,7 +40,7 @@ export function enableSoftWheelScroll() {
     const remaining = target - currentY;
     const next = Math.abs(remaining) <= 1
       ? target
-      : currentY + Math.sign(remaining) * Math.max(1, Math.abs(remaining) * (1 - Math.exp(-elapsed / 68)));
+      : currentY + Math.sign(remaining) * Math.max(1, Math.abs(remaining) * (1 - Math.exp(-elapsed / wheelEasingTimeMs)));
 
     window.scrollTo({ top: next, behavior: 'instant' });
     previousY = window.scrollY;

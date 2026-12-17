@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare, ExternalLink, Facebook, Instagram, Youtube } from 'lucide-react';
 import { PageView } from '../types';
 
@@ -17,21 +17,13 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
   const [mapViewMode, setMapViewMode] = useState<'roadmap' | 'satellite'>('roadmap');
 
   const mapEmbedUrl =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1800.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
   const satelliteEmbedUrl =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1800.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
   const googleMapsUrl =
     'https://www.google.com/maps/place/Aasceend+Group/@23.8108213,90.4120118,238m/data=!3m1!1e3!4m10!1m2!2m1!1saasceend+group!3m6!1s0x3755c70037d2b6d3:0x2f78cb0586f781b4!8m2!3d23.8104611!4d90.4128959!15sCg5hYXNjZWVuZCBncm91cFoQIg5hYXNjZWVuZCBncm91cJIBEGNvcnBvcmF0ZV9vZmZpY2XgAQA!16s%2Fg%2F11wn5b99pk?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D';
 
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start']
-  });
-
-  const heroY = useTransform(heroScroll, [0, 1], ['0%', '40%']);
-  const heroScale = useTransform(heroScroll, [0, 1], [1.02, 1.18]);
-  const heroOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.25]);
+  const prefersReducedMotion = useReducedMotion();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,26 +34,21 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
   return (
     <div className="space-y-12 sm:space-y-16">
       
-      {/* 1. Header Hero Banner with Parallax */}
+      {/* 1. Header Hero Banner */}
       <section
-        ref={heroRef}
-        className="relative min-h-[70vh] sm:min-h-[80vh] lg:min-h-screen flex items-center justify-center pt-28 pb-20 bg-neutral-950 text-white overflow-hidden"
+        className="relative min-h-svh flex items-center justify-center pt-28 pb-20 bg-neutral-950 text-white overflow-hidden"
       >
-        {/* Parallax Image Layer */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <motion.div
-            style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
-            className="absolute top-[-25%] left-[-10%] w-[120%] h-[150%] origin-center"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80"
-              alt="Contact"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-neutral-950/35" />
-            <div className="absolute inset-0 bg-linear-to-t from-neutral-950/85 via-neutral-950/40 to-neutral-950/20" />
-            <div className="absolute inset-0 bg-radial from-green-900/30 via-transparent to-transparent" />
-          </motion.div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <video
+            src="/assets/videos/contact-hero.mp4?v=3"
+            autoPlay={!prefersReducedMotion}
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="size-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-neutral-950/55 via-neutral-950/25 to-neutral-950/15" />
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -304,18 +291,19 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
       {/* 3. FULL-WIDTH INTERACTIVE MAP (ZERO LEFT/RIGHT EMPTY SPACE) */}
       <section className="w-full bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* <div>
-            <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
+          <div>
+            <h2 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
               Corporate Headquarters Location
-            </h3>
+            </h2>
             <p className="text-xs text-neutral-500">
               Aasceend Group, Baridhara DOHS, Dhaka - 1206, Bangladesh
             </p>
-          </div> */}
-          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto shrink-0">
+          </div>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
             <div className="inline-flex p-1 bg-neutral-100 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs">
               <button
                 type="button"
+                aria-pressed={mapViewMode === 'roadmap'}
                 onClick={() => setMapViewMode('roadmap')}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   mapViewMode === 'roadmap'
@@ -327,6 +315,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               </button>
               <button
                 type="button"
+                aria-pressed={mapViewMode === 'satellite'}
                 onClick={() => setMapViewMode('satellite')}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   mapViewMode === 'satellite'
@@ -338,7 +327,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               </button>
             </div>
 
-            {/* <a
+            <a
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -346,7 +335,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
             >
               <span>Open in Google Maps</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a> */}
+            </a>
           </div>
         </div>
 

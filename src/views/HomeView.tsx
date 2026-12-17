@@ -106,7 +106,7 @@ const BUSINESS_SECTORS: BusinessSector[] = [
       { name: 'Aasceend Town Development Limited', divisionId: 'town-development' },
       { name: 'Aasceend Holdings Limited', divisionId: 'holdings' },
     ],
-    image: '/assets/sectors/property_development.jpg'
+    image: '/assets/sectors/real_estate_business_sector.jpg'
   },
   {
     id: 'hotels-resorts',
@@ -250,7 +250,7 @@ const CLIENT_TESTIMONIALS: Testimonial[] = [
     role: 'Plot Owner',
     project: 'Purbachal  Town',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&auto=format&fit=crop&q=80',
+    avatar: '/assets/images/testimonial-portrait-1.webp',
     initials: 'RI',
     comment: "Investing in Purbachal Aasceend Town has been one of the wisest decisions for my family's future. The legal transparency, timely land registration, and well-engineered layout set a high standard in Bangladesh's real estate sector. The corporate team at Baridhara DOHS was exceptionally supportive throughout.",
     date: 'October 2024'
@@ -261,7 +261,7 @@ const CLIENT_TESTIMONIALS: Testimonial[] = [
     role: 'Resident & Investor',
     project: ' Green Town',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&auto=format&fit=crop&q=80',
+    avatar: '/assets/images/testimonial-portrait-2.webp',
     initials: 'FY',
     comment: 'What truly impressed me about Aasceend Green Town is their dedication to sustainable urban living and ample open green spaces. Clear mutation papers and genuine developer accountability gave us complete peace of mind. Aasceend Group truly honors their commitment.',
     date: 'August 2024'
@@ -272,7 +272,7 @@ const CLIENT_TESTIMONIALS: Testimonial[] = [
     role: 'Managing Director, Apex Logistics Ltd.',
     project: 'Corporate Logistics Partner',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&auto=format&fit=crop&q=80',
+    avatar: '/assets/images/testimonial-portrait-3.webp',
     initials: 'TC',
     comment: 'Our long-term collaboration with Aasceend Group across logistics and system solutions has been seamless. Their visionary leadership, strict adherence to deadlines, and strong corporate ethics make them an exceptional conglomerate partner in Bangladesh.',
     date: 'November 2024'
@@ -283,7 +283,7 @@ const CLIENT_TESTIMONIALS: Testimonial[] = [
     role: 'Club Member & Guest',
     project: 'EDEN Paradise Resort',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&auto=format&fit=crop&q=80',
+    avatar: '/assets/images/testimonial-portrait-4.webp',
     initials: 'KA',
     comment: 'The architectural elegance and tranquil ambiance at EDEN Paradise Resort are world-class. From premier hospitality to scenic natural surroundings, Aasceend Group has built a retreat that truly redefines luxury tourism and resort living in Bangladesh.',
     date: 'December 2024'
@@ -294,7 +294,7 @@ const CLIENT_TESTIMONIALS: Testimonial[] = [
     role: 'Commercial Landowner',
     project: ' Eastern Town',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=160&auto=format&fit=crop&q=80',
+    avatar: '/assets/images/testimonial-portrait-5.webp',
     initials: 'SH',
     comment: "Aasceend Group's long-term master planning and engineering rigor are remarkable. Their head office provided seamless end-to-end guidance, answering every query with total transparency. Highly recommended for genuine, hassle-free real estate investment.",
     date: 'January 2025'
@@ -1210,8 +1210,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                     <div className="relative shrink-0">
                       <img
                         src={testimonial.avatar}
-                        alt={testimonial.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-green-600/30 group-hover:border-green-600 transition-colors"
+                        alt=""
+                        className="w-12 h-12 rounded-full object-cover"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
                           const fallback = e.currentTarget.nextElementSibling as HTMLElement;
@@ -1220,7 +1220,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                       />
                       <div 
                         style={{ display: 'none' }}
-                        className="w-12 h-12 rounded-full bg-linear-to-br from-green-700 to-green-900 text-white font-bold text-sm items-center justify-center border-2 border-green-600/30"
+                        className="w-12 h-12 rounded-full bg-linear-to-br from-green-700 to-green-900 text-white font-bold text-sm items-center justify-center"
                       >
                         {testimonial.initials}
                       </div>

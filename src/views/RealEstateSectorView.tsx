@@ -1,16 +1,11 @@
 ﻿import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
-  Building2,
+
   ArrowRight,
-  ArrowLeft,
+
   CheckCircle2,
-  TrendingUp,
-  Layers,
-  MapPin,
-  ShieldCheck,
-  ChevronRight,
-  Phone
+ 
 } from 'lucide-react';
 
 import { PageView } from '../types';

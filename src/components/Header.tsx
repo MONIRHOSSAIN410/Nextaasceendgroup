@@ -743,7 +743,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                     className="block w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 transition-colors text-neutral-800 cursor-pointer"
                   >
-                    Environment & Ecology
+                    Environment
                   </a>
                   <a
                     href="#sustainability-csr"
@@ -1198,7 +1198,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => handleNav({ type: 'sustainability', tab: 'environment' })}
                 className="block w-full text-left py-2 px-2 text-xs font-medium text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
-                Environment &amp; Ecology
+                Environment
               </button>
               <button
                 onClick={() => handleNav({ type: 'sustainability', tab: 'csr' })}

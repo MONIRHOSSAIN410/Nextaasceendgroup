@@ -111,13 +111,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-green-800/40 flex flex-col gap-1 text-xs">
+                <div className="flex flex-col items-start gap-2 border-t border-green-800/40 pt-3 text-sm">
                   <a
                     href="tel:+8801896006370"
                     className="flex items-center gap-2 text-green-300 hover:text-white transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5 text-green-400" />
-                    <span className="font-mono">+880-1896006370</span>
+                    <span className="whitespace-nowrap font-medium tabular-nums">+8801896-006370</span>
+                  </a>
+                  <a
+                    href="tel:+8801896006310"
+                    className="flex items-center gap-2 text-green-300 hover:text-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-green-400" />
+                    <span className="whitespace-nowrap font-medium tabular-nums">+8801896-006310</span>
                   </a>
                  </div>
               </div>
