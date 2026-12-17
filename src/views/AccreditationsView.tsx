@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { 
   Award, 
@@ -22,16 +22,6 @@ interface AccreditationsViewProps {
 
 export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNavigate, onRequestCall }) => {
   // Parallax refs and scroll progress
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start']
-  });
-
-  // Smooth parallax transformations for hero
-  const heroY = useTransform(heroScroll, [0, 1], ['0%', '40%']);
-  const heroScale = useTransform(heroScroll, [0, 1], [1.02, 1.18]);
-  const heroOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.25]);
 
   // Mid-page parallax banner refs
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -91,29 +81,20 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
       
       {/* 1. HERO BANNER WITH FLUID PARALLAX BACKGROUND */}
       <section 
-        ref={heroRef}
-        className="relative min-h-105 sm:min-h-135 flex items-center justify-center pt-28 pb-16 bg-neutral-950 text-white overflow-hidden"
+        className="relative min-h-105 sm:min-h-135 lg:min-h-svh flex items-center justify-center pt-28 pb-16 lg:pb-28 bg-neutral-950 text-white overflow-hidden"
       >
-        {/* Parallax Image Layer */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <motion.div 
-            style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
-            className="absolute top-[-25%] left-[-10%] w-[120%] h-[150%] origin-center"
-          >
-            <img
-              src="/assets/images/bd_corp_hq_1793793604296.jpg"
-              alt="Aasceend Accreditations & Corporate Governance"
-              className="w-full h-full object-cover object-center"
-            />
-            {/* Cinematic subtle dark overlay for crisp typography */}
-            <div className="absolute inset-0 bg-neutral-950/45" />
-            <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/50 to-neutral-950/30" />
-            <div className="absolute inset-0 bg-linear-to-r from-neutral-950/60 via-transparent to-neutral-950/60" />
-          </motion.div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 [clip-path:inset(0)]">
+          <img
+            src="/assets/images/accreditations-hero.webp"
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[center_66%] lg:fixed lg:h-svh lg:w-[116%] lg:max-w-none lg:object-[left_60%] lg:motion-reduce:absolute lg:motion-reduce:h-full"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-neutral-950/30 via-neutral-950/35 to-neutral-950/50" />
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5 py-16">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5 py-16 -translate-y-12 sm:-translate-y-16 lg:-translate-y-[18svh]">
          
 
           <motion.h1 
@@ -125,24 +106,6 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
             Accreditations &amp; Awards
           </motion.h1>
 
-          <motion.p 
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
-            className="text-base sm:text-lg text-green-200/90 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
-          >
-            Recognized by national housing regulators, land development associations, and civic planning authorities across Bangladesh.
-          </motion.p>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
-            className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-neutral-300"
-          >
-            
-          
-          </motion.div>
         </div>
       </section>
 
@@ -150,7 +113,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
           <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-green-600 dark:text-white tracking-tight">
-            Institutional Certifications
+            INSTITUTIONAL CERTIFICATIONS
           </h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
             Every plot and master-planned township follows strict statutory compliance standards mandated by Bangladesh laws.

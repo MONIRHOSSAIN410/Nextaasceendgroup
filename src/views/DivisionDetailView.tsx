@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { 
   Building2, 
   MapPin, 
@@ -52,14 +52,14 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
           <img
             src={division.heroImage}
             alt={division.name}
-            className={`w-full h-full object-cover opacity-30 ${
+            className={`w-full h-full object-cover ${division.id === 'holdings' ? 'lg:opacity-30' : 'opacity-30'} ${
               division.id === 'education' ? 'object-top' : 'object-center'
             }`}
           />
-          <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent" />
+          <div className={`absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent ${division.id === 'holdings' ? 'hidden lg:block' : ''}`} />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3">
+        <div className={`relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3 ${division.id === 'holdings' ? 'max-lg:[text-shadow:0_1px_3px_#000,0_2px_10px_#000,0_4px_18px_#000]' : ''}`}>
          
           <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white">
             {division.name}

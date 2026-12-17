@@ -28,8 +28,6 @@ export default function App({ currentView }: { currentView: PageView }) {
   const router = useRouter();
 
   const [leadModalOpen, setLeadModalOpen] = useState(false);
-  const [leadModalType, setLeadModalType] = useState<'callback' | 'brochure'>('callback');
-  const [selectedBrochureProject, setSelectedBrochureProject] = useState<string | undefined>();
 
   useEffect(() => {
     if (!leadModalOpen) return enableSoftWheelScroll();
@@ -76,14 +74,6 @@ export default function App({ currentView }: { currentView: PageView }) {
   };
 
   const handleOpenCallback = () => {
-    setLeadModalType('callback');
-    setSelectedBrochureProject(undefined);
-    setLeadModalOpen(true);
-  };
-
-  const handleOpenBrochure = (projectName: string) => {
-    setLeadModalType('brochure');
-    setSelectedBrochureProject(projectName);
     setLeadModalOpen(true);
   };
 
@@ -163,7 +153,6 @@ export default function App({ currentView }: { currentView: PageView }) {
               projectId={currentView.projectId}
               onNavigate={handleNavigate}
               onRequestCall={handleOpenCallback}
-              onDownloadBrochure={handleOpenBrochure}
             />
           )}
 
@@ -176,11 +165,7 @@ export default function App({ currentView }: { currentView: PageView }) {
           )}
 
           {currentView.type === 'sustainability' && (
-            <SustainabilityView
-              initialTab={currentView.tab}
-              onNavigate={handleNavigate}
-              onRequestCall={handleOpenCallback}
-            />
+            <SustainabilityView tab={currentView.tab} />
           )}
 
           {currentView.type === 'contact' && (
@@ -198,12 +183,11 @@ export default function App({ currentView }: { currentView: PageView }) {
         onRequestCall={handleOpenCallback}
       />
 
-      {/* Lead Modal (Callback or Brochure) */}
+      {/* Lead Modal */}
       <LeadModal
         isOpen={leadModalOpen}
         onClose={() => setLeadModalOpen(false)}
-        type={leadModalType}
-        defaultProject={selectedBrochureProject}
+        type="callback"
       />
 
       {/* Persistent Floating Controls (WhatsApp, Call, BackToTop) */}

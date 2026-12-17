@@ -41,20 +41,20 @@ export const MediaView: React.FC<MediaViewProps> = ({
     <div className="pb-16 space-y-12">
       
       {/* 1. Header Hero Banner */}
-      <section className="relative pt-28 pb-16 bg-neutral-900 text-white overflow-hidden lg:flex lg:min-h-svh lg:items-center lg:justify-center lg:pb-28">
+      <section className="relative flex min-h-[50svh] items-center justify-center overflow-hidden bg-neutral-900 pt-28 pb-16 text-white lg:min-h-svh lg:pb-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 [clip-path:inset(0)]">
           <img
             src="/assets/images/media-center-hero.webp"
             alt=""
             fetchPriority="high"
-            className="fixed inset-0 h-svh w-full object-cover object-center motion-reduce:absolute motion-reduce:h-full"
+            className="absolute inset-0 h-full w-full object-cover object-[center_65%] lg:fixed lg:h-svh lg:object-center lg:motion-reduce:absolute lg:motion-reduce:h-full"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-slate-950/75 to-slate-950/35" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-950/50 to-slate-950/20 lg:from-slate-950/75 lg:to-slate-950/35" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3">
          
-          <h1 className={"font-semibold font-heading text-white capitalize " + (activeTab === 'videos' ? 'text-4xl sm:text-6xl lg:text-8xl' : 'text-3xl sm:text-5xl')}>
+          <h1 className={"text-3xl sm:text-5xl font-semibold font-heading text-white capitalize " + (activeTab === 'news' ? '' : 'lg:text-8xl')}>
             {activeTab === 'news' ? 'News & Events' : activeTab === 'photos' ? 'Photo Gallery' : 'Video Gallery'}
           </h1>
           {/* <p className="text-sm sm:text-base text-white font-light">
@@ -138,20 +138,20 @@ export const MediaView: React.FC<MediaViewProps> = ({
 
                   <div className="relative flex flex-1 flex-col border-t border-emerald-100/20 px-4 pb-5 sm:px-5">
                     <span className="sr-only">{item.date}</span>
-                    <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <div aria-hidden="true" className="flex items-end gap-2">
+                    <div className="grid min-h-15 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2">
+                      <div aria-hidden="true" className="flex min-w-0 flex-col items-start">
                         <span
-                          className="-mt-8 shrink-0 bg-clip-text font-sans text-[clamp(2.75rem,6vw,4.75rem)] font-medium leading-none tracking-tight text-transparent"
+                          className="-mt-5 bg-clip-text font-sans text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-none tracking-tight text-transparent tabular-nums"
                           style={{
-                            backgroundImage: 'linear-gradient(to bottom, transparent 46%, #86efac 46%)',
+                            backgroundImage: 'linear-gradient(to bottom, transparent 1.25rem, #86efac 1.25rem)',
                             WebkitTextStroke: '1px #86efac',
                           }}
                         >
                           {dateHighlight}
                         </span>
-                        {dateNote && <span className="whitespace-nowrap pb-0.5 text-xs text-emerald-100 sm:text-sm">{dateNote}</span>}
+                        {dateNote && <span className="mt-0.5 whitespace-nowrap text-xs leading-none text-emerald-100">{dateNote}</span>}
                       </div>
-                      <span className="rounded-full border border-emerald-100/45 px-2.5 py-0.5 text-[11px] leading-snug text-emerald-100">
+                      <span className="mt-3 justify-self-end whitespace-nowrap rounded-full border border-emerald-100/45 px-2.5 py-0.5 text-[11px] leading-snug text-emerald-100">
                         {item.category}
                       </span>
                     </div>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   MapPin,
-  Download,
   Phone,
   Send,
   CheckCircle2,
@@ -85,14 +84,12 @@ interface ProjectDetailViewProps {
   projectId: string;
   onNavigate: (view: PageView) => void;
   onRequestCall: () => void;
-  onDownloadBrochure: (projectName: string) => void;
 }
 
 export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
   projectId,
   onNavigate,
   onRequestCall,
-  onDownloadBrochure
 }) => {
   const project = PROJECTS.find((p) => p.id === projectId) || PROJECTS[0];
   const showPlotSizesSection = project.category !== 'resort' && project.category !== 'hotel';
@@ -135,13 +132,28 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
   const [emailAddress, setEmailAddress] = useState('');
   const [jobTitle, setJobTitle] = useState('');
   const [requirementsText, setRequirementsText] = useState('');
-  const [captchaOk, setCaptchaOk] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const enquiryWhatsAppUrl = 'https://wa.me/8801896006310';
+  const enquiryFieldClass = 'min-h-11 w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3 py-2.5 text-base text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:focus-visible:outline-neutral-400 sm:text-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:placeholder:text-neutral-400';
 
-  const handleRequirementsSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!fullName || !mobileNumber || !captchaOk) return;
-    setSubmitted(true);
+  const handleRequirementsSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const name = fullName.trim();
+    const mobile = mobileNumber.trim();
+    if (!name || !mobile) return;
+
+    const message = [
+      `Project enquiry: ${project.name}`,
+      `Plot size: ${katha}`,
+      `Facing: ${facing}`,
+      `Number of plots: ${plotsCount}`,
+      `Name: ${name}`,
+      `Mobile: ${mobile}`,
+      emailAddress.trim() && `Email: ${emailAddress.trim()}`,
+      jobTitle.trim() && `Profession: ${jobTitle.trim()}`,
+      requirementsText.trim() && `Requirements: ${requirementsText.trim()}`,
+    ].filter(Boolean).join('\n');
+
+    window.location.assign(`${enquiryWhatsAppUrl}?text=${encodeURIComponent(message)}`);
   };
 
   return (
@@ -194,6 +206,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
             {/* Left Headline */}
+
             {!project.heroVideo && (
               <div className="lg:col-span-6 space-y-4 text-left">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading text-white tracking-tight leading-tight">
@@ -224,6 +237,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                 </div>
 
                 {/* Specs List */}
+
                 <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
 
                   <div className="flex items-start gap-2">
@@ -344,11 +358,6 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               {/* Green Glass Door Shine / Reflection Highlight */}
               <div className="absolute inset-0 bg-linear-to-br from-white/50 via-green-500/5 to-transparent pointer-events-none rounded-3xl" />
 
-              {/* Green Glass Door Handle Accent Line */}
-              {project.id !== 'purbachal-aasceend-town' && (
-                <div className="absolute right-3.5 sm:right-4 top-7 bottom-7 w-[3.5px] rounded-full bg-green-600/30 group-hover:bg-[#006838] dark:group-hover:bg-green-400 transition-colors duration-300 pointer-events-none" />
-              )}
-
               <div className="relative items-center gap-3 pr-4">
                 <h2 className="text-2xl text-gray-600 uppercase sm:text-3xl font-semibold font-heading dark:text-white group-hover:text-[#006838] dark:group-hover:text-green-400 transition-colors">
                   Project Overview
@@ -435,6 +444,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                         className="relative flex border border-gray-200 dark:border-neutral-700 bg-neutral-50/60 dark:bg-neutral-800/80 rounded-xl px-4 sm:px-6.5 py-2.5 items-center gap-2 text-base sm:text-xl transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-[1.02] hover:shadow-md active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-[1.02] data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-[1.02] data-[active=true]:shadow-md cursor-pointer touch-manipulation"
                       >
                         {/* <div className="w-2 h-2 rounded-full bg-green-600" /> */}
+
                         <span>{road}</span>
                       </div>
                     );
@@ -444,6 +454,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             </div>
 
             {/* Why Invest in [Project Name] (From Video) */}
+
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
               <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold font-heading dark:text-white">
                 Why Invest In {project.name}?
@@ -529,6 +540,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             )}
 
             {/* Developer Information */}
+            
             {project.developerInfo && (
               <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-3">
                 <div className="flex items-center gap-3">
@@ -573,18 +585,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
           </div>
 
           {/* RIGHT 4 COLUMNS: ACTION BUTTONS & "SEND US YOUR REQUIREMENTS" FORM */}
-          <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          <div className="min-w-0 space-y-6 lg:col-span-4">
 
             {/* Quick Action Buttons */}
             <div className="space-y-2.5">
-              <button
-                onClick={() => onDownloadBrochure(project.name)}
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01] cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                <span>Project Brochure</span>
-              </button>
-
               <button
                 type="button"
                 onClick={() => {
@@ -598,7 +602,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               </button>
 
               <a
-                href="https://wa.me/8801896006310"
+                href={enquiryWhatsAppUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full bg-[#097e34] hover:bg-[#106d33] text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition-all"
@@ -609,179 +613,131 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             </div>
 
             {/* "Send us your Requirements" Form Card (Exact copy from video) */}
-            <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-xl">
-              <div className="border-b border-neutral-200 dark:border-neutral-800 pb-3 mb-4">
-                <h3 className="text-lg sm:text-xl font-semibold font-heading text-neutral-900 dark:text-white">
+            <div className="overflow-hidden rounded-2xl border border-green-900/15 bg-white shadow-lg shadow-green-950/10 dark:border-green-900 dark:bg-neutral-900">
+              <div className="flex items-center gap-3 bg-green-900 px-5 py-5 sm:px-6">
+                <MessageCircle aria-hidden="true" className="size-9 shrink-0 rounded-lg bg-white/10 p-2 text-green-200" />
+                <h3 className="font-heading text-lg font-semibold leading-tight text-white sm:text-xl">
                   Send us your Requirements
                 </h3>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 leading-snug">
-                  Share your plot size, facing, and details — we'll match you with the best available options.
-                </p>
               </div>
 
-              {submitted ? (
-                <div className="py-6 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-950/60 text-green-600 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-7 h-7" />
-                  </div>
-                  <h4 className="font-bold text-base">Requirements Logged</h4>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-300">
-                    Thank you, <span className="font-semibold">{fullName}</span>. An executive plot specialist will reach out with allotment sheets for {katha} ({facing}).
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-sm text-green-600 dark:text-green-400 font-semibold underline mt-2 block mx-auto"
-                  >
-                    Submit another requirement
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleRequirementsSubmit} className="space-y-3">
+              <form onSubmit={handleRequirementsSubmit} className="space-y-4 p-5 sm:p-6">
 
-                  {/* Select Katha & Select Facing */}
+                {/* Select Katha & Select Facing */}
                   
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1">
-                        Select Kattha
-                      </label>
-                      <select
-                        value={katha}
-                        onChange={(e) => setKatha(e.target.value)}
-                        className="w-full px-2.5 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                      >
-
-                        <option value="3 Katha">3 Katha</option>
-                        <option value="5 Katha">5 Katha</option>
-                        <option value="6 Katha">6 Katha</option>
-                        <option value="10 Katha">10 Katha</option>
-                        <option value="12 Katha">12 Katha</option>
-                        <option value="20 Katha">20 Katha</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1">
-                        Select Facing
-                      </label>
-                      <select
-                        value={facing}
-                        onChange={(e) => setFacing(e.target.value)}
-                        className="w-full px-2.5 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                      >
-                        <option value="South Facing">South Facing</option>
-                        <option value="North Facing">North Facing</option>
-                        <option value="East Facing">East Facing</option>
-                        <option value="West Facing">West Facing</option>
-                        <option value="Corner Plot">Corner Plot</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* How many plots */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1">
-                      How many plots
-                    </label>
+                    <label htmlFor="enquiry-plot-size" className="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-200">Plot size</label>
                     <select
-                      value={plotsCount}
-                      onChange={(e) => setPlotsCount(e.target.value)}
-                      className="w-full px-2.5 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                      id="enquiry-plot-size"
+                      value={katha}
+                      onChange={(e) => setKatha(e.target.value)}
+                      className={enquiryFieldClass}
                     >
-                      <option value="1">1 Plot</option>
-                      <option value="2">2 Plots (Adjacent)</option>
-                      <option value="3">3 Plots</option>
-                      <option value="4+">4+ Plots (Block)</option>
+
+                      <option value="3 Katha">3 Katha</option>
+                      <option value="5 Katha">5 Katha</option>
+                      <option value="6 Katha">6 Katha</option>
+                      <option value="10 Katha">10 Katha</option>
+                      <option value="12 Katha">12 Katha</option>
+                      <option value="20 Katha">20 Katha</option>
                     </select>
                   </div>
 
-                  {/* Personal details */}
                   <div>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Full Name *"
-                      className="w-full px-3 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                    />
+                    <label htmlFor="enquiry-plot-facing" className="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-200">Plot facing</label>
+                    <select
+                      id="enquiry-plot-facing"
+                      value={facing}
+                      onChange={(e) => setFacing(e.target.value)}
+                      className={enquiryFieldClass}
+                    >
+                      <option value="South Facing">South Facing</option>
+                      <option value="North Facing">North Facing</option>
+                      <option value="East Facing">East Facing</option>
+                      <option value="West Facing">West Facing</option>
+                      <option value="Corner Plot">Corner Plot</option>
+                    </select>
                   </div>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <input
-                      type="tel"
-                      required
-                      value={mobileNumber}
-                      onChange={(e) => setMobileNumber(e.target.value)}
-                      placeholder="Mobile Number *"
-                      className="w-full px-3 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                    />
-                    <input
-                      type="email"
-                      value={emailAddress}
-                      onChange={(e) => setEmailAddress(e.target.value)}
-                      placeholder="Email"
-                      className="w-full px-3 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                    />
-                  </div>
-
-                  <div>
-                    <input
-                      type="text"
-                      value={jobTitle}
-                      onChange={(e) => setJobTitle(e.target.value)}
-                      placeholder="Job Title / Profession"
-                      className="w-full px-3 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                    />
-                  </div>
-
-                  <div>
-                    <textarea
-                      rows={2}
-                      value={requirementsText}
-                      onChange={(e) => setRequirementsText(e.target.value)}
-                      placeholder="Tell us your requirements..."
-                      className="w-full px-3 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 focus:outline-none focus:ring-1 focus:ring-green-500 resize-none"
-                    />
-                  </div>
-
-                  {/* Captcha checkbox simulator */}
-                  <div
-                    onClick={() => setCaptchaOk(!captchaOk)}
-                    className="p-2.5 bg-neutral-100 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-center justify-between cursor-pointer select-none"
+                {/* How many plots */}
+                <div>
+                  <label htmlFor="enquiry-plot-count" className="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-200">Number of plots</label>
+                  <select
+                    id="enquiry-plot-count"
+                    value={plotsCount}
+                    onChange={(e) => setPlotsCount(e.target.value)}
+                    className={enquiryFieldClass}
                   >
-                    <div className="flex items-center gap-2">
-                      <div
-                        className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
-                          captchaOk
-                            ? 'bg-green-600 border-green-600 text-white'
-                            : 'border-neutral-400 bg-white dark:bg-neutral-700'
-                        }`}
-                      >
-                        {captchaOk && <CheckCircle2 className="w-3.5 h-3.5" />}
-                      </div>
-                      <span className="text-sm text-neutral-700 dark:text-neutral-300">
-                        I'm not a robot
-                      </span>
-                    </div>
-                    <div className="text-[10px] text-neutral-400 leading-tight text-right">
-                      reCAPTCHA
-                    </div>
-                  </div>
+                    <option value="1">1 Plot</option>
+                    <option value="2">2 Plots (Adjacent)</option>
+                    <option value="3">3 Plots</option>
+                    <option value="4+">4+ Plots (Block)</option>
+                  </select>
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={!captchaOk}
-                    className={`w-full py-3 rounded-xl text-sm font-bold transition-all shadow-md ${
-                      captchaOk
-                        ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer hover:scale-[1.01]'
-                        : 'bg-neutral-300 dark:bg-neutral-800 text-neutral-500 cursor-not-allowed'
-                    }`}
-                  >
-                    Submit
-                  </button>
-                </form>
-              )}
+                {/* Personal details */}
+                <div>
+                  <input
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    aria-label="Full Name *" placeholder="Full Name "
+                    className={enquiryFieldClass}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <input
+                    type="tel"
+                    required
+                    value={mobileNumber}
+                    onChange={(e) => setMobileNumber(e.target.value)}
+                    aria-label="Mobile Number " placeholder="Mobile Number *"
+                    className={enquiryFieldClass}
+                  />
+                  <input
+                    type="email"
+                    value={emailAddress}
+                    onChange={(e) => setEmailAddress(e.target.value)}
+                    aria-label="Email" placeholder="Email"
+                    className={enquiryFieldClass}
+                  />
+                </div>
+
+                <div>
+                  <input
+                    type="text"
+                    value={jobTitle}
+                    onChange={(e) => setJobTitle(e.target.value)}
+                    aria-label="Job Title / Profession" placeholder="Job Title / Profession"
+                    className={enquiryFieldClass}
+                  />
+                </div>
+
+                <div>
+                  <textarea
+                    rows={3}
+                    value={requirementsText}
+                    onChange={(e) => setRequirementsText(e.target.value)}
+                    aria-label="Tell us your requirements..." placeholder="Tell us your requirements..."
+                    className={enquiryFieldClass + ' resize-y'}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                >
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                  Continue to WhatsApp
+                </button>
+                <p className="text-center text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  Review your enquiry and tap Send in WhatsApp.
+                </p>
+              </form>
             </div>
 
           </div>
