@@ -1,17 +1,6 @@
-import React from 'react';
-import { 
-  Building2, 
-  MapPin, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles, 
-  Briefcase,
-  Layers,
-  TrendingUp,
-  ShieldCheck,
-  Globe
-} from 'lucide-react';
-import { PageView, DivisionData } from '../types';
+﻿import React from 'react';
+import { ArrowRight,CheckCircle2, } from 'lucide-react';
+import { PageView } from '../types';
 import { DIVISIONS, PROJECTS, SISTER_CONCERNS } from '../data/mockData';
 
 interface DivisionDetailViewProps {

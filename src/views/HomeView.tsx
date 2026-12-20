@@ -1,23 +1,6 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
-import { 
-  Building, 
-  ShieldCheck, 
-  Trees, 
-  Users, 
-  Layers, 
-  TrendingUp, 
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Hotel,
-  LandPlot,
-  Briefcase,
-  PieChart,
-  Star,
-  Quote,
-  CheckCircle2
-} from 'lucide-react';
+import { Building, ShieldCheck, Trees, Users, Layers, TrendingUp,ArrowLeft,ArrowRight,Building2,Hotel,LandPlot,Briefcase,PieChart,Star,Quote} from 'lucide-react';
 import { PageView } from '../types';
 import { PROJECTS, DIVISIONS } from '../data/mockData';
 import { SisterConcernsCarousel } from '../components/SisterConcernsCarousel';
@@ -553,7 +536,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
         <div className="flex flex-wrap items-center justify-center gap-4 pt-1 lg:justify-start">
           <button
             onClick={() => onNavigate({ type: 'project', projectId: HERO_SLIDES[currentSlide].projectId })}
-            className="bg-[#006838] hover:bg-[#00552e] text-white font-sans text-sm sm:text-base font-medium leading-snug px-7 py-4 rounded-xl shadow-lg shadow-black/40 flex items-center gap-3 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="bg-[#006838] hover:bg-[#105032] text-white font-sans text-sm sm:text-base font-medium leading-snug px-7 py-4 rounded-xl shadow-lg shadow-black/40 flex items-center gap-3 transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <span>{HERO_SLIDES[currentSlide].title}</span>
             <ArrowRight className="size-4 shrink-0" />
@@ -1038,7 +1021,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                     key={sector.id}
                     style={{ order: BUSINESS_SECTORS.indexOf(sector) }}
                     data-touch-preview={isPreviewing ? "" : undefined}
-                    className="group relative isolate aspect-[4/5] min-h-52 min-w-0 overflow-hidden rounded-md border-b border-emerald-200/25 bg-[#173b2d] sm:min-h-60 sm:rounded-lg lg:aspect-auto lg:min-h-0"
+                    className="group relative isolate aspect-4/5 min-h-52 min-w-0 overflow-hidden rounded-md border-b border-emerald-200/25 bg-[#173b2d] sm:min-h-60 sm:rounded-lg lg:aspect-auto lg:min-h-0"
                   >
                     <img
                       src={sector.image}
@@ -1136,7 +1119,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       >
 
         <div className="mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#154b32] uppercase leading-tight tracking-wide text-balance">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0c492d] uppercase leading-tight tracking-wide text-balance">
             WHAT OUR CLIENTS SAY
           </h2>
         </div>

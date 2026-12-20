@@ -1,25 +1,5 @@
 ﻿import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Lock, 
-  Database, 
-  Share2, 
-  ExternalLink, 
-  UserCheck, 
-  Clock, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Building2, 
-  CheckCircle2, 
-  FileText, 
-  ChevronRight,
-  Shield,
-  KeyRound,
-  FileCheck,
-  Server,
-  ArrowRight
-} from 'lucide-react';
+import {  ShieldCheck, Lock,  Clock, Mail,  Phone,  MapPin, Building2,  CheckCircle2, ChevronRight, Shield, KeyRound,Server,ArrowRight} from 'lucide-react';
 import { PageView } from '../types';
 
 interface PrivacyPolicyViewProps {

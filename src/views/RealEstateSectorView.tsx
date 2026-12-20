@@ -1,14 +1,8 @@
 ﻿import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import {
-
-  ArrowRight,
-
-  CheckCircle2,
- 
-} from 'lucide-react';
-
+import {ArrowRight,CheckCircle2,} from 'lucide-react';
 import { PageView } from '../types';
+
 
 interface RealEstateSectorViewProps {
   sectorId?: string;
@@ -196,6 +190,7 @@ export const RealEstateSectorView: React.FC<RealEstateSectorViewProps> = ({
       </section>
 
       {/* 2. Companies Card Grid */}
+      
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-5xl mx-auto mb-12">
           <h2 className="text-base sm:text-2xl md:text-3xl lg:text-4xl font-semibold font-heading text-[#09663a] uppercase tracking-wide whitespace-nowrap">
@@ -205,6 +200,7 @@ export const RealEstateSectorView: React.FC<RealEstateSectorViewProps> = ({
         </div>
 
         {/* Companies Cards: Side-by-Side (Image on one side, Text on the other) */}
+
         <div className="space-y-8">
           {currentSector.companies.map((company, idx) => (
             <div
