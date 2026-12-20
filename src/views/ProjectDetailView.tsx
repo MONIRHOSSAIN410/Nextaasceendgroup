@@ -36,6 +36,8 @@ import {
   Waves,
   Anchor,
   Landmark,
+  Layers,
+  Route,
   Car,
   Camera,
   Plane,
@@ -80,6 +82,53 @@ const getAmenityIcon = (rawAmenity: string): React.ReactNode => {
   return <Building2 className={iconClass} />;
 };
 
+function EasternTownSpecifications({ project }: { project: ProjectData }) {
+  const groups = [
+    {
+      id: 'plot-size',
+      title: <>Plot Sizes &amp; <span className="text-emerald-300">Master Dimensions</span></>,
+      icon: Layers,
+      options: project.plotSizes,
+    },
+    {
+      id: 'road-width',
+      title: 'Internal Road Network',
+      icon: Route,
+      options: project.roadNetwork,
+    },
+  ];
+
+  return (
+    <section aria-label="Plot sizes and road network" className="rounded-3xl border border-emerald-300/40 bg-linear-to-br from-[#255e4a] via-[#113e30] to-[#082d23] p-5 text-white shadow-lg inset-shadow-[0_1px_0_#ffffff30] sm:p-7">
+      {groups.map(({ id, title, icon: Icon, options }) => (
+        <fieldset key={id} className="relative min-w-0 mt-5 border-t border-emerald-100/20 pt-5 first:mt-0 first:border-0 first:pt-0">
+          <legend className="sr-only">{title}</legend>
+          <div className="mb-4 flex items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-emerald-100/25 bg-emerald-200/15 text-white shadow-sm">
+              <Icon aria-hidden="true" className="size-6" />
+            </span>
+            <div>
+              <h3 className="font-heading text-base font-semibold text-shadow-sm text-shadow-black sm:text-lg">{title}</h3>
+            </div>
+          </div>
+          <div className={id === 'plot-size' ? 'flex flex-wrap gap-2' : 'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
+            {options.map((option) => (
+              <label key={option} className="relative cursor-pointer">
+                <input type="radio" name={`eastern-${id}`} value={option} className="peer sr-only" />
+                <span className="flex min-h-11 items-center gap-2 rounded-xl border border-emerald-100/30 bg-white/8 inset-shadow-[0_1px_0_#ffffff12] px-3 py-2 text-sm font-semibold transition-colors hover:border-emerald-300 hover:bg-emerald-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-200">
+                  {id === 'road-width' && <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-emerald-200" />}
+                  {option}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </section>
+  );
+}
+
+
 interface ProjectDetailViewProps {
   projectId: string;
   onNavigate: (view: PageView) => void;
@@ -93,6 +142,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 }) => {
   const project = PROJECTS.find((p) => p.id === projectId) || PROJECTS[0];
   const showPlotSizesSection = project.category !== 'resort' && project.category !== 'hotel';
+  const usesGlassHeroCard = project.id === 'aasceend-eastern-town' || project.id === 'aasceend-town';
 
   // Responsive touch/tap highlight state so hover + scale effects also work on mobile/tablet
   const [activeCardKey, setActiveCardKey] = useState<string | null>(null);
@@ -208,7 +258,9 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {/* Left Headline */}
 
             {!project.heroVideo && (
-              <div className="lg:col-span-6 space-y-4 text-left">
+              <div className={project.id === 'purbachal-aasceend-town'
+                ? 'sr-only lg:not-sr-only lg:col-span-6 space-y-4 text-left'
+                : 'lg:col-span-6 space-y-4 text-left'}>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading text-white tracking-tight leading-tight">
                   {project.name}
                 </h1>
@@ -217,15 +269,33 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
             {/* Right Specification Box (Exact Layout from Video) */}
             <div className={project.heroVideo ? 'lg:col-start-7 lg:col-span-6' : 'lg:col-span-6'}>
-              <div className="bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/40 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100">
+              <div className={`rounded-3xl border p-4 text-neutral-900 shadow-2xl sm:p-6 dark:text-neutral-100 ${usesGlassHeroCard
+                ? 'border-white/35 bg-white/15 backdrop-blur-xl inset-shadow-[0_1px_0_#ffffff40] dark:border-emerald-100/25 text-shadow-[0_1px_2px_#00000055] [&_strong]:font-medium [&_strong]:text-[#edf1ed] [&_span]:font-normal [&_span]:text-[#dce4df] [&_span.text-green-700]:text-[#b7dfc8] [&_svg]:text-[#b7dfc8]'
+                : 'border-white/40 bg-white/95 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/95'}`}>
 
                 {/* Logo Header */}
-                <div className="flex items-center pb-3 mb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <div className="flex items-center pb-3 mb-3">
                   {project.projectLogoUrl ? (
                     <div className="h-11 sm:h-14 max-w-36 sm:max-w-48 flex items-center justify-start shrink-0">
+                      {project.id === 'aasceend-town' && (
+                        <svg aria-hidden="true" width="0" height="0" className="absolute">
+                          <filter id="aasceend-town-logo-transparency" colorInterpolationFilters="sRGB">
+                            <feColorMatrix
+                              in="SourceGraphic"
+                              type="matrix"
+                              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"
+                            />
+                            <feComponentTransfer>
+                              <feFuncA type="linear" slope="3" intercept="-0.4" />
+                            </feComponentTransfer>
+                            <feComposite in="SourceGraphic" operator="in" />
+                          </filter>
+                        </svg>
+                      )}
                       <img
                         src={project.projectLogoUrl}
                         alt={`${project.name} Logo`}
+                        style={project.id === 'aasceend-town' ? { filter: 'url(#aasceend-town-logo-transparency)' } : undefined}
                         className="max-h-11 sm:max-h-14 max-w-full w-auto object-contain object-left shrink-0"
                       />
                     </div>
@@ -404,54 +474,58 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
             {/* Plot Sizes & Road Network */}
             
-            <div className="bg-white dark:bg-neutral-900  rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
-              {showPlotSizesSection && (
-                <div>
-                  <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold font-heading dark:text-white mb-3">
-                    Plot Sizes &amp; Master Dimensions
+            {project.id === 'aasceend-eastern-town' ? (
+              <EasternTownSpecifications project={project} />
+            ) : (
+              <div className="bg-white dark:bg-neutral-900  rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
+                {showPlotSizesSection && (
+                  <div>
+                    <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold font-heading dark:text-white mb-3">
+                      Plot Sizes &amp; Master Dimensions
+                    </h3>
+                
+                    <div className="flex flex-wrap gap-2.5">
+                      {['3 Katha', '5 Katha', '6 Katha', '10 Katha', '12 Katha', '20 Katha'].map((size) => {
+                        const cardKey = `size-${size}`;
+                        return (
+                          <div
+                            key={size}
+                            data-active={activeCardKey === cardKey ? 'true' : undefined}
+                            onClick={() => handleCardTap(cardKey)}
+                            className="relative px-4 py-2 rounded-xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 text-sm sm:text-base font-bold font-mono text-green-800 dark:text-green-300 transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-105 hover:shadow-sm active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-105 data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-105 cursor-pointer touch-manipulation"
+                          >
+                            {size}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <div className={showPlotSizesSection ? 'pt-4 border-t border-neutral-100 dark:border-neutral-800' : ''}>
+                  <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold dark:text-white mb-3">
+                    Internal Road Network
                   </h3>
-              
-                  <div className="flex flex-wrap gap-2.5">
-                    {['3 Katha', '5 Katha', '6 Katha', '10 Katha', '12 Katha', '20 Katha'].map((size) => {
-                      const cardKey = `size-${size}`;
+                  <div className="space-y-2.5 text-base sm:text-xl  py-2.5 text-neutral-700 dark:text-neutral-300">
+                    {project.roadNetwork.map((road, idx) => {
+                      const cardKey = `road-${idx}`;
                       return (
                         <div
-                          key={size}
+                          key={idx}
                           data-active={activeCardKey === cardKey ? 'true' : undefined}
                           onClick={() => handleCardTap(cardKey)}
-                          className="relative px-4 py-2 rounded-xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 text-sm sm:text-base font-bold font-mono text-green-800 dark:text-green-300 transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-105 hover:shadow-sm active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-105 data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-105 cursor-pointer touch-manipulation"
+                          className="relative flex border border-gray-200 dark:border-neutral-700 bg-neutral-50/60 dark:bg-neutral-800/80 rounded-xl px-4 sm:px-6.5 py-2.5 items-center gap-2 text-base sm:text-xl transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-[1.02] hover:shadow-md active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-[1.02] data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-[1.02] data-[active=true]:shadow-md cursor-pointer touch-manipulation"
                         >
-                          {size}
+                          {/* <div className="w-2 h-2 rounded-full bg-green-600" /> */}
+
+                          <span>{road}</span>
                         </div>
                       );
                     })}
                   </div>
                 </div>
-              )}
-
-              <div className={showPlotSizesSection ? 'pt-4 border-t border-neutral-100 dark:border-neutral-800' : ''}>
-                <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold dark:text-white mb-3">
-                  Internal Road Network
-                </h3>
-                <div className="space-y-2.5 text-base sm:text-xl  py-2.5 text-neutral-700 dark:text-neutral-300">
-                  {project.roadNetwork.map((road, idx) => {
-                    const cardKey = `road-${idx}`;
-                    return (
-                      <div
-                        key={idx}
-                        data-active={activeCardKey === cardKey ? 'true' : undefined}
-                        onClick={() => handleCardTap(cardKey)}
-                        className="relative flex border border-gray-200 dark:border-neutral-700 bg-neutral-50/60 dark:bg-neutral-800/80 rounded-xl px-4 sm:px-6.5 py-2.5 items-center gap-2 text-base sm:text-xl transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-[1.02] hover:shadow-md active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-[1.02] data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-[1.02] data-[active=true]:shadow-md cursor-pointer touch-manipulation"
-                      >
-                        {/* <div className="w-2 h-2 rounded-full bg-green-600" /> */}
-
-                        <span>{road}</span>
-                      </div>
-                    );
-                  })}
-                </div>
               </div>
-            </div>
+            )}
 
             {/* Why Invest in [Project Name] (From Video) */}
 

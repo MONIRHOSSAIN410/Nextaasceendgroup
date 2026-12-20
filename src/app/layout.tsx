@@ -1,14 +1,17 @@
-import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import '../index.css';
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import "../index.css";
 
-import { metadataForView, siteUrl } from './siteMetadata';
+import { metadataForView, siteUrl } from "./siteMetadata";
 
 export const metadata: Metadata = {
-  ...metadataForView({ type: 'home' }),
+  ...metadataForView({ type: "home" }),
   metadataBase: new URL(siteUrl),
-  twitter: { card: 'summary_large_image' },
-  icons: { icon: '/assets/images/aasceend-group-logo.svg', apple: '/assets/images/aasceend-group-logo.svg' },
+  twitter: { card: "summary_large_image" },
+  icons: {
+    icon: { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    apple: "/assets/images/aasceend-group-logo.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -16,16 +19,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@600;700;800&display=swap"
         />
       </head>
-      <body className="bg-neutral-50 text-neutral-900 antialiased selection:bg-emerald-600 selection:text-white">
+      <body className="bg-neutral-50 text-neutral-900 antialiased selection:bg-green-600 selection:text-white">
         {children}
       </body>
     </html>
   );
 }
-

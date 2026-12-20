@@ -422,11 +422,11 @@ export const Header: React.FC<HeaderProps> = ({
                         >
                           <button
                             onClick={() => handleNav({ type: 'division', divisionId: div.id })}
-                            className={`w-full text-left px-3.5 py-1.5 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors ${
+                            className={`w-full text-left px-3.5 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors ${
                               propertySubmenuOpen ? 'bg-neutral-100 text-green-700 font-semibold' : 'text-neutral-800'
                             }`}
                           >
-                            <span className="font-medium text-xs pr-2 leading-tight">{div.name}</span>
+                            <span className="pr-2 text-[13px] font-semibold leading-snug">{div.name}</span>
                             <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${propertySubmenuOpen ? 'text-green-600 translate-x-0.5' : 'text-neutral-500'}`} />
                           </button>
 
@@ -455,7 +455,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 }}
                                 className="w-full text-left px-3.5 py-2 hover:bg-green-50 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-700 group/sub"
                               >
-                                <span className="font-medium text-xs group-hover/sub:translate-x-0.5 transition-transform">{proj.name}</span>
+                                <span className="text-[13px] font-medium leading-snug group-hover/sub:translate-x-0.5 transition-transform">{proj.name}</span>
                                 <ChevronRight className="w-3 h-3 text-neutral-400 group-hover/sub:text-green-600" />
                               </button>
                             ))}
@@ -477,11 +477,11 @@ export const Header: React.FC<HeaderProps> = ({
                         >
                           <button
                             onClick={() => handleNav({ type: 'division', divisionId: div.id })}
-                            className={`w-full text-left px-3.5 py-1.5 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors ${
+                            className={`w-full text-left px-3.5 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors ${
                               townSubmenuOpen ? 'bg-neutral-100 text-green-700 font-semibold' : 'text-neutral-800'
                             }`}
                           >
-                            <span className="font-medium text-xs pr-2 leading-tight">{div.name}</span>
+                            <span className="pr-2 text-[13px] font-semibold leading-snug">{div.name}</span>
                             <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${townSubmenuOpen ? 'text-green-600 translate-x-0.5' : 'text-neutral-500'}`} />
                           </button>
 
@@ -510,7 +510,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 }}
                                 className="w-full text-left px-3.5 py-2 hover:bg-green-50 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-700 group/sub"
                               >
-                                <span className="font-medium text-xs group-hover/sub:translate-x-0.5 transition-transform">{proj.name}</span>
+                                <span className="text-[13px] font-medium leading-snug group-hover/sub:translate-x-0.5 transition-transform">{proj.name}</span>
                                 <ChevronRight className="w-3 h-3 text-neutral-400 group-hover/sub:text-green-600" />
                               </button>
                             ))}
@@ -532,11 +532,11 @@ export const Header: React.FC<HeaderProps> = ({
                         >
                           <button
                             onClick={() => handleNav({ type: 'division', divisionId: div.id })}
-                            className={`w-full text-left px-3.5 py-1.5 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors ${
+                            className={`w-full text-left px-3.5 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors ${
                               hotelSubmenuOpen ? 'bg-neutral-100 text-green-700 font-semibold' : 'text-neutral-800'
                             }`}
                           >
-                            <span className="font-medium text-xs pr-2 leading-tight">{div.name}</span>
+                            <span className="pr-2 text-[13px] font-semibold leading-snug">{div.name}</span>
                             <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${hotelSubmenuOpen ? 'text-green-600 translate-x-0.5' : 'text-neutral-500'}`} />
                           </button>
 
@@ -565,7 +565,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 }}
                                 className="w-full text-left px-3.5 py-2 hover:bg-green-50 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-700 group/sub"
                               >
-                                <span className="font-medium text-xs group-hover/sub:translate-x-0.5 transition-transform">{proj.name}</span>
+                                <span className="text-[13px] font-medium leading-snug group-hover/sub:translate-x-0.5 transition-transform">{proj.name}</span>
                                 <ChevronRight className="w-3 h-3 text-neutral-400 group-hover/sub:text-green-600" />
                               </button>
                             ))}
@@ -581,9 +581,9 @@ export const Header: React.FC<HeaderProps> = ({
                           closeAllSubmenus();
                         }}
                         onClick={() => handleNav({ type: 'division', divisionId: div.id })}
-                        className="w-full text-left px-3.5 py-1.5 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-800"
+                        className="w-full text-left px-3.5 py-2 hover:bg-neutral-100 hover:text-green-700 flex items-center justify-between transition-colors text-neutral-800"
                       >
-                        <span className="font-medium text-xs leading-tight">{div.name}</span>
+                        <span className="text-[13px] font-semibold leading-snug">{div.name}</span>
                         <ChevronRight className="w-3 h-3 text-neutral-400" />
                       </button>
                     );
@@ -978,7 +978,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}>
                       <button
                         onClick={() => handleNav({ type: 'division', divisionId: div.id })}
-                        className="flex-1 text-left text-xs sm:text-sm font-semibold text-neutral-100 hover:text-emerald-300 transition-colors leading-tight cursor-pointer"
+                        className="flex-1 text-left text-[13px] font-semibold leading-snug text-neutral-100 hover:text-emerald-300 transition-colors cursor-pointer"
                       >
                         {div.name}
                       </button>
@@ -1020,7 +1020,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 <button
                                   key={proj.id}
                                   onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
+                                  className="w-full text-left py-2 px-2 text-[13px] font-medium leading-snug text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{proj.name}</span>
                                   <ChevronRight className="w-3 h-3 text-neutral-300" />
@@ -1040,7 +1040,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 <button
                                   key={proj.id}
                                   onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
+                                  className="w-full text-left py-2 px-2 text-[13px] font-medium leading-snug text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{proj.name}</span>
                                   <ChevronRight className="w-3 h-3 text-neutral-300" />
@@ -1060,7 +1060,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 <button
                                   key={proj.id}
                                   onClick={() => handleNav({ type: 'project', projectId: proj.id })}
-                                  className="w-full text-left py-1.5 px-2 text-xs text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
+                                  className="w-full text-left py-2 px-2 text-[13px] font-medium leading-snug text-neutral-200 hover:text-emerald-300 hover:bg-white/10 rounded-md transition-colors flex items-center justify-between cursor-pointer"
                                 >
                                   <span>{proj.name}</span>
                                   <ChevronRight className="w-3 h-3 text-neutral-300" />

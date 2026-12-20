@@ -188,13 +188,13 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
                 </a>
 
                 <a 
-                  href="tel:+8801896006370" 
+                  href="tel:+8801896006310" 
                   className="flex items-center gap-3 text-neutral-700 dark:text-neutral-300 hover:text-green-600 transition-colors"
                 >
                   <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-950/60 text-green-600 flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <span className="font-mono font-bold text-green-700 dark:text-green-400">01896006370</span>
+                  <span className="font-mono font-bold text-green-700 dark:text-green-400">+8801896-006310</span>
                 </a>
 
                 <a 

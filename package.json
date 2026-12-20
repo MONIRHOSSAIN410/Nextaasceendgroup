@@ -14,17 +14,17 @@
     "framer-motion": "^14.10.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "next": "16.5.1",
     "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "next": "16.5.1"
+    "react-dom": "^19.0.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "serve": "^14.2.4",
     "tailwindcss": "4.3.5",
-    "typescript": "^5.9.3",
-    "@tailwindcss/postcss": "4.3.5",
-    "serve": "^14.2.4"
+    "typescript": "^5.9.3"
   }
 }

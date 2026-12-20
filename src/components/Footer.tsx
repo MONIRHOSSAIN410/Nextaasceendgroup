@@ -25,11 +25,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <a
-              href="tel:+8801896006370"
+              href="tel:+8801896006310"
               className="flex items-center gap-2 bg-green-700/80 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold border border-green-500/40 transition-colors"
             >
               <Phone className="w-4 h-4 text-green-300" />
-              <span className="font-mono">01896006370</span>
+              <span className="font-mono">+8801896-006310</span>
             </a>
 
          
@@ -113,13 +113,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
 
                 <div className="flex flex-col items-start gap-2 border-t border-green-800/40 pt-3 text-sm">
                   <a
-                    href="tel:+8801896006370"
-                    className="flex items-center gap-2 text-green-300 hover:text-white transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-green-400" />
-                    <span className="whitespace-nowrap font-medium tabular-nums">+8801896-006370</span>
-                  </a>
-                  <a
                     href="tel:+8801896006310"
                     className="flex items-center gap-2 text-green-300 hover:text-white transition-colors"
                   >
@@ -164,19 +157,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestCall }) => 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               onClick={() => onNavigate({ type: 'about' })}
-              className="hover:text-white transition-colors"
+              className="cursor-pointer hover:text-white transition-colors"
             >
               About Us
             </button>
             <button
               onClick={() => onNavigate({ type: 'privacy' })}
-              className="hover:text-white transition-colors"
+              className="cursor-pointer hover:text-white transition-colors"
             >
               Privacy Policy
             </button>
             <button
               onClick={() => onNavigate({ type: 'contact' })}
-              className="hover:text-white transition-colors"
+              className="cursor-pointer hover:text-white transition-colors"
             >
               Contact Us
             </button>

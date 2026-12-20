@@ -1688,12 +1688,12 @@ export const SISTER_CONCERNS: SisterConcernEntry[] = [
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
-    id: 'news-award-presentation',
+    id: 'award-presentation-2026-12-16',
     title: 'Award Presentation Ceremony',
     date: 'December 16, 2026',
     category: 'Awards',
-    summary: 'Attendees gather on stage for the presentation of commemorative plaques.',
-    image: '/assets/images/news-award-presentation.webp',
+    summary: 'Guests gathered for an award presentation ceremony on 16 December 2026.',
+    image: '/assets/images/award-presentation-2026-12-16.jpg',
     readTime: '1 min read'
   },
   {

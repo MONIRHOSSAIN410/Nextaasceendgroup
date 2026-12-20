@@ -3,10 +3,11 @@ import { DIVISIONS, LEADERS, PROJECTS } from "../data/mockData";
 import type { PageView } from "../types";
 import { viewToPath } from "../utils/router";
 
+
 export const siteUrl = "https://www.aasceend.com";
 export const siteName = "Aasceend Group";
 export const siteDescription =
-  "Explore Aasceend Group’s townships, hotels, resorts and other businesses in Bangladesh.";
+  "Explore Aasceend Group’s projects in Bangladesh, including Purbachal Aasceend Town, Aasceend Green Town, AG Dhaka Town and SOA Resort.";
 
 export function canonicalPath(view: PageView): string {
   const path = viewToPath(view);
@@ -97,8 +98,8 @@ export function metadataForView(view: PageView): Metadata {
   const title = view.type === "home" ? siteName : `${name} | ${siteName}`;
   const url = canonicalPath(view);
   return {
-    title: "Aasceend Group",
-    description: "",
+    title,
+    description,
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName, type: "website" },
   };

@@ -10,3 +10,5 @@
 
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+
+RedirectMatch 301 "^/it-technology/?$" "https://www.aasceend.com/division/it-technology/"

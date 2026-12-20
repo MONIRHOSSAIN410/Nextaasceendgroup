@@ -54,16 +54,15 @@ export const MediaView: React.FC<MediaViewProps> = ({
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3">
          
-          <h1 className={"text-3xl sm:text-5xl font-semibold font-heading text-white capitalize " + (activeTab === 'news' ? '' : 'lg:text-8xl')}>
+          <h1 className="text-3xl sm:text-5xl lg:text-8xl font-semibold font-heading text-white capitalize">
             {activeTab === 'news' ? 'News & Events' : activeTab === 'photos' ? 'Photo Gallery' : 'Video Gallery'}
           </h1>
-          {/* <p className="text-sm sm:text-base text-white font-light">
-            Latest press releases, visual milestones, and corporate progress documentaries
-          </p> */}
+       
         </div>
       </section>
 
       {/* 2. Media Tabs */}
+
       <div className="max-w-xl mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-700">
           <button
@@ -126,32 +125,34 @@ export const MediaView: React.FC<MediaViewProps> = ({
 
               return (
                 <article key={item.id} className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-emerald-900/40 bg-[#006838] text-white shadow-sm">
-                  <div className="aspect-video overflow-hidden bg-[#233c30]">
-                    <img
-                      src={item.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105"
-                    />
-                  </div>
+                  {item.image && (
+                    <div className="aspect-video overflow-hidden bg-[#233c30]">
+                      <img
+                        src={item.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105"
+                      />
+                    </div>
+                  )}
 
-                  <div className="relative flex flex-1 flex-col border-t border-emerald-100/20 px-4 pb-5 sm:px-5">
+                  <div className={`relative flex flex-1 flex-col px-4 pb-5 sm:px-5 ${item.image ? 'border-t border-emerald-100/20' : 'pt-5'}`}>
                     <span className="sr-only">{item.date}</span>
                     <div className="grid min-h-15 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2">
                       <div aria-hidden="true" className="flex min-w-0 flex-col items-start">
                         <span
-                          className="-mt-5 bg-clip-text font-sans text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-none tracking-tight text-transparent tabular-nums"
-                          style={{
+                          className={`font-sans text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-none tracking-tight tabular-nums ${item.image ? '-mt-5 bg-clip-text text-transparent' : 'text-emerald-300'}`}
+                          style={item.image ? {
                             backgroundImage: 'linear-gradient(to bottom, transparent 1.25rem, #86efac 1.25rem)',
                             WebkitTextStroke: '1px #86efac',
-                          }}
+                          } : undefined}
                         >
                           {dateHighlight}
                         </span>
-                        {dateNote && <span className="mt-0.5 whitespace-nowrap text-xs leading-none text-emerald-100">{dateNote}</span>}
+                        {dateNote && <span className="mt-0.5 whitespace-nowrap text-xs leading-none text-green-100">{dateNote}</span>}
                       </div>
-                      <span className="mt-3 justify-self-end whitespace-nowrap rounded-full border border-emerald-100/45 px-2.5 py-0.5 text-[11px] leading-snug text-emerald-100">
+                      <span className="mt-3 justify-self-end whitespace-nowrap rounded-full border border-green-100/45 px-2.5 py-0.5 text-[11px] leading-snug text-green-100">
                         {item.category}
                       </span>
                     </div>
@@ -161,12 +162,14 @@ export const MediaView: React.FC<MediaViewProps> = ({
                     </h2>
                   </div>
 
-                  <button
-                    type="button"
-                    aria-labelledby={`media-${item.id}`}
-                    onClick={() => setSelectedPhoto(item.image)}
-                    className="absolute inset-0 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-200"
-                  />
+                  {item.image && (
+                    <button
+                      type="button"
+                      aria-labelledby={`media-${item.id}`}
+                      onClick={() => setSelectedPhoto(item.image)}
+                      className="absolute inset-0 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-200"
+                    />
+                  )}
                 </article>
               );
             })}
