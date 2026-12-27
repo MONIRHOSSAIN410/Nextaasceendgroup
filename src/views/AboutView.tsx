@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {  Building2, Users, ShieldCheck, Award,  Globe2, Sparkles, Heart,TrendingUp,} from 'lucide-react';
 import { PageView } from '../types';
@@ -13,7 +13,7 @@ function PurposeCardFacets() {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full opacity-80 motion-safe:transition-opacity motion-safe:duration-300 group-hover:opacity-100"
+      className="pointer-events-none absolute inset-0 size-full opacity-80"
       viewBox="0 0 400 500"
       fill="none"
       preserveAspectRatio="none"
@@ -86,32 +86,16 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         </div>
       </section>
 
-      <section aria-label="About Us" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <figure className="relative isolate overflow-hidden rounded-2xl @container">
-          <img
-            src="/assets/images/about-us-aasceend.png"
-            alt="Aasceend team reviewing an architectural scale model"
-            width={1672}
-            height={941}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full"
-          />
-          <span aria-hidden="true" className="pointer-events-none absolute top-[10.7%] left-[3.5%] h-[7.2%] w-[18.5%] bg-linear-to-r from-[#073628] to-[#083427]" />
-          <h2 className="absolute top-[10.7%] left-0 m-0 w-[54.3%] text-center font-serif text-[4.3cqw] font-normal leading-none text-[#fffdf4]">
-            About Us
-          </h2>
-          <span aria-hidden="true" className="pointer-events-none absolute top-[7.8%] left-[3.9%] h-[0.8%] w-[9.8%] bg-linear-to-r from-[#073628] to-[#073527]" />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[54.3%] bg-[#0d4a35] mix-blend-lighten" />
-          <figcaption className="sr-only">
-              <p>
-                <strong className="text-neutral-900 dark:text-white font-semibold">Aasceend Group</strong> is a diversified Bangladeshi business group headquartered in Baridhara DOHS, Dhaka. Real estate and urban development are at the centre of our business. Our portfolio also spans hospitality, education, information technology, garments and textiles, agriculture and fisheries, logistics, media, and international trade. Across these sectors, we aim to serve the everyday needs of people and businesses in Bangladesh.
-              </p>
-              <p>
-                Through developments such as Purbachal Aasceend Town, Aasceend Eastern Town, Aasceend Green Town, and Aasceend River View Town, we focus on turning land into thoughtfully planned places for people to live and communities to grow. Our approach combines long-term planning, engineering expertise, and attention to what customers need when choosing a place to build a home.
-              </p>
-          </figcaption>
-        </figure>
+      {/* 2. Overview Prose */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 sm:p-10 lg:p-12 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6 text-neutral-700 dark:text-neutral-300 leading-relaxed text-base sm:text-lg">
+          <p>
+            <strong className="text-neutral-900 dark:text-white font-semibold">Aasceend Group</strong> is a diversified Bangladeshi business group headquartered in Baridhara DOHS, Dhaka. Real estate and urban development are at the centre of our business. Our portfolio also spans hospitality, education, information technology, garments and textiles, agriculture and fisheries, logistics, media, and international trade. Across these sectors, we aim to serve the everyday needs of people and businesses in Bangladesh.
+          </p>
+          <p>
+            Through developments such as Purbachal Aasceend Town, Aasceend Eastern Town, Aasceend Green Town, and Aasceend River View Town, we focus on turning land into thoughtfully planned places for people to live and communities to grow. Our approach combines long-term planning, engineering expertise, and attention to what customers need when choosing a place to build a home.
+          </p>
+        </div>
       </section>
 
       {/* 3. Why Choose Aasceend? (4 Cards from video) */}
@@ -204,11 +188,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
 
 {/* Card 1: OUR VISION */}
-          <div className="relative overflow-hidden rounded-tl-3xl p-8 sm:p-10 border border-green-800 bg-green-900 text-white transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
+          <div className="relative overflow-hidden rounded-tl-3xl p-8 sm:p-10 border border-green-800 bg-green-900 text-white flex flex-col justify-start">
             <PurposeCardFacets />
             
             <div className="relative z-10">
-              <h3 className="text-xl lg:text-2xl font-semibold leading-snug text-[#FFE500] tracking-wide uppercase transition-colors">
+              <h3 className="text-xl lg:text-2xl font-semibold leading-snug text-[#FFE500] tracking-wide uppercase">
                 OUR VISION
               </h3>
               <div className="w-full h-px bg-white my-5" />
@@ -218,11 +202,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
             </div>
           </div>
 
-            <div className="relative overflow-hidden rounded-tl-3xl p-8 sm:p-10 border border-green-800 bg-green-900 text-white transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
+            <div className="relative overflow-hidden rounded-tl-3xl p-8 sm:p-10 border border-green-800 bg-green-900 text-white flex flex-col justify-start">
             <PurposeCardFacets />
             
             <div className="relative z-10">
-              <h3 className="text-xl lg:text-2xl font-semibold leading-snug text-[#FFE500] tracking-wide uppercase transition-colors">
+              <h3 className="text-xl lg:text-2xl font-semibold leading-snug text-[#FFE500] tracking-wide uppercase">
                 OUR MISSION
               </h3>
               <div className="w-full h-px bg-white my-5" />
@@ -232,11 +216,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
             </div>
  </div>
   {/* Card 3: OUR VALUES */}
-          <div className="relative overflow-hidden rounded-tl-3xl p-8 sm:p-10 border border-green-800 bg-green-900 text-white transform transition-transform duration-300 hover:scale-105 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-start group">
+          <div className="relative overflow-hidden rounded-tl-3xl p-8 sm:p-10 border border-green-800 bg-green-900 text-white flex flex-col justify-start">
             <PurposeCardFacets />
             
             <div className="relative z-10">
-              <h3 className="text-xl lg:text-2xl font-semibold leading-snug text-[#FFE500] tracking-wide uppercase transition-colors">
+              <h3 className="text-xl lg:text-2xl font-semibold leading-snug text-[#FFE500] tracking-wide uppercase">
                 OUR VALUES
               </h3>
               <div className="w-full h-px bg-white my-5" />
@@ -317,7 +301,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         }}
         whileHover={{
           y: -10,
-          scale: 1.01,
         }}
         className="flex flex-col items-center gap-3 rounded-2xl border border-white/50 border-t-white/80 bg-linear-to-br from-white/25 via-white/5 to-green-950/25 p-5 shadow-xl shadow-black/10 backdrop-blur-md sm:min-h-[220px] text-center sm:p-6"
       >
@@ -344,7 +327,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         }}
         whileHover={{
           y: -10,
-          scale: 1.01,
         }}
         className="flex flex-col items-center gap-3 rounded-2xl border border-white/50 border-t-white/80 bg-linear-to-br from-white/25 via-white/5 to-green-950/25 p-5 shadow-xl shadow-black/10 backdrop-blur-md sm:min-h-[220px] text-center sm:p-6"
       >
@@ -371,7 +353,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         }}
         whileHover={{
           y: -10,
-          scale: 1.01,
         }}
         className="flex flex-col items-center gap-3 rounded-2xl border border-white/50 border-t-white/80 bg-linear-to-br from-white/25 via-white/5 to-green-950/25 p-5 shadow-xl shadow-black/10 backdrop-blur-md sm:min-h-[220px] text-center sm:p-6"
       >
@@ -398,7 +379,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         }}
         whileHover={{
           y: -10,
-          scale: 1.01,
         }}
         className="flex flex-col items-center gap-3 rounded-2xl border border-white/50 border-t-white/80 bg-linear-to-br from-white/25 via-white/5 to-green-950/25 p-5 shadow-xl shadow-black/10 backdrop-blur-md sm:min-h-[220px] text-center sm:p-6"
       >
@@ -425,7 +405,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onRequestCall 
         }}
         whileHover={{
           y: -10,
-          scale: 1.01,
         }}
         className="flex flex-col items-center gap-3 rounded-2xl border border-white/50 border-t-white/80 bg-linear-to-br from-white/25 via-white/5 to-green-950/25 p-5 shadow-xl shadow-black/10 backdrop-blur-md sm:min-h-55 text-center sm:p-6"
       >

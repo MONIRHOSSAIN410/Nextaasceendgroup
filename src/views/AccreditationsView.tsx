@@ -1,18 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { 
-
-  ShieldCheck, 
-  FileCheck, 
-  Building2, 
-
-  ArrowRight,
-  
-  Leaf,
-  Flame,
-  Trophy,
-  Scale
-} from 'lucide-react';
+import { ShieldCheck,FileCheck,Building2,ArrowRight,Leaf,Flame,Trophy,Scale} from 'lucide-react';
 import { PageView } from '../types';
 
 interface AccreditationsViewProps {
@@ -68,7 +56,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
     <div className="pb-20 space-y-16 lg:space-y-24">
       
       {/* 1. HERO BANNER */}
-      <section aria-labelledby="accreditations-title" className="relative mt-[4.5rem] aspect-[1672/941] overflow-hidden bg-[#101c12]">
+      <section aria-labelledby="accreditations-title" className="relative mt-18 aspect-1672/941 overflow-hidden bg-[#101c12]">
         <h1 id="accreditations-title" className="sr-only">Accreditations &amp; Awards</h1>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 [clip-path:inset(0)]">
           <img
@@ -181,7 +169,7 @@ export const AccreditationsView: React.FC<AccreditationsViewProps> = ({ onNaviga
       {/* 4. VERIFICATION CALL TO ACTION */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <div className="bg-white dark:bg-neutral-900 rounded-3xl p-8 sm:p-10 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
-          <div className="w-12 h-12 bg-green-100 dark:bg-emerald-950/60 text-green-600 dark:text-green-400 rounded-2xl mx-auto flex items-center justify-center">
+          <div className="w-12 h-12 bg-green-100 dark:bg-green-950/60 text-green-600 dark:text-green-400 rounded-2xl mx-auto flex items-center justify-center">
             <Scale className="w-6 h-6" />
           </div>
           <h3 className="text-2xl font-semibold font-heading text-neutral-900 dark:text-white">

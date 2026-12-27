@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare, ExternalLink, Facebook, Instagram, Youtube } from 'lucide-react';
 import { PageView } from '../types';
 
@@ -17,13 +16,11 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
   const [mapViewMode, setMapViewMode] = useState<'roadmap' | 'satellite'>('roadmap');
 
   const mapEmbedUrl =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1800.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
   const satelliteEmbedUrl =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1800.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000.0!2d90.4128959!3d23.8104611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70037d2b6d3%3A0x2f78cb0586f781b4!2sAasceend%20Group!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd';
   const googleMapsUrl =
     'https://www.google.com/maps/place/Aasceend+Group/@23.8108213,90.4120118,238m/data=!3m1!1e3!4m10!1m2!2m1!1saasceend+group!3m6!1s0x3755c70037d2b6d3:0x2f78cb0586f781b4!8m2!3d23.8104611!4d90.4128959!15sCg5hYXNjZWVuZCBncm91cFoQIg5hYXNjZWVuZCBncm91cJIBEGNvcnBvcmF0ZV9vZmZpY2XgAQA!16s%2Fg%2F11wn5b99pk?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D';
-
-  const prefersReducedMotion = useReducedMotion();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,33 +31,16 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
   return (
     <div className="space-y-12 sm:space-y-16">
       
-      {/* 1. Header Hero Banner */}
-      <section
-        className="relative min-h-svh flex items-center justify-center pt-28 pb-20 bg-neutral-950 text-white overflow-hidden"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-          <video
-            src="/assets/videos/contact-hero.mp4?v=3"
-            autoPlay={!prefersReducedMotion}
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="size-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-neutral-950/55 via-neutral-950/25 to-neutral-950/15" />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="w-full text-center text-4xl sm:text-6xl lg:text-8xl font-semibold font-heading leading-tight tracking-tighter text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
-          >
-            Get In Touch
-          </motion.h1>
-        </div>
+      {/* Contact Hero */}
+      <section className="mb-0! bg-neutral-950 pt-18 lg:pt-0">
+        <h1 className="sr-only">Contact Aasceend Group</h1>
+        <img
+          src="/assets/images/contact-hero.webp"
+          alt=""
+          width={1344}
+          height={756}
+          className="block h-auto w-full lg:h-svh lg:min-h-[40vw] lg:object-cover lg:object-[center_10%]"
+        />
       </section>
 
       {/* 2. Main Contact Grid */}
@@ -73,9 +53,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               <h3 className="text-2xl font-semibold font-heading text-green-900 dark:text-white">
                 Send Us a Direct Message
               </h3>
-              {/* <p className="text-xs text-neutral-500 mt-1">
-                Our team responds within one business day.
-              </p> */}
+             
             </div>
 
             {submitted ? (
@@ -177,15 +155,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               </h3>
               
               <div className="space-y-3 text-xs sm:text-sm">
-                <a 
-                  href="tel:+88028417084" 
-                  className="flex items-center gap-3 text-neutral-700 dark:text-neutral-300 hover:text-green-600 transition-colors"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-emerald-950/60 text-green-600 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <span className="font-mono font-bold">+88 02 8417084</span>
-                </a>
+                
 
                 <a 
                   href="tel:+8801896006310" 
@@ -197,15 +167,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
                   <span className="font-mono font-bold text-green-700 dark:text-green-400">+8801896-006310</span>
                 </a>
 
-                <a 
-                  href="mailto:info@aasceend.com" 
-                  className="flex items-center gap-3 text-neutral-700 dark:text-neutral-300 hover:text-green-600 transition-colors"
-                >
-                  {/* <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-950/60 text-green-600 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div> */}
-                  {/* <span>info@aasceend.com</span> */}
-                </a>
+              
 
                 <a 
                   href="https://www.facebook.com/AasceendGroup/" 
@@ -228,7 +190,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
                   <div className="w-8 h-8 rounded-lg bg-[#E4405F]/10 text-[#E4405F] flex items-center justify-center shrink-0">
                     <Instagram className="w-4 h-4" />
                   </div>
-                  <span className="font-semibold text-[#E4405F] break-all">Aasceend Group youtube</span>
+                  <span className="font-semibold text-[#E4405F] break-all">Aasceend Group Instagram</span>
                 </a>
 
                 <a 
@@ -240,7 +202,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
                   <div className="w-8 h-8 rounded-lg bg-[#FF0000]/10 text-[#FF0000] flex items-center justify-center shrink-0">
                     <Youtube className="w-4 h-4" />
                   </div>
-                  <span className="font-semibold text-[#FF0000] break-all">Aasceend Group Instagram</span>
+                  <span className="font-semibold text-[#FF0000] break-all">Aasceend Group YouTube</span>
                 </a>
               </div>
             </div>
@@ -262,8 +224,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               </div>
             </div>
 
-            {/* Business Development & Legal Offices */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Business Development Office */}
+            <div>
               <div className="bg-white dark:bg-neutral-900 rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-1.5">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-900 dark:text-white">
                   Business Development, Marketing & Sales Office
@@ -273,14 +235,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-1.5">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-900 dark:text-white">
-                  Estate, Legal, Marketing & Sales Office
-                </h4>
-                <p className="text-[11px] text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  House No - 531, Level - 03, Road No - 11, Baridhara DOHS, Dhaka - 1206, Bangladesh.
-                </p>
-              </div>
             </div>
 
           </div>
@@ -291,19 +245,18 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
       {/* 3. FULL-WIDTH INTERACTIVE MAP (ZERO LEFT/RIGHT EMPTY SPACE) */}
       <section className="w-full bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
+          {/* <div>
+            <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
               Corporate Headquarters Location
-            </h2>
+            </h3>
             <p className="text-xs text-neutral-500">
               Aasceend Group, Baridhara DOHS, Dhaka - 1206, Bangladesh
             </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          </div> */}
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto shrink-0">
             <div className="inline-flex p-1 bg-neutral-100 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs">
               <button
                 type="button"
-                aria-pressed={mapViewMode === 'roadmap'}
                 onClick={() => setMapViewMode('roadmap')}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   mapViewMode === 'roadmap'
@@ -315,7 +268,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               </button>
               <button
                 type="button"
-                aria-pressed={mapViewMode === 'satellite'}
                 onClick={() => setMapViewMode('satellite')}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   mapViewMode === 'satellite'
@@ -327,7 +279,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
               </button>
             </div>
 
-            <a
+            {/* <a
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -335,7 +287,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
             >
               <span>Open in Google Maps</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            </a> */}
           </div>
         </div>
 

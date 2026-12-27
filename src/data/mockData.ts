@@ -31,19 +31,26 @@ export const LEADERS: LeaderData[] = [
     roleDescription: 'Aasceend Group',
     photoUrl: '/assets/images/chairman-coo-portrait.jpg',
     bioParagraphs: [
-      '<strong>Khandoker Asadur Rahman</strong> is an influential business leader and the visionary <strong>Founder, Chief Advisor, Chairman & COO</strong> of <strong>Aasceend Group</strong>, one of Bangladesh’s fastest-emerging multi-sector business conglomerates. With a distinguished leadership presence, deep professional insight, and an unwavering commitment to sustainable development, he has played a central role in guiding Aasceend Group toward rapid and transformative growth since its establishment.',
-      'Mr. Rahman has been instrumental in shaping the Group’s strategic foundation since its inception in <strong>2022</strong>. With an exceptional ability to foresee market trends and identify future opportunities, he set out to create a modern and forward-thinking corporate institution built on <strong>innovation, ethical governance, and long-term value creation</strong>. His strong principles, strategic clarity, and disciplined approach quickly positioned Aasceend Group as a progressive and reliable entity within Bangladesh’s competitive business arena.',
-      'Under his esteemed leadership, Aasceend Group has evolved into a diversified conglomerate with multiple concerns, including <strong>Aasceend Property Development Ltd.</strong>, <strong>Aasceend Town Development Ltd.</strong>, <strong>Aasceend Holdings Ltd.</strong>, <strong>Aasceend Global Education & Consultancy Ltd.</strong>, <strong>Aasceend Systems Ltd.</strong>, <strong>Aasceend Media Ltd.</strong>, <strong>Aasceend Garments Ltd.</strong>, and the philanthropic arm <strong>Aasceend Foundation</strong>. Each initiative reflects Mr. Rahman’s commitment to maintaining high standards of quality, transparency, and corporate integrity.',
-      'A defining aspect of Mr. Rahman’s leadership is his ability to inspire <strong>vision-driven teamwork and ensure flawless execution</strong> of large-scale, impact-focused projects. He emphasizes <strong>sustainable progress, long-term planning, and building robust organizational structures</strong> that can operate with efficiency and accountability. His guidance has helped establish Aasceend Group as a trusted name in real estate, town development, garments, technology, media, and education—sectors crucial for Bangladesh’s future growth.',
-      'Known for his <strong>dignified leadership style and strong ethical values</strong>, Mr. Rahman maintains a relentless focus on excellence in every initiative undertaken by the Group. He encourages <strong>innovation, empowers capable leadership at all levels</strong>, and ensures that the organization consistently delivers meaningful value to clients, stakeholders, and communities.',
-      'Beyond his corporate contributions, Mr. Rahman is deeply committed to <strong>social responsibility and humanitarian development</strong>. Through <strong>Aasceend Foundation</strong>, he supports initiatives in education, community upliftment, poverty alleviation, and youth empowerment. His belief in inclusive growth drives him to continuously invest in improving the lives of underprivileged communities across the country.',
-      'Today, <strong>Khandoker Asadur Rahman</strong> stands as a respected and forward-thinking business figure—guiding Aasceend Group with wisdom, integrity, and a long-term vision for national progress. His journey reflects a powerful blend of <strong>leadership excellence, strategic depth, and a heartfelt dedication</strong> to contributing to Bangladesh’s social and economic advancement.'
+      '<strong>Khandoker Asadur Rahman</strong> is the <strong>Founder, Chief Advisor, Chairman & COO </strong> of <strong>AASCEEND Group</strong>, a diversified and emerging business conglomerate in Bangladesh. Since founding the Group in <strong>2022</strong>, he has been leading its corporate vision, strategic planning, business development and organizational growth with a strong commitment to innovation, professionalism and sustainable value creation.',
+      'As the visionary founder of <strong>AASCEEND Group</strong>, Khandoker Asadur Rahman has played a significant role in establishing its corporate foundation and shaping its long-term business strategy. His entrepreneurial mindset, strategic leadership and commitment to operational excellence have contributed to developing a diversified business platform focused on <strong>sustainable growth, institutional development and professional management</strong>.',
+      'Under his leadership, AASCEEND Group has developed a diversified portfolio of business concerns across several key sectors, including:',
+      '1. <strong>AASCEEND Property Development Ltd.</strong><br />2. <strong>AASCEEND Town Development Ltd.</strong><br />3. <strong>AASCEEND Holdings Ltd.</strong><br />4. <strong>AASCEEND Global Education &amp; Consultancy Ltd.</strong><br />5. <strong>AASCEEND Foundation</strong><br />6. <strong>AASCEEND Garments Ltd.</strong><br />7. <strong>AASCEEND Systems Ltd.</strong><br />8. <strong>AASCEEND Media Ltd.</strong><br />9. <strong>AASCEEND Logistics Limited.</strong><br />10. <strong>AASCEEND Agro &amp; Fisheries Limited.</strong><br />11. <strong>AASCEEND Limited.</strong><br />12. <strong>AASCEEND Hotels &amp; Resorts Limited</strong>',
+      'Through these business ventures, he aims to establish an integrated corporate ecosystem that promotes <strong>investment, entrepreneurship, employment generation and economic development</strong>.',
+      '<strong>Leadership Philosophy &amp; Corporate Governance</strong>',
+      'Khandoker Asadur Rahman’s leadership philosophy is centered on <strong>strategic vision, accountability, transparency and institutional excellence</strong>. He emphasizes effective corporate governance, structured management systems, operational efficiency and continuous organizational improvement.',
+      'He strongly believes that a successful organization is built upon competent leadership, skilled human resources, teamwork, integrity and a shared commitment to achieving long-term corporate objectives.',
+      '<strong>Social Responsibility &amp; Community Development</strong>',
+      'Beyond business growth, Khandoker Asadur Rahman recognizes the importance of social responsibility and sustainable community development. Through <strong>AASCEEND Foundation</strong>, the Group aims to contribute to initiatives in <strong>education, community welfare, poverty alleviation and youth empowerment</strong>.',
+      'His vision reflects the belief that meaningful corporate success should extend beyond financial achievements and create a positive, lasting impact on society.',
+      '<strong>Vision for the Future</strong>',
+      'Looking ahead, Khandoker Asadur Rahman remains committed to strengthening AASCEEND Group’s corporate position, expanding its business operations and exploring new opportunities through <strong>innovation, strategic partnerships and responsible business practices</strong>.',
+      'With a forward-looking vision and a strong commitment to excellence, he continues to lead AASCEEND Group toward its ambition of becoming a professionally managed, diversified and respected business conglomerate, contributing to Bangladesh’s economic advancement and sustainable development.',
     ],
     socialLinks: {
       facebook: 'https://www.facebook.com/AasceendGroup/',
       whatsapp: 'https://wa.me/8801896006310',
       linkedin: '#',
-      email: 'info@aasceend.com'
+      email: ''
     }
   },
   {
@@ -73,7 +80,7 @@ export const LEADERS: LeaderData[] = [
     name: 'Khandoker Moinur Rahman',
     title: 'Founder, Vice Chief Advisor, Deputy Managing Director',
     roleDescription: 'Aasceend Group',
-    photoUrl: '/assets/images/deputy-managing-director-portrait.jpg',
+    photoUrl: '/assets/images/khandoker-moinur-rahman-portrait.jpg',
     bioParagraphs: [
       '<strong>Khandoker Moinur Rahman</strong> is a high-energy, results-oriented leader and the <strong>Founder, Vice Chief Advisor, Deputy Managing Director</strong> of <strong>Aasceend Group</strong>, one of Bangladesh’s fastest-growing multi-sector business conglomerates. With a strong focus on modernizing business processes and an unyielding commitment to excellence, he has quickly positioned himself as a driving force in the Group’s operational success. His leadership style is characterized by a “ground-up” approach that ensures flawless execution across all divisions.',
       'Since the Group’s inception in <strong>2022</strong>, <strong>Khandoker Moinur Rahman</strong> has been instrumental in translating complex strategies into actionable results. From the very outset, he demonstrated a bold vision to redefine modern business practices through <strong>digital transformation and disciplined project management</strong>. His deep understanding of emerging technologies, coupled with a passion for efficiency, has enabled the Group to maintain its momentum while expanding rapidly into diverse sectors.',
@@ -100,19 +107,19 @@ export const PROJECTS: ProjectData[] = [
     banglaName: '',
     tagline: 'Where Modern Living Meets Nature’s Serenity',
     category: 'township',
-    heroImage: '/assets/images/purbachal_hero.jpg',
+    heroImage: '/assets/images/purbachal_hero.optimized.webp',
     projectLogoUrl: '/assets/projects/purbachal_logo_hd.png',
     logoBadgeText: 'Purbachal Aasceend Town',
     galleryImages: [
-      '/assets/images/purbachal_aasceend_town_featured.jpg',
-      '/assets/images/town_pin_location.jpg',
-      '/assets/images/aasceend_town_featured.jpg',
+      '/assets/images/purbachal_aasceend_town_featured.optimized.webp',
+      '/assets/images/town_pin_location.optimized.webp',
+      '/assets/images/aasceend_town_featured.optimized.webp',
       '/assets/images/bd_purbachal_town_1793789186589.jpg'
     ],
     location: 'Nogorpara bazar,Kayet para,Rupganj,Narayanganj',
     banglaLocation: 'নগরপাড়া বাজার, কায়েতপাড়া, রূপগঞ্জ, নারায়ণগঞ্জ',
-    totalLandArea: '1,300 Bigha',
-    totalPlots: '6,400',
+    totalLandArea: '1,300 Bigha (Approx)',
+    totalPlots: '19,230',
 
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14605.18!2d90.4891579!3d23.7624828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7000c37367b%3A0xa80943e53cdba861!2sPurbachal%20Aasceend%20Town!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14605.18!2d90.4891579!3d23.7624828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7000c37367b%3A0xa80943e53cdba861!2sPurbachal%20Aasceend%20Town!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sb',
@@ -183,18 +190,18 @@ export const PROJECTS: ProjectData[] = [
     banglaName: '',
     tagline: 'A Master-Planned Oasis of Contemporary Living',
     category: 'township',
-    heroImage: '/assets/images/eastern_town_featured.jpg',
-    projectLogoUrl: '/assets/projects/eastern_logo_hd.png',
+    heroImage: '/assets/images/eastern_town_featured.optimized.webp',
+    projectLogoUrl: '/assets/projects/eastern-town-logo.jpg',
     logoBadgeText: 'Aasceend Eastern Town',
     galleryImages: [
-      '/assets/images/eastern_town_featured.jpg',
-      '/assets/images/town_pin_location.jpg',
-      '/assets/images/bd_eastern_town_1793789186885.jpg'
+      '/assets/images/eastern_town_featured.optimized.webp',
+      '/assets/images/town_pin_location.optimized.webp',
+      '/assets/images/bd_eastern_town_1793789186885.optimized.webp'
     ],
     location: 'Adjacent to Purbachal Sector 21 & 22, Dhaka Bypass (N105), Rupganj, Narayanganj',
     banglaLocation: 'পূর্বাচল সেক্টর ২১ ও ২২ সংলগ্ন, ঢাকা বাইপাস (N105), রূপগঞ্জ, নারায়ণগঞ্জ',
-    totalLandArea: '700',
-    totalPlots: '',
+    totalLandArea: '700 Bigha (Approx)',
+    totalPlots: '663',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14600.0!2d90.5260915!3d23.8550504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755cb001fb4b56d%3A0x63846cf5bc03bda8!2sAasceend%20eastern%20town!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14600.0!2d90.5260915!3d23.8550504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755cb001fb4b56d%3A0x63846cf5bc03bda8!2sAasceend%20eastern%20town!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     googleMapsUrl: 'https://maps.app.goo.gl/KHkBsrLQi9o4X9CM7',
@@ -205,7 +212,7 @@ export const PROJECTS: ProjectData[] = [
     standardPlotSizes: '3, 5, 6, 10,12,20 Katha',
     plotSizes: ['3 Katha', '5 Katha', '6 Katha', '10 Katha', '12 Katha', '20 Katha'],
     banglaPlotSizes: '৩, ৫,১০ কাঠা প্লট',
-    roadWidth: '25,26,35,36,38,40,60,80 feet Roads',
+    roadWidth: '20,30,40,60,80 feet Roads',
     roadWidthShort: '50 to 150 feet s Internal Roads',
     badgeTag: 'সীমানা চিহ্নিত প্লট · Demarcated Plots',
     verifiedTag: 'BLDA মেম্বারশিপ ও নিষ্কণ্টক দলিল',
@@ -214,7 +221,7 @@ export const PROJECTS: ProjectData[] = [
     vat: '5% of total plot value',
     approvalStatus: 'BLDA Registered, RAJUK Processed',
     developmentStatus: 'Ongoing ',
-    description: 'Aasceend Eastern Town is a premier residential project designed to offer a blend of modern urban convenience and serene suburban living within one of the region’s most promising growth corridors.',
+    description: 'Aasceend Eastern Town – Redefining Modern Residential Living.An exclusive residential development in a promising growth corridor.Thoughtfully planned to combine urban convenience with suburban tranquility.Designed with modern infrastructure and well-organized road networks.Offering a peaceful environment surrounded by natural greenery.Creating a perfect balance of comfort, connectivity, and lifestyle.An ideal destination for families and forward-thinking property investors.Aasceend Eastern Town – Experience Better Living. Build a Brighter Future.',
     locationDescription: [
       
     ],
@@ -262,19 +269,18 @@ export const PROJECTS: ProjectData[] = [
     banglaName: '',
     tagline: 'A Planned Community Designed For Tomorrow’s Living',
     category: 'township',
-    heroImage: '/assets/images/aasceend_town_featured.jpg',
-    heroVideo: '/assets/videos/Purbachal_real_estate_text_display_ed0ba3e8_13a6666b.mp4',
+    heroImage: '/assets/images/aasceend_town_featured.optimized.webp',
     projectLogoUrl: '/assets/projects/town_logo_hd.png',
     logoBadgeText: 'Aasceend Town',
     galleryImages: [
-      '/assets/images/aasceend_town_featured.jpg',
-      '/assets/images/green_town_sunset.jpg',
+      '/assets/images/aasceend_town_featured.optimized.webp',
+      '/assets/images/green_town_sunset.optimized.webp',
       '/assets/images/bd_aasceend_town_1793789219770.jpg'
     ],
     location: 'Umpara, Shologhar, Sreenagar, Munshiganj',
     banglaLocation: 'প্রাইম এক্সপ্রেসওয়ে মেট্রো করিডোর, বৃহত্তর ঢাকা',
-    totalLandArea: '1280',
-    totalPlots: '12000',
+    totalLandArea: '1280 Bigha (Approx)',
+    totalPlots: '8817',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14620.0!2d90.2994753!3d23.5656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755991704214c3d%3A0x327d242ffb22da8a!2sAasceend%20Town!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14620.0!2d90.2994753!3d23.5656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755991704214c3d%3A0x327d242ffb22da8a!2sAasceend%20Town!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     googleMapsUrl: 'https://maps.app.goo.gl/U8hqJeAeWoLZq3vVA',
@@ -307,7 +313,7 @@ export const PROJECTS: ProjectData[] = [
       'Shologhar & Sreenagar–Sirajdikhan Regional Road Network'
     ],
     investmentReasons: [
-       "1.Planned residential township development.",
+      "1.Planned residential township development.",
       '2. Organized layout designed for future urban expansion.',
       '3.Peaceful and structured living environment.',
       '4.Suitable for residential development and land investment.',
@@ -322,7 +328,7 @@ export const PROJECTS: ProjectData[] = [
       '13.No internal road is narrower than 30 feet.'
     ],
     roadNetwork: [
-   ' Aasceend Town features a well-planned internal road system designed to ensure smooth accessibility and organized development throughout the project:',
+' Aasceend Town features a well-planned internal road system designed to ensure smooth accessibility and organized development throughout the project:',
 'Wide internal roads for comfortable movement',
 'Structured road layout across the township',
 'Planned infrastructure for future community growth',
@@ -341,18 +347,18 @@ export const PROJECTS: ProjectData[] = [
     banglaName: 'এসেন্ড Green Town',
     tagline: 'A Peaceful Address Near Dhaka-Mawa Expressway',
     category: 'township',
-    heroImage: '/assets/images/green_town_featured.jpg',
-    projectLogoUrl: '/assets/projects/green_logo_hd.png',
+    heroImage: '/assets/images/green_town_featured.optimized.webp',
+    projectLogoUrl: '/assets/projects/aasceend-green-town-logo.png',
     logoBadgeText: 'Aasceend Green Town',
     galleryImages: [
-      '/assets/images/green_town_featured.jpg',
-      '/assets/images/green_town_sunset.jpg',
-      '/assets/images/bd_greentown_plots_1793789201219.jpg'
+      '/assets/images/green_town_featured.optimized.webp',
+      '/assets/images/green_town_sunset.optimized.webp',
+      '/assets/images/bd_greentown_plots_1793789201219.optimized.webp'
     ],
     location: ' Basail, Imamganj Bazar, Sirajdikhan, Munshiganj',
     banglaLocation: 'ঢাকা-মাওয়া পদ্মা এক্সপ্রেসওয়ে সংলগ্ন, সিরাজদিখান',
-    totalLandArea: '700',
-    totalPlots: '5400',
+    totalLandArea: '700 Bigha (Approx)',
+    totalPlots: '3840',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14619.0!2d90.3591605!3d23.6020685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755bd7cf1f90251%3A0x67c0c979104448da!2sAasceend%20Green%20Town!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14619.0!2d90.3591605!3d23.6020685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755bd7cf1f90251%3A0x67c0c979104448da!2sAasceend%20Green%20Town!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     googleMapsUrl: 'https://maps.app.goo.gl/DwWAF8KbHrHtnW8X7',
@@ -431,18 +437,18 @@ export const PROJECTS: ProjectData[] = [
     banglaName: 'Bosila-Mohammadpur,riverside keraniganj',
     tagline: 'Live Close To Nature, Stay Close To The City',
     category: 'township',
-    heroImage: '/assets/images/river_view_town_featured.jpg',
+    heroImage: '/assets/images/river_view_town_featured.optimized.webp',
     projectLogoUrl: '/assets/projects/river_view_logo_hd.png',
     logoBadgeText: 'Aasceend River View Town',
     galleryImages: [
-      '/assets/images/river_view_town_featured.jpg',
-      '/assets/images/town_pin_location.jpg',
+      '/assets/images/river_view_town_featured.optimized.webp',
+      '/assets/images/town_pin_location.optimized.webp',
       '/assets/images/bd_riverview_town_1793789203288.jpg'
     ],
     location: 'Dhalikandi,Hazrotpur,keranigonj Model,Dhaka,Bangladesh',
     banglaLocation: 'বসিলা-মোহাম্মদপুর সংলগ্ন, নদী তীরবর্তী কেরানীগঞ্জ',
-    totalLandArea: '120 bigha ',
-    totalPlots: '1960',
+    totalLandArea: '700 bigha (Approx)',
+    totalPlots: '2055',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14612.0!2d90.2679662!3d23.7219429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755959d3e4d3fe1%3A0xd91c536db9967f9a!2sAasceend%20River%20View%20Town!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     satelliteEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14612.0!2d90.2679662!3d23.7219429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755959d3e4d3fe1%3A0xd91c536db9967f9a!2sAasceend%20River%20View%20Town!5e1!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd',
     googleMapsUrl: 'https://maps.app.goo.gl/J2KLo6cJVYdg7moa8',
@@ -496,12 +502,12 @@ export const PROJECTS: ProjectData[] = [
     banglaName: 'সিগনেচার বে হোটেল (SBH)',
     tagline: 'Experience Comfort, Elegance, And Modern Hospitality',
     category: 'hotel',
-    heroImage: '/assets/images/signature_bay_hotel_featured.jpg',
+    heroImage: '/assets/images/signature_bay_hotel_featured.optimized.webp',
     projectLogoUrl: '/assets/projects/signature_bay_logo_hd.png',
     logoBadgeText: 'Signature Bay Hotel',
     galleryImages: [
-      '/assets/images/signature_bay_hotel_featured.jpg',
-      '/assets/images/bd_signature_bay_1793789202981.jpg'
+      '/assets/images/signature_bay_hotel_featured.optimized.webp',
+      '/assets/images/bd_signature_bay_1793789202981.optimized.webp'
     ],
     location: '',
     banglaLocation: 'প্রাইম কোস্টাল বিচ করিডোর, কক্সবাজার / কুয়াকাটা',
@@ -549,16 +555,16 @@ export const PROJECTS: ProjectData[] = [
     banglaName: '',
     tagline: 'Own Your Share Of Riverside Tranquility',
     category: 'resort',
-    heroImage: '/assets/images/riviera_resort_featured.jpg',
-    projectLogoUrl: '/assets/projects/rivera_logo_hd.png',
+    heroImage: '/assets/images/riviera_resort_featured.optimized.webp',
+    projectLogoUrl: '/assets/projects/aasceend-rivera-resort-logo.png',
     logoBadgeText: 'Aasceend Rivera Resort',
     galleryImages: [
-      '/assets/images/riviera_resort_featured.jpg',
-      '/assets/images/bd_riviera_resort_1793789220380.jpg'
+      '/assets/images/riviera_resort_featured.optimized.webp',
+      '/assets/images/bd_riviera_resort_1793789220380.optimized.webp'
     ],
     location: '',
     banglaLocation: 'রিভারফ্রন্ট ইকো পার্কল্যান্ড, বৃহত্তর ঢাকা',
-    totalLandArea: '120 Bigha ',
+    totalLandArea: '120 Bigha (Approximately) ',
     totalPlots: '320 Riverside Luxury Cottages',
     purchaseStatus: 'Share-Based Ownership Open',
     plotAreaPercent: '60% Forested Greenery & Waterbodies',
@@ -615,17 +621,17 @@ locationHighlights: [
     banglaName: '',
     tagline: 'Where Modern Luxury Meets Nature’s Serenity',
     category: 'resort',
-    heroImage: '/assets/images/eden_paradise_resort_featured.jpg',
+    heroImage: '/assets/images/eden_paradise_resort_featured.optimized.webp',
     projectLogoUrl: '/assets/projects/eden_paradise_logo_transparent.png',
     logoBadgeText: 'EDEN Paradise Resort',
     galleryImages: [
-      '/assets/images/eden_paradise_resort_featured.jpg',
+      '/assets/images/eden_paradise_resort_featured.optimized.webp',
       '/assets/images/bd_eden_paradise_1793790838938.jpg'
     ],
     location: '',
     banglaLocation: 'প্রাকৃতিক গ্রিন হিল ভ্যালি করিডোর',
-    totalLandArea: '',
-purchaseStatus: 'Exclusive Membership & Ownership',
+    totalLandArea: '108 Bigha (Approx)',
+    purchaseStatus: 'Exclusive Membership & Ownership',
     plotAreaPercent: 'Natural Forest Reserve & Tea Gardens',
     facilitiesPercent: 'Resort Hub, Spa & Organic Farm',
     standardPlotSizes: 'Custom Timber Villas & Suites',
@@ -689,27 +695,21 @@ purchaseStatus: 'Exclusive Membership & Ownership',
     id: 'ag-dhaka-town',
     name: 'AG Dhaka Town',
     banglaName: '',
-
     tagline: '',
-
-
     category: 'township',
-    heroImage: '/assets/images/ag_dhaka_town_featured.jpg',
-    projectLogoUrl: '/assets/projects/ag_dhaka_town_logo_hd.png',
+    heroImage: '/assets/images/ag_dhaka_town_featured.optimized.webp',
+    projectLogoUrl: '/assets/projects/ag-dhaka-town-logo.png',
     logoBadgeText: 'AG Dhaka Town',
     galleryImages: [
-      '/assets/images/ag_dhaka_town_featured.jpg',
-      '/assets/images/town_pin_location.jpg',
-      '/assets/images/bd_realestate_dev_1793789737606.jpg'
+      '/assets/images/ag_dhaka_town_featured.optimized.webp',
+      '/assets/images/town_pin_location.optimized.webp',
+      '/assets/images/bd_realestate_dev_1793789737606.optimized.webp'
     ],
     location: 'Near Purbachal Express Corridor, Dhaka',
 
     banglaLocation: '',
-
-
-
-    totalLandArea: '108 Bigha',
-    totalPlots: '',
+    totalLandArea: '700 Bigha (Approx)',
+    totalPlots: '2096',
     purchaseStatus: 'Booking Open',
     plotAreaPercent: '60% of Total Land',
     facilitiesPercent: '40% of Total Land',
@@ -725,10 +725,10 @@ purchaseStatus: 'Exclusive Membership & Ownership',
     vat: 'As per government policy',
     approvalStatus: 'BLDA Registered, Government Approved Zone',
     developmentStatus: 'Rapidly Progressing',
-    description: 'AG Dhaka Town is a visionary premium land project strategically developed adjacent to Dhaka’s fastest-growing communication corridor. Featuring expansive wide road networks, modern smart utility infrastructure, lush green zones, and recreational hubs, it provides families and investors with generational wealth and high-yield appreciation.',
+    description: 'AG Dhaka Town – Invest in Location. Build Your Future.A prestigious premium land development in Dhaka’s emerging growth corridor.Strategically positioned to capture future urban expansion and development opportunities.Featuring wide road networks, modern infrastructure, and smart utility facilities.Enhanced with lush green landscapes and thoughtfully planned recreational spaces.Designed to offer strong potential for long-term property value appreciation.An exceptional opportunity for investors seeking strategic land ownership and lasting asset growth.',
     locationHighlights: [
    
-   'Purbachal 100 Feet Road','120 Feet Road(Jalsiri Avenue Road)','Notun Bazar 100 Feet Madani Avenue','Banshree Staff Quarter Road','Aftabnagar 100 Feet Avenue Road'
+   'Purbachal 300 Feet Road','120 Feet Jalsiri Avenue Road','Notun Bazar 100 Feet Madani Avenue Road','Banshree Staff Quarter Road','Aftabnagar 100 Feet Avenue Road'
     ],
     investmentReasons: [
       "1. Since the project land is purchased in the company's name, there is no chance of being defrauded.",
@@ -771,11 +771,11 @@ purchaseStatus: 'Exclusive Membership & Ownership',
     logoBadgeText: ' Soa Resort',
     galleryImages: [
       '/assets/images/soa.jpg',
-      '/assets/images/cover.jpg'
+      '/assets/images/cover.optimized.webp'
     ],
     location: 'Purbachal,Dhaka',
     banglaLocation: '',
-    totalLandArea: '108 Bigha ',
+    totalLandArea: '108 Bigha (Approx) ',
     purchaseStatus: '',
     plotAreaPercent: '',
     facilitiesPercent: '',
@@ -817,11 +817,11 @@ purchaseStatus: 'Exclusive Membership & Ownership',
     banglaName: '',
     tagline: 'Iconic Architecture in Prime Corporate Corridors',
     category: 'township',
-    heroImage: '/assets/images/asceend_six_point_town.jpg',
+    heroImage: '/assets/images/asceend_six_point_town.optimized.webp',
     projectLogoUrl: '/assets/projects/commercial_tower_logo_hd.png',
     logoBadgeText: 'AG Six Point Town',
     galleryImages: [
-      '/assets/images/asceend_six_point_town.jpg'
+      '/assets/images/asceend_six_point_town.optimized.webp'
     ],
     location: '',
     banglaLocation: 'তেজগাঁও কমার্শিয়াল বুলেভার্ড, ঢাকা',
@@ -870,12 +870,12 @@ purchaseStatus: 'Exclusive Membership & Ownership',
     banglaName: '',
     tagline: 'Harmony of Nature, Wellness & Sustainable Luxury',
     category: 'resort',
-    heroImage: '/assets/images/eco_resort_featured.jpg',
+    heroImage: '/assets/images/eco_resort_featured.optimized.webp',
     projectLogoUrl: '/assets/projects/eco_resort_logo_hd.png',
     logoBadgeText: 'AG Six Point Resort',
     galleryImages: [
-      '/assets/images/eco_resort_featured.jpg',
-      '/assets/images/nature.jpg'
+      '/assets/images/eco_resort_featured.optimized.webp',
+      '/assets/images/nature.optimized.webp'
     ],
     location: '',
     banglaLocation: 'শ্রীমঙ্গল হিলস, সিলেট',
@@ -929,37 +929,37 @@ export const DIVISIONS: DivisionData[] = [
     concernLogoText: 'AASCEEND PROPERTY DEVELOPMENT LIMITED',
 
     heroImage: '/assets/sectors/real_estate_sector.jpg',
-    approachTitle: 'Our Approach To Real Estate Development',
+    approachTitle: 'Our Approach to Real Estate Development',
     approachDescription: 'A structured development philosophy focused on planning, accessibility, and long-term community growth.',
     capabilities: [
       {
         title: 'Planned Communities',
-        description: 'Our projects are designed with organized layouts, structured road networks, and future-ready community planning.',
+        description: 'Our focus is on creating well-planned neighborhoods with clear plot layouts, wide internal roads, and essential infrastructure built to serve families for generations.',
         icon: 'Building'
       },
       {
         title: 'Strategic Locations',
-        description: 'Every development is carefully selected in areas with strong connectivity and long-term growth potential.',
+        description: 'We carefully choose locations with seamless connectivity and strong potential for sustainable, long-term value.',
         icon: 'MapPin'
       },
       {
         title: 'Infrastructure Vision',
-        description: 'Wide access roads, planned connectivity, and infrastructure considerations form the foundation of our developments.',
+        description: 'Every development is built on a solid foundation of wide access roads, well-planned connectivity, and modern infrastructure.',
         icon: 'Road'
       },
       {
         title: 'Balanced Living Environment',
-        description: 'Our developments aim to create residential environments that combine accessibility, open space, and comfortable living.',
+        description: 'We create thoughtfully planned residential environments that bring together seamless accessibility, ample open space, and modern comfort.',
         icon: 'Trees'
       },
       {
         title: 'Transparent Development',
-        description: 'We prioritize responsible development practices and clear project structures to build trust with customers and investors.',
+        description: 'Built on transparency and responsible development, our well-structured projects ensure complete peace of mind for both homebuyers and investors.',
         icon: 'ShieldCheck'
       },
       {
         title: 'Long-Term Investment Potential',
-        description: 'Our projects are developed with a focus on sustainable growth and future value creation.',
+        description: 'We develop communities built for sustainable growth, ensuring lasting value for both homeowners and investors.',
         icon: 'TrendingUp'
       }
     ],
@@ -1742,18 +1742,6 @@ export const GALLERY_PHOTOS = [
 
 
 export const GALLERY_VIDEOS = [
-  {
-    title: 'Aasceend Group – Architectural Showcase',
-    duration: '1:00',
-    thumbnail: '/assets/images/aasceend-group-architectural-showcase.webp',
-    videoUrl: '/assets/videos/aasceend-group-architectural-showcase.mp4'
-  },
-  {
-    title: 'Purbachal Aasceend Town - Apartments & Customized Payment Plan',
-    duration: '0:10',
-    thumbnail: '/assets/images/bd_purbachal_town_1793789186589.jpg',
-    videoUrl: '/assets/videos/Purbachal_Aasceend_Town_Apartments.mp4'
-  },
   {
     title: 'Purbachal Aasceend Town - Plot Booking & 5 Key Connecting Roads',
     duration: '0:08',

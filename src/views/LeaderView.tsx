@@ -10,7 +10,7 @@ interface LeaderViewProps {
 
 const LEADER_HEADINGS: Record<string, string> = {
   ceo: 'MESSAGE FROM  Managing Director & CEO',
-  'co-chairman': 'MESSAGE FROM CHAIRMAN & COO',
+  'co-chairman': 'Message from Chairman & COO',
   'vice-chairman': 'MESSAGE FROM VICE CHAIRMAN',
   'deputy-md': 'MESSAGE FROM DEPUTY Managing Director',
 };
@@ -37,7 +37,7 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold font-heading text-white leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold font-heading text-white leading-tight text-balance wrap-break-word">
             {currentLeader.title}
           </h1>
         </div>
@@ -76,21 +76,21 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
 
       {/* Leader Portrait & Message Section */}
       <section className="py-10 sm:py-14 pb-16 sm:pb-20 bg-white lg:bg-[#f7f7f7]">
-        <div className="max-w-xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-14 items-stretch bg-[#f7f7f7]">
+        <div className={`max-w-xl mx-auto px-4 sm:px-6 lg:px-8 ${currentLeader.id === 'deputy-md' ? 'lg:max-w-7xl' : 'lg:max-w-6xl'}`}>
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch bg-[#f7f7f7] ${currentLeader.id === 'deputy-md' ? 'lg:gap-8' : 'lg:gap-14'}`}>
 
             {/* Left / Top Column: Clean Portrait */}
-            <div className="lg:col-span-5 w-full aspect-[4/4.4] lg:aspect-auto lg:h-145 overflow-hidden bg-neutral-200">
+            <div className={`w-full overflow-hidden ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6 self-center py-4 sm:py-6' : 'lg:col-span-5 aspect-[4/4.4] lg:aspect-auto lg:h-145 bg-neutral-200'}`}>
               <img
                 src={displayedPhoto}
                 alt={currentLeader.name}
-                className="w-full h-full object-cover object-top"
+                className={currentLeader.id === 'deputy-md' ? 'mx-auto block w-full h-auto lg:w-[95%] lg:aspect-square lg:object-cover lg:object-right' : 'w-full h-full object-cover object-top'}
               />
             </div>
 
             {/* Right / Bottom Column: Fixed Heading, Scrollable Message Body, Fixed Signature */}
-            <div className="@container lg:col-span-7 lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3">
-              <h2 style={{ fontWeight: 600 }} className={`tracking-normal text-neutral-800 uppercase leading-snug mb-4 sm:mb-5 lg:mb-6 shrink-0 ${currentLeader.id === 'co-chairman' ? 'whitespace-nowrap text-[min(40px,5.5cqi)]' : 'text-balance text-2xl sm:text-3xl lg:text-[40px]'}`}>
+            <div className={`@container lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3 ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
+              <h2 style={{ fontWeight: 600 }} className={`tracking-normal text-neutral-800 leading-snug mb-4 sm:mb-5 lg:mb-6 shrink-0 ${currentLeader.id === 'co-chairman' ? 'text-balance wrap-break-word text-xl sm:text-3xl lg:text-[36px]' : 'uppercase text-balance text-2xl sm:text-3xl lg:text-[40px]'}`}>
                 {headingText}
               </h2>
 

@@ -2,10 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Play, 
   ArrowRight, 
-  X, 
-  Image as ImageIcon, 
-  Video as VideoIcon, 
-  Newspaper 
+  X 
 } from 'lucide-react';
 import { PageView } from '../types';
 import { NEWS_ITEMS, GALLERY_PHOTOS, GALLERY_VIDEOS } from '../data/mockData';
@@ -61,58 +58,7 @@ export const MediaView: React.FC<MediaViewProps> = ({
         </div>
       </section>
 
-      {/* 2. Media Tabs */}
-
-      <div className="max-w-xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-700">
-          <button
-            onClick={() => {
-              setActiveTab('news');
-              onNavigate({ type: 'media', tab: 'news' });
-            }}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'news'
-                ? 'bg-green-600 text-white shadow-md'
-                : 'text-neutral-600 dark:text-neutral-300 hover:text-green-600'
-            }`}
-          >
-            <Newspaper className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span>News & Events</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('photos');
-              onNavigate({ type: 'media', tab: 'photos' });
-            }}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'photos'
-                ? 'bg-green-600 text-white shadow-md'
-                : 'text-neutral-600 dark:text-neutral-300 hover:text-green-600'
-            }`}
-          >
-            <ImageIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span>Photo Gallery</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('videos');
-              onNavigate({ type: 'media', tab: 'videos' });
-            }}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'videos'
-                ? 'bg-green-600 text-white shadow-md'
-                : 'text-neutral-600 dark:text-neutral-300 hover:text-green-600'
-            }`}
-          >
-            <VideoIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span>Video Gallery</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 3. TAB CONTENT */}
+      {/* 2. TAB CONTENT */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* NEWS & EVENTS TAB */}

@@ -1,25 +1,13 @@
 import React, { useState } from 'react';
 import {
   MapPin,
-  Phone,
-  Send,
   CheckCircle2,
-  ArrowRight,
   Check,
-  Compass,
   Trees,
   Leaf,
-  Building,
   Building2,
-  FileCheck,
-  Calendar,
-  Clock,
   Sparkles,
   ShieldCheck,
-  ChevronRight,
-  MessageCircle,
-  ExternalLink,
-  Copy,
   Dumbbell,
   Snowflake,
   Film,
@@ -82,11 +70,41 @@ const getAmenityIcon = (rawAmenity: string): React.ReactNode => {
   return <Building2 className={iconClass} />;
 };
 
+function PurbachalRoadNetwork({ roads }: { roads: ProjectData['roadNetwork'] }) {
+  return (
+    <fieldset className="relative isolate min-w-0 overflow-hidden rounded-2xl border border-emerald-100 bg-[#f7faf9] p-4 text-slate-900 sm:p-5">
+      <legend className="sr-only">Internal Road Network</legend>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-36 -z-10 size-72 rounded-full border-[32px] border-emerald-100/60" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-16 -z-10 size-64 rounded-full border-[28px] border-emerald-200/60" />
+      <div className="mb-4 flex items-center gap-3">
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-800 sm:size-14">
+          <Route aria-hidden="true" className="size-7" />
+        </span>
+        <div className="border-l border-emerald-500 pl-3">
+          <h3 className="font-heading text-lg font-bold leading-tight sm:text-2xl">Internal <span className="text-emerald-700">Road Network</span></h3>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {roads.map((road) => (
+          <div key={road} className="flex min-h-11 items-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold sm:text-base">
+            {road}
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+
+const plotSizesHeadingClass = 'mb-3 font-heading text-xl font-semibold text-[#006838] sm:text-2xl dark:text-green-400';
+
+const plotSizeOptionClass = 'flex min-h-11 items-center rounded-xl border border-green-200 px-4 py-2 font-mono text-sm font-bold text-green-800 transition-colors hover:border-green-700 hover:bg-green-700 hover:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-600 sm:text-base dark:border-green-800 dark:text-green-300 dark:hover:text-white';
+
 function EasternTownSpecifications({ project }: { project: ProjectData }) {
   const groups = [
     {
       id: 'plot-size',
-      title: <>Plot Sizes &amp; <span className="text-emerald-300">Master Dimensions</span></>,
+      title: 'Plot Sizes & Master Dimensions',
       icon: Layers,
       options: project.plotSizes,
     },
@@ -99,24 +117,28 @@ function EasternTownSpecifications({ project }: { project: ProjectData }) {
   ];
 
   return (
-    <section aria-label="Plot sizes and road network" className="rounded-3xl border border-emerald-300/40 bg-linear-to-br from-[#255e4a] via-[#113e30] to-[#082d23] p-5 text-white shadow-lg inset-shadow-[0_1px_0_#ffffff30] sm:p-7">
+    <section aria-label="Plot sizes and road network" className="rounded-3xl border border-emerald-700/20 p-5 text-neutral-900 sm:p-7 dark:border-emerald-300/25 dark:text-white">
       {groups.map(({ id, title, icon: Icon, options }) => (
-        <fieldset key={id} className="relative min-w-0 mt-5 border-t border-emerald-100/20 pt-5 first:mt-0 first:border-0 first:pt-0">
+        <fieldset key={id} className="relative min-w-0 mt-5 border-t border-emerald-700/15 pt-5 dark:border-emerald-300/20 first:mt-0 first:border-0 first:pt-0">
           <legend className="sr-only">{title}</legend>
-          <div className="mb-4 flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-emerald-100/25 bg-emerald-200/15 text-white shadow-sm">
-              <Icon aria-hidden="true" className="size-6" />
-            </span>
-            <div>
-              <h3 className="font-heading text-base font-semibold text-shadow-sm text-shadow-black sm:text-lg">{title}</h3>
+          {id === 'plot-size' ? (
+            <h3 className={plotSizesHeadingClass}>{title}</h3>
+          ) : (
+            <div className="mb-4 flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-emerald-700/25 text-emerald-700 dark:border-emerald-300/30 dark:text-emerald-300">
+                <Icon aria-hidden="true" className="size-6" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-semibold sm:text-lg">{title}</h3>
+              </div>
             </div>
-          </div>
-          <div className={id === 'plot-size' ? 'flex flex-wrap gap-2' : 'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
+          )}
+          <div className={id === 'plot-size' ? 'flex flex-wrap gap-2.5' : 'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
             {options.map((option) => (
               <label key={option} className="relative cursor-pointer">
                 <input type="radio" name={`eastern-${id}`} value={option} className="peer sr-only" />
-                <span className="flex min-h-11 items-center gap-2 rounded-xl border border-emerald-100/30 bg-white/8 inset-shadow-[0_1px_0_#ffffff12] px-3 py-2 text-sm font-semibold transition-colors hover:border-emerald-300 hover:bg-emerald-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-200">
-                  {id === 'road-width' && <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-emerald-200" />}
+                <span className={id === 'plot-size' ? plotSizeOptionClass : 'flex min-h-11 items-center gap-2 rounded-xl border border-emerald-700/25 dark:border-emerald-300/30 px-3 py-2 text-sm font-semibold transition-colors hover:border-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-300 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-600'}>
+                  {id === 'road-width' && <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-emerald-700 dark:text-emerald-300" />}
                   {option}
                 </span>
               </label>
@@ -142,7 +164,11 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 }) => {
   const project = PROJECTS.find((p) => p.id === projectId) || PROJECTS[0];
   const showPlotSizesSection = project.category !== 'resort' && project.category !== 'hotel';
-  const usesGlassHeroCard = project.id === 'aasceend-eastern-town' || project.id === 'aasceend-town';
+  const isSoaResort = project.id === 'soa-resort';
+  const isSignatureBayHotel = project.id === 'signature-bay-hotel';
+  const isAasceendTown = project.id === 'aasceend-town';
+  const heroImage = project.id === 'aasceend-green-town' ? '/assets/images/green-town-hero-poster.webp' : project.heroImage;
+  const usesStrongerLogoCleanup = ['aasceend-river-view-town', 'purbachal-aasceend-town'].includes(project.id);
 
   // Responsive touch/tap highlight state so hover + scale effects also work on mobile/tablet
   const [activeCardKey, setActiveCardKey] = useState<string | null>(null);
@@ -173,39 +199,6 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
     }
   };
 
-  // Sidebar Form State
-  const [katha, setKatha] = useState('5 Katha');
-  const [facing, setFacing] = useState('South Facing');
-  const [plotsCount, setPlotsCount] = useState('1');
-  const [fullName, setFullName] = useState('');
-  const [mobileNumber, setMobileNumber] = useState('');
-  const [emailAddress, setEmailAddress] = useState('');
-  const [jobTitle, setJobTitle] = useState('');
-  const [requirementsText, setRequirementsText] = useState('');
-  const enquiryWhatsAppUrl = 'https://wa.me/8801896006310';
-  const enquiryFieldClass = 'min-h-11 w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3 py-2.5 text-base text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:focus-visible:outline-neutral-400 sm:text-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:placeholder:text-neutral-400';
-
-  const handleRequirementsSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const name = fullName.trim();
-    const mobile = mobileNumber.trim();
-    if (!name || !mobile) return;
-
-    const message = [
-      `Project enquiry: ${project.name}`,
-      `Plot size: ${katha}`,
-      `Facing: ${facing}`,
-      `Number of plots: ${plotsCount}`,
-      `Name: ${name}`,
-      `Mobile: ${mobile}`,
-      emailAddress.trim() && `Email: ${emailAddress.trim()}`,
-      jobTitle.trim() && `Profession: ${jobTitle.trim()}`,
-      requirementsText.trim() && `Requirements: ${requirementsText.trim()}`,
-    ].filter(Boolean).join('\n');
-
-    window.location.assign(`${enquiryWhatsAppUrl}?text=${encodeURIComponent(message)}`);
-  };
-
   return (
     <div className="space-y-12">
 
@@ -227,7 +220,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <video
               key={project.heroVideo}
               src={project.heroVideo}
-              poster={project.heroImage}
+              poster={heroImage}
               autoPlay
               loop
               muted
@@ -235,13 +228,21 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               className="w-full h-full object-cover object-center"
             />
           ) : (
-            <img
-              src={project.heroImage}
-              alt={project.name}
-              className={project.id === 'purbachal-aasceend-town'
-                ? 'fixed inset-0 h-svh w-full object-cover object-center motion-reduce:absolute motion-reduce:h-full'
-                : 'w-full h-full object-cover scale-105'}
-            />
+            <picture className="block h-full w-full">
+              <source
+                media="(max-width: 639px) and (max-resolution: 1.5dppx), (max-width: 480px)"
+                srcSet={heroImage.replace(/\.[^.]+$/, '.mobile.webp')}
+              />
+              <img
+                src={heroImage}
+                fetchPriority="high"
+                loading="eager"
+                alt={project.name}
+                className={project.id === 'purbachal-aasceend-town'
+                  ? 'fixed inset-0 h-svh w-full object-cover object-center motion-reduce:absolute motion-reduce:h-full'
+                  : 'w-full h-full object-cover scale-105'}
+              />
+            </picture>
           )}
           <div
             className={`absolute inset-0 ${
@@ -269,34 +270,51 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
             {/* Right Specification Box (Exact Layout from Video) */}
             <div className={project.heroVideo ? 'lg:col-start-7 lg:col-span-6' : 'lg:col-span-6'}>
-              <div className={`rounded-3xl border p-4 text-neutral-900 shadow-2xl sm:p-6 dark:text-neutral-100 ${usesGlassHeroCard
-                ? 'border-white/35 bg-white/15 backdrop-blur-xl inset-shadow-[0_1px_0_#ffffff40] dark:border-emerald-100/25 text-shadow-[0_1px_2px_#00000055] [&_strong]:font-medium [&_strong]:text-[#edf1ed] [&_span]:font-normal [&_span]:text-[#dce4df] [&_span.text-green-700]:text-[#b7dfc8] [&_svg]:text-[#b7dfc8]'
-                : 'border-white/40 bg-white/95 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/95'}`}>
+              <div className="rounded-3xl border p-4 text-neutral-900 shadow-2xl sm:p-6 dark:text-neutral-100 border-white/35 bg-white/15 backdrop-blur-xl inset-shadow-[0_1px_0_#ffffff40] dark:border-emerald-100/25 text-shadow-[0_1px_2px_#00000055] [&_strong]:font-medium [&_strong]:text-[#edf1ed] [&_span]:font-normal [&_span]:text-[#dce4df] [&_span.text-green-700]:text-[#b7dfc8] [&_svg]:text-[#b7dfc8]">
 
                 {/* Logo Header */}
                 <div className="flex items-center pb-3 mb-3">
                   {project.projectLogoUrl ? (
-                    <div className="h-11 sm:h-14 max-w-36 sm:max-w-48 flex items-center justify-start shrink-0">
-                      {project.id === 'aasceend-town' && (
-                        <svg aria-hidden="true" width="0" height="0" className="absolute">
-                          <filter id="aasceend-town-logo-transparency" colorInterpolationFilters="sRGB">
-                            <feColorMatrix
-                              in="SourceGraphic"
-                              type="matrix"
-                              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"
-                            />
-                            <feComponentTransfer>
-                              <feFuncA type="linear" slope="3" intercept="-0.4" />
-                            </feComponentTransfer>
-                            <feComposite in="SourceGraphic" operator="in" />
-                          </filter>
-                        </svg>
-                      )}
+                    <div className={project.id === 'ag-dhaka-town' ? 'flex h-15 max-w-36 shrink-0 items-center justify-start sm:h-18 sm:max-w-48' : 'flex h-11 max-w-36 shrink-0 items-center justify-start sm:h-14 sm:max-w-48'}>
+                      <svg aria-hidden="true" width="0" height="0" className="absolute">
+                        {project.id === 'aasceend-eastern-town' && (
+                          <clipPath id="eastern-town-logo-outline" clipPathUnits="objectBoundingBox">
+                            <path d="M 0.4328 0.007 L 0.4172 0.010 L 0.3688 0.025 L 0.3234 0.050 L 0.2781 0.080 L 0.2328 0.120 L 0.1766 0.180 L 0.1250 0.250 L 0.0813 0.330 L 0.0453 0.420 L 0.0219 0.520 L 0.0078 0.630 L 0.0031 0.750 L 0.0078 0.850 L 0.0156 0.920 L 0.0234 0.970 L 0.0281 0.995 L 0.9672 0.995 L 0.9734 0.970 L 0.9812 0.920 L 0.9891 0.850 L 0.9953 0.750 L 0.9906 0.630 L 0.9734 0.520 L 0.9437 0.420 L 0.9078 0.330 L 0.8656 0.250 L 0.8187 0.180 L 0.7672 0.120 L 0.7203 0.080 L 0.6750 0.050 L 0.6250 0.025 L 0.5719 0.010 L 0.5563 0.007 Z" />
+                          </clipPath>
+                        )}
+                        <filter id="project-hero-logo-transparency" colorInterpolationFilters="sRGB" primitiveUnits={isSignatureBayHotel ? "objectBoundingBox" : undefined}>
+                          <feColorMatrix
+                            in="SourceGraphic"
+                            type="matrix"
+                            values={isSoaResort ? "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 -1 0 1" : "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"}
+                          />
+                          <feComponentTransfer>
+                            <feFuncA type="linear" slope={isSoaResort ? 10 : isAasceendTown ? 6 : usesStrongerLogoCleanup ? 9 : 14} intercept={isSoaResort ? -3.5 : isAasceendTown ? -1.7 : usesStrongerLogoCleanup ? -3.8 : isSignatureBayHotel ? -7.8 : -4.5} />
+                          </feComponentTransfer>
+                          <feComposite in="SourceGraphic" operator="in" result="logo" />
+                          {isSoaResort && (
+                            <>
+                              <feFlood floodColor="#c7a749" result="gold" />
+                              <feComposite in="gold" in2="logo" operator="in" />
+                            </>
+                          )}
+                          {isSignatureBayHotel && (
+                            <>
+                              <feFlood x="0" y="0.58" width="1" height="0.42" floodColor="#161616" result="wordmarkInk" />
+                              <feComposite in="wordmarkInk" in2="logo" operator="in" result="wordmark" />
+                              <feMerge>
+                                <feMergeNode in="logo" />
+                                <feMergeNode in="wordmark" />
+                              </feMerge>
+                            </>
+                          )}
+                        </filter>
+                      </svg>
                       <img
                         src={project.projectLogoUrl}
                         alt={`${project.name} Logo`}
-                        style={project.id === 'aasceend-town' ? { filter: 'url(#aasceend-town-logo-transparency)' } : undefined}
-                        className="max-h-11 sm:max-h-14 max-w-full w-auto object-contain object-left shrink-0"
+                        style={project.id === 'aasceend-eastern-town' ? { clipPath: 'url(#eastern-town-logo-outline)' } : ['ag-dhaka-town', 'aasceend-riviera-resort', 'aasceend-green-town'].includes(project.id) ? undefined : { filter: 'url(#project-hero-logo-transparency)' }}
+                        className={project.id === 'ag-dhaka-town' ? 'max-h-15 w-auto max-w-full shrink-0 object-contain object-left sm:max-h-18' : 'max-h-11 w-auto max-w-full shrink-0 object-contain object-left sm:max-h-14'}
                       />
                     </div>
                   ) : (
@@ -416,20 +434,29 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
         </div>
       </section>
 
-      {/* 2. MAIN SPLIT: DETAILED OVERVIEW & SIDEBAR LEAD GENERATOR */}
+      {/* 2. PROJECT DETAILS */}
+      
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="space-y-10">
 
-          {/* LEFT 8 COLUMNS: ALL CONTENT SECTIONS */}
-          <div className="lg:col-span-8 space-y-8 sm:space-y-12">
+          <div className="space-y-8 sm:space-y-12">
 
             {/* Overview & Description (Frosted Green Glass Door Card) */}
-            <div className="group relative rounded-3xl p-5 sm:p-8 backdrop-blur-md bg-green-600/4 hover:bg-green-600/9 dark:bg-green-950/20 dark:hover:bg-green-950/40 border border-green-600/25 border-t-green-500/40 hover:border-[#044728] dark:hover:border-green-400 shadow-sm transition-all duration-300 hover:-translate-y-0.5 overflow-hidden space-y-4">
+            <div className={`group relative rounded-3xl p-5 sm:p-8 ${['purbachal-aasceend-town', 'aasceend-eastern-town'].includes(project.id) ? 'bg-white dark:bg-neutral-900' : 'backdrop-blur-md bg-green-600/4 hover:bg-green-600/9 dark:bg-green-950/20 dark:hover:bg-green-950/40 hover:border-[#044728] dark:hover:border-green-400 transition-all duration-300 hover:-translate-y-0.5'} border border-green-600/25 border-t-green-500/40 shadow-sm overflow-hidden space-y-4`}>
               {/* Green Glass Door Shine / Reflection Highlight */}
-              <div className="absolute inset-0 bg-linear-to-br from-white/50 via-green-500/5 to-transparent pointer-events-none rounded-3xl" />
+              {!['purbachal-aasceend-town', 'aasceend-eastern-town'].includes(project.id) && (
+                <div className="absolute inset-0 bg-linear-to-br from-white/50 via-green-500/5 to-transparent pointer-events-none rounded-3xl" />
+              )}
+
+              {project.id === 'aasceend-eastern-town' && (
+                <div aria-hidden="true" className="pointer-events-none absolute -right-5 -bottom-6 text-green-700/10 sm:right-0 dark:text-green-400/15">
+                  <Leaf className="size-32 -rotate-12 sm:size-44" strokeWidth={1.25} />
+                  <Leaf className="absolute right-1 top-1 size-14 rotate-45 sm:size-20" strokeWidth={1.25} />
+                </div>
+              )}
 
               <div className="relative items-center gap-3 pr-4">
-                <h2 className="text-2xl text-gray-600 uppercase sm:text-3xl font-semibold font-heading dark:text-white group-hover:text-[#006838] dark:group-hover:text-green-400 transition-colors">
+                <h2 className={`text-2xl sm:text-3xl font-semibold font-heading ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white group-hover:text-[#006838] dark:group-hover:text-green-400 transition-colors'}`}>
                   Project Overview
                 </h2>
               </div>
@@ -441,7 +468,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {/* Project Location */}
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-gray-300  shadow-sm space-y-4">
               <div className="flex items-center  gap-3">
-                <h3 className="text-xl sm:text-2xl tracking-wide uppercase text-gray-600 font-semibold font-heading  dark:text-white">
+                <h3 className={`text-xl sm:text-2xl tracking-wide text-green-900  font-bold font-heading  ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white'}`}>
                   Project Location &amp; Strategic Connectivity
                 </h3>
               </div>
@@ -477,63 +504,58 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {project.id === 'aasceend-eastern-town' ? (
               <EasternTownSpecifications project={project} />
             ) : (
-              <div className="bg-white dark:bg-neutral-900  rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
+              <div className={`bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 space-y-6 ${project.id === 'purbachal-aasceend-town' ? '' : 'shadow-sm'}`}>
                 {showPlotSizesSection && (
                   <div>
-                    <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold font-heading dark:text-white mb-3">
+                    <h3 className={plotSizesHeadingClass}>
                       Plot Sizes &amp; Master Dimensions
                     </h3>
                 
                     <div className="flex flex-wrap gap-2.5">
-                      {['3 Katha', '5 Katha', '6 Katha', '10 Katha', '12 Katha', '20 Katha'].map((size) => {
-                        const cardKey = `size-${size}`;
+                      {project.plotSizes.map((size) => (
+                        <span key={size} className={plotSizeOptionClass}>
+                          {size}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {project.id === 'purbachal-aasceend-town' ? (
+                  <PurbachalRoadNetwork roads={project.roadNetwork} />
+                ) : (
+                  <div className={showPlotSizesSection ? 'pt-4 border-t border-neutral-100 dark:border-neutral-800' : ''}>
+                    <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold dark:text-white mb-3">
+                      Internal Road Network
+                    </h3>
+                    <div className="space-y-2.5 text-base sm:text-xl  py-2.5 text-neutral-700 dark:text-neutral-300">
+                      {project.roadNetwork.map((road, idx) => {
+                        const cardKey = `road-${idx}`;
                         return (
                           <div
-                            key={size}
+                            key={idx}
                             data-active={activeCardKey === cardKey ? 'true' : undefined}
                             onClick={() => handleCardTap(cardKey)}
-                            className="relative px-4 py-2 rounded-xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 text-sm sm:text-base font-bold font-mono text-green-800 dark:text-green-300 transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-105 hover:shadow-sm active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-105 data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-105 cursor-pointer touch-manipulation"
+                            className="relative flex border border-gray-200 dark:border-neutral-700 bg-neutral-50/60 dark:bg-neutral-800/80 rounded-xl px-4 sm:px-6.5 py-2.5 items-center gap-2 text-base sm:text-xl transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-[1.02] hover:shadow-md active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-[1.02] data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-[1.02] data-[active=true]:shadow-md cursor-pointer touch-manipulation"
                           >
-                            {size}
+                            <Route aria-hidden="true" className="size-5 shrink-0" />
+                            <span>{road}</span>
                           </div>
                         );
                       })}
                     </div>
                   </div>
                 )}
-
-                <div className={showPlotSizesSection ? 'pt-4 border-t border-neutral-100 dark:border-neutral-800' : ''}>
-                  <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold dark:text-white mb-3">
-                    Internal Road Network
-                  </h3>
-                  <div className="space-y-2.5 text-base sm:text-xl  py-2.5 text-neutral-700 dark:text-neutral-300">
-                    {project.roadNetwork.map((road, idx) => {
-                      const cardKey = `road-${idx}`;
-                      return (
-                        <div
-                          key={idx}
-                          data-active={activeCardKey === cardKey ? 'true' : undefined}
-                          onClick={() => handleCardTap(cardKey)}
-                          className="relative flex border border-gray-200 dark:border-neutral-700 bg-neutral-50/60 dark:bg-neutral-800/80 rounded-xl px-4 sm:px-6.5 py-2.5 items-center gap-2 text-base sm:text-xl transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-700 hover:text-white hover:border-green-700 hover:scale-[1.02] hover:shadow-md active:z-10 active:bg-green-700 active:text-white active:border-green-700 active:scale-[1.02] data-[active=true]:z-10 data-[active=true]:bg-green-700 data-[active=true]:text-white data-[active=true]:border-green-700 data-[active=true]:scale-[1.02] data-[active=true]:shadow-md cursor-pointer touch-manipulation"
-                        >
-                          {/* <div className="w-2 h-2 rounded-full bg-green-600" /> */}
-
-                          <span>{road}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
               </div>
             )}
 
             {/* Why Invest in [Project Name] (From Video) */}
 
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
-              <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold font-heading dark:text-white">
+              <h3 className={`font-heading ${project.id === 'aasceend-eastern-town' ? 'py-2 text-2xl font-bold leading-tight text-balance text-green-900 sm:text-3xl dark:text-green-300' : 'py-1.5 text-xl font-semibold sm:text-2xl'} ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : project.id !== 'aasceend-eastern-town' ? 'text-gray-600 dark:text-white' : ''}`}>
                 Why Invest In {project.name}?
               </h3>
-              <div className="space-y-3 pt-2">
+              <div className={`pt-2 ${['aasceend-eastern-town', 'purbachal-aasceend-town'].includes(project.id) ? 'grid grid-cols-1 gap-3 sm:grid-cols-2' : 'space-y-3'}`}>
                 {project.investmentReasons.map((reason, idx) => {
                   const match = reason.match(/^(\d+\.)\s*(.*)$/);
                   const cardKey = `invest-${idx}`;
@@ -631,7 +653,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {/* Civic Amenities (24+ items as in video) */}
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
               <div>
-                <h3 className="text-xl uppercase sm:text-2xl text-gray-600 font-semibold font-heading dark:text-white">
+                <h3 className={`text-xl sm:text-2xl font-semibold font-heading ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white'}`}>
                   Project Features And Civic Amenities
                 </h3>
               </div>
@@ -654,164 +676,6 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                     );
                   })}
               </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT 4 COLUMNS: ACTION BUTTONS & "SEND US YOUR REQUIREMENTS" FORM */}
-          <div className="min-w-0 space-y-6 lg:col-span-4">
-
-            {/* Quick Action Buttons */}
-            <div className="space-y-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById('map-section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="w-full bg-green-800 hover:bg-green-900 text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
-              >
-                <MapPin className="w-4 h-4" />
-                <span>Project Location</span>
-              </button>
-
-              <a
-                href={enquiryWhatsAppUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full bg-[#097e34] hover:bg-[#106d33] text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Chat Directly With Us</span>
-              </a>
-            </div>
-
-            {/* "Send us your Requirements" Form Card (Exact copy from video) */}
-            <div className="overflow-hidden rounded-2xl border border-green-900/15 bg-white shadow-lg shadow-green-950/10 dark:border-green-900 dark:bg-neutral-900">
-              <div className="flex items-center gap-3 bg-green-900 px-5 py-5 sm:px-6">
-                <MessageCircle aria-hidden="true" className="size-9 shrink-0 rounded-lg bg-white/10 p-2 text-green-200" />
-                <h3 className="font-heading text-lg font-semibold leading-tight text-white sm:text-xl">
-                  Send us your Requirements
-                </h3>
-              </div>
-
-              <form onSubmit={handleRequirementsSubmit} className="space-y-4 p-5 sm:p-6">
-
-                {/* Select Katha & Select Facing */}
-                  
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="enquiry-plot-size" className="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-200">Plot size</label>
-                    <select
-                      id="enquiry-plot-size"
-                      value={katha}
-                      onChange={(e) => setKatha(e.target.value)}
-                      className={enquiryFieldClass}
-                    >
-
-                      <option value="3 Katha">3 Katha</option>
-                      <option value="5 Katha">5 Katha</option>
-                      <option value="6 Katha">6 Katha</option>
-                      <option value="10 Katha">10 Katha</option>
-                      <option value="12 Katha">12 Katha</option>
-                      <option value="20 Katha">20 Katha</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="enquiry-plot-facing" className="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-200">Plot facing</label>
-                    <select
-                      id="enquiry-plot-facing"
-                      value={facing}
-                      onChange={(e) => setFacing(e.target.value)}
-                      className={enquiryFieldClass}
-                    >
-                      <option value="South Facing">South Facing</option>
-                      <option value="North Facing">North Facing</option>
-                      <option value="East Facing">East Facing</option>
-                      <option value="West Facing">West Facing</option>
-                      <option value="Corner Plot">Corner Plot</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* How many plots */}
-                <div>
-                  <label htmlFor="enquiry-plot-count" className="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-200">Number of plots</label>
-                  <select
-                    id="enquiry-plot-count"
-                    value={plotsCount}
-                    onChange={(e) => setPlotsCount(e.target.value)}
-                    className={enquiryFieldClass}
-                  >
-                    <option value="1">1 Plot</option>
-                    <option value="2">2 Plots (Adjacent)</option>
-                    <option value="3">3 Plots</option>
-                    <option value="4+">4+ Plots (Block)</option>
-                  </select>
-                </div>
-
-                {/* Personal details */}
-                <div>
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    aria-label="Full Name *" placeholder="Full Name "
-                    className={enquiryFieldClass}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <input
-                    type="tel"
-                    required
-                    value={mobileNumber}
-                    onChange={(e) => setMobileNumber(e.target.value)}
-                    aria-label="Mobile Number " placeholder="Mobile Number *"
-                    className={enquiryFieldClass}
-                  />
-                  <input
-                    type="email"
-                    value={emailAddress}
-                    onChange={(e) => setEmailAddress(e.target.value)}
-                    aria-label="Email" placeholder="Email"
-                    className={enquiryFieldClass}
-                  />
-                </div>
-
-                <div>
-                  <input
-                    type="text"
-                    value={jobTitle}
-                    onChange={(e) => setJobTitle(e.target.value)}
-                    aria-label="Job Title / Profession" placeholder="Job Title / Profession"
-                    className={enquiryFieldClass}
-                  />
-                </div>
-
-                <div>
-                  <textarea
-                    rows={3}
-                    value={requirementsText}
-                    onChange={(e) => setRequirementsText(e.target.value)}
-                    aria-label="Tell us your requirements..." placeholder="Tell us your requirements..."
-                    className={enquiryFieldClass + ' resize-y'}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-                >
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                  Continue to WhatsApp
-                </button>
-                <p className="text-center text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                  Review your enquiry and tap Send in WhatsApp.
-                </p>
-              </form>
             </div>
 
           </div>

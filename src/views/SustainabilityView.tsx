@@ -50,7 +50,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
         ? 'relative grid overflow-hidden bg-green-950 text-white max-lg:mt-18 lg:min-h-svh lg:items-center lg:py-24'
         : 'relative grid min-h-[60svh] place-items-center overflow-hidden bg-neutral-900 py-24 text-white lg:min-h-svh'}>
         <div aria-hidden="true" className={isCsr
-          ? 'pointer-events-none relative order-last [clip-path:inset(0)] lg:absolute lg:inset-0'
+          ? 'pointer-events-none relative order-last  [clip-path:inset(0)] lg:absolute lg:inset-0'
           : 'pointer-events-none absolute inset-0 z-0 [clip-path:inset(0)]'}>
           <img
             src={isCsr ? '/assets/images/csr-hero.webp' : '/assets/images/sustainability-environment-hero.webp'}
@@ -82,10 +82,10 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
           
           {/* Philosophy Section from Video */}
           <section className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 lg:p-12 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
+            <div className="bg-white dark:bg-neutral-900 rounded-xl shadow-sm p-5 sm:p-8 lg:p-12 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
               <div className="text-center pb-2">
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-wider font-heading text-green-600 dark:text-white">
-                  THE BALANCE OF PROGRESS
+                <h2 className="text-2xl sm:text-3xl font-bold font-heading text-green-600 dark:text-white">
+                  The Balance of Progress
                 </h2>
               </div>
 
@@ -119,7 +119,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
           {/* Strategic Objectives (From Video) */}
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl uppercase font-bold tracking-widest font-heading text-green-600 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-green-600 dark:text-white">
                 Strategic Objectives
               </h2>
             </div>
@@ -135,7 +135,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
               ].map((obj, idx) => (
                 <div
                   key={idx}
-                  className="bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-2"
+                  className="bg-white dark:bg-neutral-900 p-6 rounded-xl  dark:border-neutral-800 shadow-sm space-y-2"
                 >
                   <div className="flex items-center gap-2 text-green-600 dark:text-green-400 font-bold text-sm">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -156,42 +156,42 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
 
         <div className="space-y-12">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
-            <section aria-labelledby="csr-foundation-heading" className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 lg:p-12 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6 text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            <section aria-labelledby="csr-foundation-heading" className="bg-white dark:bg-neutral-900 rounded-xl p-5 sm:p-8 lg:p-12 dark:border-neutral-800 shadow-sm space-y-6 text-neutral-700 dark:text-neutral-300 leading-relaxed">
               <h2 id="csr-foundation-heading" className="text-2xl font-semibold font-heading text-green-600 dark:text-white">
                 Aasceend Foundation: Impacting Lives Across Bangladesh
               </h2>
               <p className="mt-4 max-w-3xl text-xs text-neutral-500 dark:text-neutral-400 sm:text-base">
-                Corporate Social Responsibility is at the heart of Aasceend Group’s identity. Through the Aasceend Foundation, we reinvest profits directly into community empowerment, orphan welfare, education stipends, and medical outreach clinics in rural communities.
+              Corporate Social Responsibility lies at the core of Aasceend Group’s identity. Through the Aasceend Foundation, we directly reinvest our profits into community empowerment, orphan welfare, educational stipends, and medical outreach clinics across rural communities.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-                <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 space-y-2">
+                <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 shadow-sm dark:border-neutral-700 space-y-2">
                   <HeartHandshake aria-hidden="true" className="w-8 h-8 text-green-600 mb-2" />
                   <h3 className="font-bold text-base text-neutral-900 dark:text-white">Education For Every Child</h3>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    Providing full scholarships,backpacks, and STEM tutoring to children from understands families in Narayanganj and Munshiganj.
+                   Empowering children from underserved families in Narayanganj and Munshiganj with full scholarships, essential backpacks, and dedicated STEM tutoring.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 space-y-2">
+                <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 shadow-sm dark:border-neutral-700 space-y-2">
                   <Sun aria-hidden="true" className="w-8 h-8 text-green-600 mb-2" />
                   <h3 className="font-bold text-base text-neutral-900 dark:text-white">Healthcare & Emergency Relief</h3>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    Annual free medical health camps offering basic diagnostic tests, eye surgeries, and essential medicines to over 10,000 residents.
+                   Organizing annual free medical camps that provide essential medicines, basic diagnostic tests, and life-changing eye surgeries to over 10,000 residents.
                   </p>
                 </div>
               </div>
             </section>
 
             <section aria-labelledby="csr-contribution-heading" className="pb-4">
-              <h2 id="csr-contribution-heading" className=" py-14 text-center  text-3xl font-bold text-green-900 sm:text-4xl">
+              <h2 id="csr-contribution-heading" className=" py-14 text-center  text-3xl font-bold text-green-600 sm:text-4xl">
                 Our Contribution
               </h2>
 
               <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {csrContributions.map(({ Icon, title, description }) => (
                   <article key={title} className="flex flex-col items-center gap-5 text-center">
-                    <div className="grid size-24 place-items-center rounded-xl border border-green-900/10 bg-white text-yellow-500 shadow-sm">
+                    <div className="grid size-24 place-items-center rounded-xl bg-white text-yellow-500 shadow-sm">
                       <Icon aria-hidden="true" className="size-9" strokeWidth={1.5} />
                     </div>
                     <div className="max-w-xs space-y-2">

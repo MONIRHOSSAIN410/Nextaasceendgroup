@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import { Building, ShieldCheck, Trees, Users, Layers, TrendingUp,ArrowLeft,ArrowRight,Building2,Hotel,LandPlot,Briefcase,PieChart,Star,Quote} from 'lucide-react';
 import { PageView } from '../types';
@@ -10,10 +10,12 @@ interface HomeViewProps {
   onRequestCall: () => void;
 }
 
+const greenTownCoverImage = '/assets/images/green-town-home-cover-v2.webp';
+
 const HERO_SLIDES = [
   {
     id: 'purbachal',
-    image: '/assets/images/purbachal_hero.jpg',
+    image: '/assets/images/purbachal_hero.optimized.webp',
     tag: '1,300 Bigha Master Plan · Purbachal',
     title: 'Purbachal Aasceend Town',
     subtitle: 'Where Modern Living Meets Nature’s Serenity',
@@ -39,7 +41,7 @@ const HERO_SLIDES = [
 
   {
     id: 'green',
-    image: '/assets/images/nature3.jpg',
+    image: greenTownCoverImage,
     tag: 'Dhaka-Mawa Padma Expressway Corridor',
     title: 'Aasceend Green Town',
     subtitle: 'Eco-Living with Expansive Landscaped Parks & Road Networks',
@@ -492,7 +494,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     <AnimatePresence initial={false} mode="sync">
       <motion.div
         key={HERO_SLIDES[currentSlide].id}
-        initial={{ opacity: 0, scale: 1.06 }}
+        initial={{ opacity: 0, scale: HERO_SLIDES[currentSlide].id === 'green' ? 1 : 1.06 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 1.2, ease: 'easeInOut' }}
@@ -503,7 +505,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           alt={HERO_SLIDES[currentSlide].title}
           fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
           decoding="async"
-          className="w-full h-full object-cover object-center"
+          className={`w-full h-full object-cover ${HERO_SLIDES[currentSlide].id === 'green' ? 'object-top max-lg:absolute max-lg:bottom-0 max-lg:h-[140%] max-lg:object-[76%_bottom] lg:translate-y-4' : 'object-center'}`}
         />
       </motion.div>
     </AnimatePresence>
@@ -667,14 +669,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
     {/* Project Cards */}
     <AnimatePresence mode="wait">
-      <motion.div
-        key={projectFilter}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
+        <motion.div
+          key={projectFilter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr"
+        >
         {filteredProjects.map((proj, idx) => {
 
           return (
@@ -697,6 +699,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
               }
               className="
                 relative
+                h-full
                 bg-white dark:bg-neutral-900
                 rounded-2xl overflow-hidden
                 shadow-sm hover:shadow-2xl
@@ -708,7 +711,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
             >
 
               {/* Hero Image */}
-              <div className="relative h-44 sm:h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+              <div className="relative h-44 sm:h-48 shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                 <img
                   src={proj.heroImage}
                   alt={proj.name}
@@ -724,10 +727,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
               </div>
 
               {/* Subtle Bottom Green Accent Line on Hover */}
-              <div className="h-0.75 w-full bg-linear-to-r from-green-500 via-[#006838] to-green-400 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out" />
+              <div className="h-0.75 w-full shrink-0 bg-linear-to-r from-green-500 via-[#006838] to-green-400 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out" />
 
               {/* Logo & Project Name */}
               <div className="
+                flex-1
                 px-4 pt-3.5 pb-4
                 flex flex-col
                 items-center
@@ -750,7 +754,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                       loading="lazy"
                       className="
                         max-h-16
-                        max-w-50
+                        max-w-48
                         w-auto
                         h-auto
                         object-contain
@@ -762,7 +766,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                 )}
 
                 {/* English Project Name */}
-                <div className="w-full flex items-center justify-center mt-2.5 px-1">
+                <div className="w-full min-h-12 flex items-center justify-center mt-2 px-1">
 
                   <h3
                     className="

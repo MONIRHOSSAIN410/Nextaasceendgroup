@@ -296,8 +296,8 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => handleNav({ type: 'home' })}
               className={`inline-flex items-center h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 currentView.type === 'home'
-                  ? 'text-emerald-400 font-bold'
-                  : 'text-neutral-200 hover:text-emerald-400 font-medium'
+                  ? 'text-green-400 font-bold'
+                  : 'text-neutral-200 hover:text-green-400 font-medium'
               }`}
             >
               Home
@@ -338,7 +338,6 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
                     <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.ceo}</span>
-                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Khondokar Mohibur Rahman</span>
                   </button>
 
                   <button
@@ -347,7 +346,6 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
                     <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.chairman}</span>
-                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Khandoker Asadur Rahman</span>
                   </button>
 
                   <button
@@ -356,7 +354,6 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
                     <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.viceChairman}</span>
-                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Md. Mahafuzur Rahaman</span>
                   </button>
 
                   <button
@@ -365,7 +362,6 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full text-left px-4 py-2 hover:bg-neutral-100 hover:text-green-700 flex flex-col transition-colors cursor-pointer"
                   >
                     <span className="text-xs font-medium leading-relaxed text-neutral-800">{LEADERSHIP_TITLES.deputyMd}</span>
-                    <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-600">Khandoker Moinur Rahman</span>
                   </button>
 
 
@@ -613,7 +609,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onMouseLeave={() => setActiveDropdown(null)}
                   className="absolute left-0 top-full w-80 bg-white backdrop-blur-md rounded-xl shadow-2xl border border-neutral-200 py-2.5 z-50 text-neutral-800 text-sm"
                 >
-                  <div className="px-4 py-1 text-[11px] font-semibold text-neutral-600 uppercase tracking-wider">
+                  <div className="mx-2 rounded-md bg-emerald-50 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-800">
                     Mega Townships
                   </div>
                   {NAVBAR_PROJECTS.filter(p => p.category === 'township').map((proj) => (
@@ -628,15 +624,14 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       <div>
                         <div className="font-semibold text-xs text-neutral-800">{proj.name}</div>
-                        <div className="text-[10px] text-neutral-600">{proj.totalLandArea} · {proj.totalPlots} Plots</div>
                       </div>
                       <ChevronRight className="w-3 h-3 text-neutral-500" />
                     </a>
                   ))}
 
                   <div className="h-px bg-neutral-200 my-1" />
-                  <div className="px-4 py-1 text-[11px] font-semibold text-neutral-600 uppercase tracking-wider">
-                    Hospitality & Resorts
+                  <div className="mx-2 rounded-md bg-emerald-50 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-800">
+                    Hotel & Resorts
                   </div>
                   {NAVBAR_PROJECTS.filter(p => p.category !== 'township').map((proj) => (
                     <a
@@ -650,7 +645,6 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       <div>
                         <div className="font-semibold text-xs text-neutral-800">{proj.name}</div>
-                        <div className="text-[10px] text-neutral-600">{proj.tagline}</div>
                       </div>
                       <ChevronRight className="w-3 h-3 text-neutral-500" />
                     </a>
@@ -912,7 +906,6 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.ceo}</span>
-                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Khondokar Mohibur Rahman</span>
               </button>
 
               <button
@@ -920,7 +913,6 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.chairman}</span>
-                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Khandoker Asadur Rahman</span>
               </button>
 
               <button
@@ -928,7 +920,6 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.viceChairman}</span>
-                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Md. Mahafuzur Rahaman</span>
               </button>
 
               <button
@@ -936,7 +927,6 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/10 flex flex-col text-xs font-medium text-neutral-200 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <span className="text-xs font-medium leading-relaxed text-neutral-100">{LEADERSHIP_TITLES.deputyMd}</span>
-                <span className="mt-0.5 text-xs font-normal leading-relaxed text-neutral-300">Khandoker Moinur Rahman</span>
               </button>
 
 
@@ -1095,7 +1085,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {mobileAccordions.projects && (
             <div className="ml-3 space-y-2 border-l border-white/15 pb-3 pl-3 pt-1">
-              <div className="text-[10px] uppercase font-bold text-neutral-300 px-2 pt-1 tracking-wider">
+              <div className="rounded-md bg-emerald-300/10 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
                 Mega Townships
               </div>
               <div className="space-y-0.5">
@@ -1107,7 +1097,6 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <div>
                       <div className="font-semibold text-neutral-100">{proj.name}</div>
-                      <div className="text-[10px] text-neutral-300">{proj.totalLandArea}</div>
                     </div>
                     <ChevronRight className="w-3 h-3 text-neutral-300" />
                   </button>
@@ -1116,8 +1105,8 @@ export const Header: React.FC<HeaderProps> = ({
 
               <div className="h-px bg-white/15 my-1" />
 
-              <div className="text-[10px] uppercase font-bold text-neutral-300 px-2 pt-1 tracking-wider">
-                Hospitality &amp; Resorts
+              <div className="rounded-md bg-emerald-300/10 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
+                Hotel &amp; Resorts
               </div>
               <div className="space-y-0.5">
                 {NAVBAR_PROJECTS.filter(p => p.category !== 'township').map((proj) => (
@@ -1128,7 +1117,6 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <div>
                       <div className="font-semibold text-neutral-100">{proj.name}</div>
-                      <div className="text-[10px] text-neutral-300">{proj.location}</div>
                     </div>
                     <ChevronRight className="w-3 h-3 text-neutral-300" />
                   </button>

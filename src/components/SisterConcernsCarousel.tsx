@@ -148,6 +148,7 @@ export const SisterConcernsCarousel: React.FC<SisterConcernsCarouselProps> = ({
   }, [updateDimensions]);
 
   // Main continuous smooth animation loop
+
   useEffect(() => {
     let running = true;
 
@@ -169,8 +170,7 @@ export const SisterConcernsCarousel: React.FC<SisterConcernsCarouselProps> = ({
         const setTotalWidth = cardW * TOTAL;
 
         if (!isDraggingRef.current) {
-          // When hovered with cursor, glides smoothly at 25px/s (never stops!)
-          // When not hovered, glides smoothly at 45px/s
+         
           const targetSpeed = isHoveredRef.current ? 25 : 45;
 
           // Smooth transition between speeds

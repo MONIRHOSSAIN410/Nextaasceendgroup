@@ -1,5 +1,5 @@
-﻿import React, { useState } from 'react';
-import {  ShieldCheck, Lock,  Clock, Mail,  Phone,  MapPin, Building2,  CheckCircle2, ChevronRight, Shield, KeyRound,Server,ArrowRight} from 'lucide-react';
+import React from 'react';
+import {  ShieldCheck, Lock,  Clock, Mail,  Phone,  MapPin, Building2,  CheckCircle2, Shield, KeyRound, Server} from 'lucide-react';
 import { PageView } from '../types';
 
 interface PrivacyPolicyViewProps {
@@ -7,30 +7,7 @@ interface PrivacyPolicyViewProps {
   onRequestCall: () => void;
 }
 
-export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate, onRequestCall }) => {
-  const [activeSection, setActiveSection] = useState<string>('intro');
-
-  const navSections = [
-    { id: 'section-1', title: '1. Information We Collect' },
-    { id: 'section-2', title: '2. How We Use It' },
-    { id: 'section-3', title: '3. Storing & Security' },
-    { id: 'section-4', title: '4. Sharing Information' },
-    { id: 'section-5', title: '5. Third-Party Links' },
-    { id: 'section-6', title: '6. Your Rights' },
-    { id: 'section-7', title: '7. Policy Updates' },
-    { id: 'section-8', title: '8. Contact Us' },
-  ];
-
-  const scrollToSection = (id: string) => {
-    setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -90;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
-
+export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = () => {
   return (
     <div className="pb-20 space-y-12 bg-neutral-50 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-100 transition-colors">
       
@@ -52,33 +29,12 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
         </div>
       </section>
 
-      {/* 2. Interactive Section Jump Pills */}
-      <div className="sticky top-15 sm:top-17 z-30 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border-y border-neutral-200 dark:border-neutral-800 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar text-xs font-semibold">
-            {navSections.map((sec) => (
-              <button
-                key={sec.id}
-                onClick={() => scrollToSection(sec.id)}
-                className={`whitespace-nowrap px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
-                  activeSection === sec.id
-                    ? 'bg-green-600 text-white shadow-xs'
-                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-green-100 hover:text-green-700 dark:hover:bg-neutral-700'
-                }`}
-              >
-                {sec.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Main Content Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 items-start">
           
           {/* Left Main Policy Column */}
-          <div className="lg:col-span-8 space-y-10">
+          <div className="space-y-10">
             
             {/* Preamble & Scope Card */}
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4 relative overflow-hidden">
@@ -90,7 +46,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
               </h2>
 
               <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                This website (the <strong>“Site”</strong>) is operated by <strong>Aasceend Group</strong> (<strong>“Aasceend”</strong>, <strong>“we”</strong>, or <strong>“us”</strong>). As an organization dedicated to building dreams and delivering excellence, we are committed to protecting and respecting your privacy. This Privacy Notice explains how we handle personal information provided to us or collected through your use of the Site and the rights you have under applicable data protection laws in Bangladesh.
+                <strong>Aasceend Group</strong> operates this website. As an organization dedicated to building dreams and delivering excellence, we are committed to protecting and respecting your privacy. This Privacy Notice explains how we handle personal information provided to us or collected through your use of this website and the rights you have under applicable data protection laws in Bangladesh.
               </p>
 
               <div className="bg-green-50 dark:bg-green-950/40 p-4 rounded-2xl border border-green-200 dark:border-green-900/60 text-xs sm:text-sm text-neutral-800 dark:text-green-200 leading-relaxed">
@@ -447,7 +403,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                 </div>
 
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  To maintain our <strong className="text-green-700 dark:text-green-400">“innovative”</strong> edge, this Notice may be amended periodically. Please check this page regularly to stay informed of any changes.
+                  To maintain our <strong className="text-green-700 dark:text-green-600">“innovative”</strong> edge, this Notice may be amended periodically. Please check this page regularly to stay informed of any changes.
                 </p>
 
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
@@ -459,16 +415,16 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
 
             {/* Section 8: How to Contact Us */}
             <section id="section-8" className="scroll-mt-24 space-y-4">
-              <div className="bg-linear-to-br from-green-900 via-green-950 to-neutral-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-green-700/50 space-y-6">
+              <div className="bg-white text-neutral-900 rounded-3xl p-6 sm:p-10 shadow-xs border border-neutral-200 space-y-6">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs font-semibold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs font-semibold">
                     <Mail className="w-3.5 h-3.5" />
                     <span>8. How to Contact Us</span>
                   </div>
-                  <h2 className="text-2xl font-semibold font-heading text-white">
+                  <h2 className="text-2xl font-semibold font-heading text-neutral-900">
                     Get in Touch with Our Data Governance Team
                   </h2>
-                  <p className="text-xs sm:text-sm text-green-200/90 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                     If you have questions or wish to exercise your rights, please reach out to our team:
                   </p>
                 </div>
@@ -477,61 +433,61 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   {/* <a
                     href="mailto:info@aasceendgroup.com"
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-green-900/60 hover:bg-green-800/80 border border-green-700/50 text-white transition-colors min-w-0"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-green-50 border border-neutral-200 text-neutral-900 transition-colors min-w-0"
                   >
-                    <Mail className="w-5 h-5 text-green-400 shrink-0" />
+                    <Mail className="w-5 h-5 text-green-700 shrink-0" />
                     <div className="text-left min-w-0">
-                      <span className="text-[11px] text-green-300 uppercase tracking-wider block">Official Email</span>
+                      <span className="text-[11px] text-green-800 uppercase tracking-wider block">Official Email</span>
                       <span className="text-xs sm:text-sm font-semibold break-all">info@aasceendgroup.com</span>
                     </div>
                   </a> */}
 
                   <a
                     href="tel:+8801896006310"
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-green-900/60 hover:bg-green-800/80 border border-green-700/50 text-white transition-colors"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-green-50 border border-neutral-200 text-neutral-900 transition-colors"
                   >
-                    <Phone className="w-5 h-5 text-green-400 shrink-0" />
+                    <Phone className="w-5 h-5 text-green-700 shrink-0" />
                     <div className="text-left">
-                      <span className="text-[11px] text-green-300 uppercase tracking-wider block">Direct Line</span>
+                      <span className="text-[11px] text-green-800 uppercase tracking-wider block">Direct Line</span>
                       <span className="text-xs sm:text-sm font-semibold font-mono">+88-01896-006310</span>
                     </div>
                   </a>
                 </div>
 
                 {/* Offices Directory */}
-                <div className="space-y-3 pt-2 border-t border-green-800/80">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-green-300">
+                <div className="space-y-3 pt-2 border-t border-neutral-200">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-green-800">
                     Aasceend Group Offices in Baridhara DOHS, Dhaka
                   </h3>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-green-100">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-neutral-700">
                     
-                    <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                      <div className="flex items-center gap-1.5 text-green-400 font-bold">
+                    <div className="p-3.5 rounded-2xl bg-white border border-neutral-200 space-y-1">
+                      <div className="flex items-center gap-1.5 text-green-700 font-bold">
                         <MapPin className="w-3.5 h-3.5" />
                         <span>Corporate Office</span>
                       </div>
-                      <p className="text-[11px] text-green-200 leading-snug">
+                      <p className="text-[11px] text-neutral-700 leading-snug">
                         House 531 (Level 03), Road 11, Baridhara DOHS, Dhaka-1206.
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                      <div className="flex items-center gap-1.5 text-green-400 font-bold">
+                    <div className="p-3.5 rounded-2xl bg-white border border-neutral-200 space-y-1">
+                      <div className="flex items-center gap-1.5 text-green-700 font-bold">
                         <MapPin className="w-3.5 h-3.5" />
                         <span>Business Development</span>
                       </div>
-                      <p className="text-[11px] text-green-200 leading-snug">
+                      <p className="text-[11px] text-neutral-700 leading-snug">
                         House 531 (Level 03), Road 11, Baridhara DOHS, Dhaka-1206.
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                      <div className="flex items-center gap-1.5 text-green-400 font-bold">
+                    <div className="p-3.5 rounded-2xl bg-white border border-neutral-200 space-y-1">
+                      <div className="flex items-center gap-1.5 text-green-700 font-bold">
                         <MapPin className="w-3.5 h-3.5" />
                         <span>Admin &amp; Public Affairs</span>
                       </div>
-                      <p className="text-[11px] text-green-200 leading-snug">
+                      <p className="text-[11px] text-neutral-700 leading-snug">
                         House 531 (Level 03), Road 11, Baridhara DOHS, Dhaka-1206.
                       </p>
                     </div>
@@ -539,81 +495,8 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                   </div>
                 </div>
 
-                <div className="pt-2 text-center">
-                  <button
-                    onClick={onRequestCall}
-                    className="bg-green-500 hover:bg-green-400 text-neutral-950 font-bold px-6 py-2.5 rounded-xl text-xs transition-colors shadow-lg cursor-pointer"
-                  >
-                    Request Privacy Consultation
-                  </button>
-                </div>
               </div>
             </section>
-
-          </div>
-
-          {/* Right Sticky Sidebar Column */}
-          <div className="lg:col-span-4 lg:sticky lg:top-36 space-y-6">
-            
-            {/* Quick Summary Card */}
-            <div className="bg-white dark:bg-neutral-900 rounded-3xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-xs space-y-4">
-              <div className="flex items-center gap-2.5 text-green-700 dark:text-green-400">
-                <ShieldCheck className="w-5 h-5" />
-                <h3 className="font-semibold font-heading text-sm text-neutral-900 dark:text-white">
-                  Privacy at a Glance
-                </h3>
-              </div>
-
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Aasceend Group prioritizes confidentiality, regulatory compliance, and ethical stewardship for all clients, partners, and site visitors.
-              </p>
-
-              <div className="space-y-2 text-xs border-t border-neutral-100 dark:border-neutral-800 pt-3">
-                <div className="flex items-center justify-between gap-2 text-neutral-600 dark:text-neutral-400">
-                  <span>Data Controller:</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white text-right">Aasceend Group</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 text-neutral-600 dark:text-neutral-400">
-                  <span>Jurisdiction:</span>
-                  <span className="font-semibold text-neutral-900 dark:text-white text-right">Bangladesh</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 text-neutral-600 dark:text-neutral-400">
-                  <span>SSL Encryption:</span>
-                  <span className="font-semibold text-green-600 dark:text-green-400 text-right">256-bit Active</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 text-neutral-600 dark:text-neutral-400">
-                  <span>Third-Party Sale:</span>
-                  <span className="font-semibold text-green-600 dark:text-green-400 text-right">Strictly Prohibited</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => onNavigate({ type: 'contact' })}
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-neutral-100 hover:bg-green-100 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-green-700 dark:text-green-400 font-semibold text-xs transition-colors cursor-pointer"
-              >
-                <span>Contact Corporate Legal</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Values Callout Card */}
-            <div className="bg-linear-to-br from-green-50 to-emerald-100/50 dark:from-green-950/30 dark:to-neutral-900 rounded-3xl p-6 border border-green-200/70 dark:border-green-900/40 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-green-800 dark:text-green-300">
-                Our Core Pillars
-              </h4>
-              <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                Backed by <strong>uncompromising integrity</strong>, <strong>strong management</strong>, and <strong>customer-first service</strong> across all multi-sector initiatives.
-              </p>
-              <div className="pt-2">
-                <button
-                  onClick={() => onNavigate({ type: 'about' })}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 dark:text-green-400 hover:text-green-800"
-                >
-                  <span>Learn About Our Principles</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
 
           </div>
 
