@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Corporate Office */}
-              <div className="flex flex-col gap-4 rounded-xl border border-[#efcc77]/45 bg-white/[0.025] p-4 sm:p-5">
+              <div className="flex flex-col gap-4 rounded-xl border border-[#efcc77]/45 bg-white/2.5 p-4 sm:p-5">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#efcc77] mt-1 shrink-0" />
                   <div>
@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#efcc77]/45 bg-white/[0.025] p-4 sm:p-5">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#efcc77]/45 bg-white/2.5 p-4 sm:p-5">
                 <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#efcc77]" />
                 <div>
                   <span className="block text-xs font-semibold tracking-wider text-white uppercase">

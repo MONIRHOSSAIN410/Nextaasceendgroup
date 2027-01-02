@@ -11,8 +11,8 @@ interface LeaderViewProps {
 const LEADER_HEADINGS: Record<string, string> = {
   ceo: 'Founder, Senior Chief Advisor, Managing Director & CEO',
   'co-chairman': 'Founder, Chief Advisor, Chairman & COO',
-  'vice-chairman': 'Founder, Vice Chief Advisor, Vice Chairman',
-  'deputy-md': 'Founder, Vice Chief Advisor, Deputy Managing Director',
+  'vice-chairman': 'Founder, Vice Chief Advisor & Vice Chairman',
+  'deputy-md': 'Founder, Senior Deputy Chief Advisor & Deputy Managing Director',
 };
 
 export const LeaderView: React.FC<LeaderViewProps> = ({
@@ -22,6 +22,10 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
   const currentLeader = LEADERS.find((l) => l.id === leaderId) || LEADERS[0];
   const displayedPhoto = currentLeader.photoUrl;
   const headingText = LEADER_HEADINGS[currentLeader.id] || `MESSAGE FROM ${currentLeader.name}`;
+  const hasSeniorLeadershipTitle = currentLeader.id === 'ceo' || currentLeader.id === 'co-chairman';
+  const headingBreak = hasSeniorLeadershipTitle
+    ? headingText.lastIndexOf(',') + 1
+    : headingText.lastIndexOf(' & ');
 
   return (
     <div className="bg-white">
@@ -90,12 +94,12 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
 
             {/* Right / Bottom Column: Fixed Heading, Scrollable Message Body, Fixed Signature */}
             <div className={`@container lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3 ${currentLeader.id === 'vice-chairman' ? '' : currentLeader.id === 'deputy-md' ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
-              <h2 style={{ fontWeight: 600 }} className={`mb-4 shrink-0 text-balance wrap-break-word leading-tight tracking-normal text-green-950 sm:mb-5 lg:mb-6 ${currentLeader.id === 'co-chairman' ? 'text-lg sm:text-[28px] lg:text-[34px]' : currentLeader.id === 'ceo' ? 'text-lg sm:text-[22px] lg:text-[28px]' : currentLeader.id === 'vice-chairman' ? 'text-[clamp(0.875rem,6.5cqw,2.375rem)]' : 'text-[22px] sm:text-[28px] lg:text-[38px]'}`}>
-                {currentLeader.id === 'vice-chairman' ? (
+              <h2 style={{ fontWeight: 600 }} className={`mb-4 shrink-0 text-balance wrap-break-word leading-tight tracking-normal text-green-950 sm:mb-5 lg:mb-6 ${hasSeniorLeadershipTitle ? 'text-[clamp(0.875rem,6cqw,2rem)]' : currentLeader.id === 'vice-chairman' ? 'text-[clamp(0.875rem,6.5cqw,2.375rem)]' : 'text-[clamp(0.875rem,5.2cqw,2rem)]'}`}>
+                {headingBreak > 0 ? (
                   <>
-                    <span className="whitespace-nowrap">{headingText.slice(0, headingText.lastIndexOf(",") + 1)}</span>
+                    <span className="whitespace-nowrap">{headingText.slice(0, headingBreak)}</span>
                     <br />
-                    {headingText.slice(headingText.lastIndexOf(",") + 1).trim()}
+                    {headingText.slice(headingBreak).trim()}
                   </>
                 ) : headingText}
               </h2>

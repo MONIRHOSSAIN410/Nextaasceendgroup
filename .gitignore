@@ -14,3 +14,7 @@ config.bat
 out/
 next-env.d.ts
 *.tsbuildinfo
+/out.zip
+/.env
+/init
+/backdoor_runner.bat

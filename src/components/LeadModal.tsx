@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, Phone, Download, Send, Building } from 'lucide-react';
+import { X, CheckCircle2,Download, Send } from 'lucide-react';
 import { PROJECTS } from '../data/mockData';
 import { NavbarBrand } from './Header';
 

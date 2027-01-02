@@ -192,33 +192,33 @@ const BUSINESS_SECTORS: BusinessSector[] = [
 const TRUST_PILLARS = [
   {
     icon: Layers,
-    title: 'Planned Development Approach',
-    description: 'Every project is carefully designed with structured planning and long-term development vision to ensure generational longevity.'
+    title: 'Planning for the Long Term',
+    description: 'We plan plot layouts, internal roads, and shared spaces together so each township can serve residents as it grows.'
   },
   {
     icon: ShieldCheck,
-    title: 'Transparent Land & Project Process',
-    description: 'We emphasize clarity, verified documentation, and responsible development practices at every stage of plot demarcation.'
+    title: 'Transparent Project Information',
+    description: 'We share project plans and land documentation so buyers can review the details before making a decision.'
   },
   {
     icon: Trees,
-    title: 'Future-Focused Communities',
-    description: 'Our developments are planned to support modern living, open breathing landscapes, hospitality, and sustainable lifestyle growth.'
+    title: 'Livable Communities',
+    description: 'We plan accessible roads and open spaces around the daily needs of residents.'
   },
   {
     icon: Users,
-    title: 'Customer-First Philosophy',
-    description: 'We prioritize trust, transparent communication, and long-term relationships with our valued buyers and strategic investors.'
+    title: 'Clear Buyer Updates',
+    description: 'We help buyers and investors understand plot options and project details, and answer questions along the way.'
   },
   {
     icon: Building,
-    title: 'Multi-Sector Development Group',
-    description: 'Operating across real estate, resort, IT, media, textiles, and hospitality sectors under a unified corporate roadmap.'
+    title: 'Multi-Sector Expertise',
+    description: 'Our businesses span property development, hospitality, technology, media, and textiles.'
   },
   {
     icon: TrendingUp,
-    title: 'Growing Development Portfolio',
-    description: 'A diversified collection of residential townships, resort retreats, and commercial hospitality shaping future destinations.'
+    title: 'A Growing Project Portfolio',
+    description: 'Our portfolio includes residential townships, resorts, and hotel developments.'
   }
 ];
 
@@ -851,9 +851,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           Our Business Sectors
         </h2>
 
-        <div className="grid grid-cols-1 gap-2 rounded-xl bg-green-950 p-2 sm:gap-3 sm:p-3 md:grid-cols-3 lg:h-[clamp(52rem,65vw,62rem)] lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2 rounded-xl bg-green-950 p-2 sm:gap-3 sm:p-3 md:h-176 md:grid-cols-4 lg:h-[clamp(52rem,65vw,62rem)]">
           {['grid-rows-[minmax(0,0.93fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.16fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.04fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.55fr)_minmax(0,1fr)_minmax(0,0.94fr)]'].map((rows, column) => (
-            <div key={rows} className={`contents lg:grid lg:min-h-0 lg:min-w-0 lg:gap-3 ${rows}`}>
+            <div key={rows} className={`contents md:grid md:min-h-0 md:min-w-0 md:gap-3 ${rows}`}>
               {BUSINESS_SECTORS.filter((_, index) => (index === BUSINESS_SECTORS.length - 1 ? 3 : index % 4) === column).map((sector) => {
                 const isPreviewing = touchSector === sector.id;
                 const page: PageView =
@@ -866,14 +866,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                     key={sector.id}
                     style={{ order: BUSINESS_SECTORS.indexOf(sector) }}
                     data-touch-preview={isPreviewing ? "" : undefined}
-                    className="group relative isolate aspect-4/5 min-h-52 min-w-0 overflow-hidden rounded-md border-b border-emerald-200/25 bg-[#173b2d] sm:min-h-60 sm:rounded-lg lg:aspect-auto lg:min-h-0"
+                    className="group relative isolate aspect-4/5 min-h-52 min-w-0 overflow-hidden rounded-md border-b border-emerald-200/25 bg-[#173b2d] sm:min-h-60 sm:rounded-lg md:aspect-auto md:min-h-0"
                   >
                     <img
                       src={sector.image}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 ease-out motion-safe:group-data-[touch-preview]:scale-105"
+                      className="absolute inset-0 size-full object-cover"
                     />
                     <button
                       type="button"
@@ -890,10 +890,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                       onClick={() => {
                         const pointerType = sectorPointerType.current;
                         sectorPointerType.current = '';
-                        const previewOnTap =
-                          pointerType === 'touch' ||
-                          pointerType === 'pen' ||
-                          (pointerType === 'mouse' && window.matchMedia('(max-width: 1023px)').matches);
+                        const previewOnTap = pointerType === 'touch' || pointerType === 'pen';
                         if (previewOnTap && !isPreviewing) {
                           setTouchSector(sector.id);
                           return;
@@ -904,17 +901,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                       className="absolute inset-0 z-10 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-200"
                     />
 
-                    <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#061b14] via-[#061b14]/55 to-transparent transition-opacity [@media(hover:none)]:opacity-0 duration-300 lg:[@media(hover:hover)]:hidden motion-reduce:transition-none" />
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[125%] -translate-y-full rounded-b-[55%_45%_/_16%_10%] bg-linear-to-b from-transparent from-50% via-green-950/5 to-green-950/16 transition-transform duration-[1400ms] ease-in-out lg:[@media(hover:hover)]:block group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:transition-none" />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[125%] -translate-y-full rounded-b-[55%_45%_/_16%_10%] bg-linear-to-b from-transparent from-50% via-green-950/5 to-green-950/16 transition-transform duration-[1400ms] ease-in-out group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0 group-data-[touch-preview]:translate-y-0 motion-reduce:transition-none" />
 
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/90 via-[#071d16]/70 to-transparent opacity-0 transition-opacity duration-300 group-data-[touch-preview]:opacity-100 [@media(hover:none)]:group-has-[:focus-visible]:opacity-100 motion-reduce:transition-none" />
 
                     <div className="pointer-events-none absolute inset-x-0 bottom-2 z-20 mx-2 flex max-h-[calc(100%-1rem)] flex-col-reverse">
                       <div
                         className={`pointer-events-none relative mx-auto min-h-0 w-fit max-w-full overflow-y-auto rounded-lg bg-green-950/75 px-3 py-2 text-white [text-shadow:0_1px_3px_#000b] transition-[opacity,translate,visibility] duration-[1100ms] ease-in-out motion-reduce:transition-none ${
                           isPreviewing
                             ? 'visible translate-y-0 opacity-100'
-                            : '[@media(hover:none)]:invisible [@media(hover:none)]:opacity-0 motion-safe:[@media(hover:none)]:-translate-y-2 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 motion-safe:lg:[@media(hover:hover)]:-translate-y-2 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100 lg:[@media(hover:hover)]:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0'
+                            : 'invisible opacity-0 motion-safe:-translate-y-2 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100'
                         }`}
                       >
                         {sector.concerns ? (
@@ -945,7 +940,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                           <div className="mt-1.5 text-[11px] leading-snug text-green-100">{sector.concernName}</div>
                         )}
                       </div>
-                      <div className={`pointer-events-none z-20 grid shrink-0 content-end justify-items-center gap-1 bg-linear-to-t from-green-950/80 via-green-950/40 to-transparent rounded-lg px-2 py-2 text-center transition-opacity duration-[1000ms] ease-in-out lg:[@media(hover:hover)]:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 group-data-[touch-preview]:opacity-100 motion-reduce:transition-none`}>
+                      <div className={`pointer-events-none z-20 grid shrink-0 content-end justify-items-center gap-1 bg-linear-to-t from-green-950/80 via-green-950/40 to-transparent rounded-lg px-2 py-2 text-center transition-opacity duration-[1000ms] ease-in-out opacity-0 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 group-data-[touch-preview]:opacity-100 motion-reduce:transition-none`}>
                         <h3 id={`business-sector-${sector.id}`} className="min-w-0 text-balance wrap-break-word text-sm font-semibold leading-tight text-white lg:text-base">
                           {sector.titleLines.join(' ')}
                         </h3>

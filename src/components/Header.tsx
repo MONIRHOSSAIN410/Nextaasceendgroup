@@ -22,8 +22,8 @@ export function NavbarBrand() {
 const LEADERSHIP_TITLES = {
   ceo: 'Founder, Senior Chief Advisor, Managing Director & CEO',
   chairman: 'Founder, Chief Advisor, Chairman & COO',
-  viceChairman: 'Founder, Vice Chief Advisor, Vice Chairman',
-  deputyMd: 'Founder, Vice Chief Advisor, Deputy Managing Director',
+  viceChairman: 'Founder, Vice Chief Advisor & Vice Chairman',
+  deputyMd: 'Founder, Senior Deputy Chief Advisor & Deputy Managing Director',
 };
 
 const PROPERTY_DEV_PROJECTS = [
