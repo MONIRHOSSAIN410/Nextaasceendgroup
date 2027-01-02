@@ -12,10 +12,13 @@ interface HomeViewProps {
 
 const greenTownCoverImage = '/assets/images/green_town_featured.optimized.webp';
 
-// Keep the project carousel available while the memorial is displayed.
-const SHOW_MEMORIAL_HERO = true;
-
 const HERO_SLIDES = [
+  {
+    id: 'memorial',
+    image: '/assets/images/home-memorial-banner.jpg',
+    title: 'খন্দকার রেজাউর রহমানের প্রথম মৃত্যুবার্ষিকীতে এসেন্ড গ্রুপের শ্রদ্ধাঞ্জলি',
+    projectId: null,
+  },
   {
     id: 'purbachal',
     image: '/assets/images/purbachal_hero.optimized.webp',
@@ -295,6 +298,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
   // Real Estate Carousel State
   const [currentSlide, setCurrentSlide] = useState(0);
+  const activeHeroProjectId = HERO_SLIDES[currentSlide].projectId;
+  const isMemorialSlide = HERO_SLIDES[currentSlide].id === 'memorial';
 
   // Testimonial Carousel State (5 client reviews)
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -337,8 +342,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
   // Auto-play carousel timer (advances every 5 seconds)
 
   useEffect(() => {
-    if (SHOW_MEMORIAL_HERO) return;
-
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
@@ -347,8 +350,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
   // Preload the next hero slide image so carousel transitions are instant
   useEffect(() => {
-    if (SHOW_MEMORIAL_HERO) return;
-
     const nextIdx = (currentSlide + 1) % HERO_SLIDES.length;
     const img = new Image();
     img.src = HERO_SLIDES[nextIdx].image;
@@ -439,38 +440,25 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       
       {/* 1. HERO SECTION WITH RUNNING REAL ESTATE CAROUSEL */}
     
-      {SHOW_MEMORIAL_HERO ? (
-        <section id="hero-section" className="bg-white pt-18 lg:pt-20">
-          <h1 className="sr-only">Aasceend Group</h1>
-          <img
-            src="/assets/images/home-memorial-banner.jpg"
-            alt="খন্দকার রেজাউর রহমানের প্রথম মৃত্যুবার্ষিকীতে এসেন্ড গ্রুপের শ্রদ্ধাঞ্জলি"
-            width={1499}
-            height={874}
-            fetchPriority="high"
-            className="block h-auto max-h-[calc(100svh-5rem)] w-full object-contain"
-          />
-        </section>
-      ) : (
 <section id="hero-section" className="relative bg-green-950 min-h-svh lg:min-h-screen flex items-center pt-24 pb-8 lg:pb-24 overflow-hidden">
         
   {/* Carousel Background Images with Smooth Crossfade */}
   <div className="absolute inset-0 z-0">
     <AnimatePresence initial={false} mode="sync">
       <motion.div
-        key={HERO_SLIDES[currentSlide].id}
-        initial={{ opacity: 0, scale: 1.06 }}
+        key={currentSlide}
+        initial={{ opacity: 0, scale: isMemorialSlide ? 1 : 1.06 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 1.2, ease: 'easeInOut' }}
-        className="absolute inset-0"
+        className={isMemorialSlide ? "absolute inset-0 bg-white pt-18 pb-20 lg:pt-20" : "absolute inset-0"}
       >
         <img
           src={HERO_SLIDES[currentSlide].image}
           alt={HERO_SLIDES[currentSlide].title}
           fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
           decoding="async"
-          className={`w-full h-full object-cover object-center ${
+          className={`w-full h-full object-center ${isMemorialSlide ? 'object-contain' : 'object-cover'} ${
             HERO_SLIDES[currentSlide].id === 'green' ? 'brightness-90' : ''
           }`}
         />
@@ -484,9 +472,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     </AnimatePresence>
   </div>
 
-  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/25 to-black/45 lg:hidden" />
+  {!isMemorialSlide && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/25 to-black/45 lg:hidden" />}
 
-  <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div className={`relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${isMemorialSlide ? 'self-end lg:translate-y-16' : ''}`}>
     <div className="relative max-w-3xl text-center text-white lg:text-left">
       <motion.div 
         initial={{ opacity: 0, x: -30 }}
@@ -496,45 +484,45 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       >
         <h1
           style={{ fontWeight: 500, textShadow: '0 2px 12px rgba(0, 0, 0, 0.95), 0 4px 24px rgba(0, 0, 0, 0.65)' }}
-          className="text-4xl sm:text-5xl lg:text-6xl font-heading uppercase tracking-[-0.025em]! text-white leading-[1.08]"
+          className={isMemorialSlide ? "sr-only" : "text-4xl sm:text-5xl lg:text-6xl font-heading uppercase tracking-[-0.025em]! text-white leading-[1.08]"}
         >
           Aasceend Group
         </h1>
 
-        <div
+        <div hidden={isMemorialSlide}
           style={{ textShadow: '0 2px 10px rgba(0, 0, 0, 0.85), 0 4px 18px rgba(0, 0, 0, 0.45)' }}
           className="text-2xl sm:text-3xl lg:text-4xl font-semibold hero-heading uppercase tracking-[0.025em]! text-white leading-snug"
         >
           Your Dreams,<br className="lg:hidden" />{' '}Our Commitment.
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 lg:justify-start">
+        {activeHeroProjectId && <div className="flex flex-wrap items-center justify-center gap-4 pt-1 lg:justify-start">
           <button
-            onClick={() => onNavigate({ type: 'project', projectId: HERO_SLIDES[currentSlide].projectId })}
+            onClick={() => onNavigate({ type: 'project', projectId: activeHeroProjectId })}
             className="bg-[#006838] hover:bg-[#105032] text-white font-sans text-sm sm:text-base font-medium leading-snug px-7 py-4 rounded-xl shadow-lg shadow-black/40 flex items-center gap-3 transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <span>{HERO_SLIDES[currentSlide].title}</span>
             <ArrowRight className="size-4 shrink-0" />
           </button>
-        </div>
+        </div>}
 
 
 
         {/* Circular Arrow Navigation Controls (White Opacity) */}
-        <div className="flex justify-end pt-10 sm:pt-14 lg:justify-start">
+        <div className={isMemorialSlide ? "flex justify-end" : "flex justify-end pt-10 sm:pt-14 lg:justify-start"}>
           <div className="inline-flex items-center gap-1 rounded-xl bg-[#073c28]/85 p-1 lg:gap-3.5 lg:rounded-none lg:bg-transparent lg:p-0">
             {[
               {
                 label: 'Previous Slide',
                 onClick: handlePrevSlide,
                 Icon: ArrowLeft,
-                bgClass: '',
+                bgClass: isMemorialSlide ? 'bg-green-950/85' : '',
               },
               {
                 label: 'Next Slide',
                 onClick: handleNextSlide,
                 Icon: ArrowRight,
-                bgClass: '',
+                bgClass: isMemorialSlide ? 'bg-green-950/85' : '',
               },
             ].map(({ label, onClick, Icon, bgClass }) => (
               <button
@@ -554,7 +542,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     </div>
   </div>
 </section>
-      )}
 
 
       {/* 2. FEATURED PROJECTS SECTION */}
@@ -1097,6 +1084,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
       {/* 8. SISTER CONCERNS INTERACTIVE CAROUSEL SLIDER */}
       <SisterConcernsCarousel onNavigate={onNavigate} />
+
+      <div className="bg-white">
+        <img src="/assets/images/home-memorial-banner.jpg" alt="খন্দকার রেজাউর রহমানের প্রথম মৃত্যুবার্ষিকীতে এসেন্ড গ্রুপের শ্রদ্ধাঞ্জলি"
+          width={1499}
+          height={874}
+          loading="lazy"
+          decoding="async"
+          className="mx-auto block h-auto w-full max-w-7xl"
+        />
+      </div>
 
     </div>
   );

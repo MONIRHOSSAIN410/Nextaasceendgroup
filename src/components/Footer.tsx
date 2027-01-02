@@ -131,7 +131,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Legal Notice */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f7efd9]/85 text-center sm:text-left">
           <div>
-            © 2026 <span className="font-semibold text-white">Aasceend Group</span> | All rights reserved
+            © 2027 <span className="font-semibold text-white">Aasceend Group</span> | All rights reserved
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">

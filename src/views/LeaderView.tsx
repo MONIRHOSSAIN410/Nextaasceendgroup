@@ -77,10 +77,10 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
       {/* Leader Portrait & Message Section */}
       <section className="py-10 sm:py-14 pb-16 sm:pb-20 bg-white lg:bg-[#f7f7f7]">
         <div className={`max-w-xl mx-auto px-4 sm:px-6 lg:px-8 ${currentLeader.id === 'deputy-md' ? 'lg:max-w-7xl' : currentLeader.id === 'vice-chairman' ? 'lg:max-w-[78rem]' : 'lg:max-w-6xl'}`}>
-          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch bg-[#f7f7f7] ${currentLeader.id === 'deputy-md' || currentLeader.id === 'vice-chairman' ? 'lg:gap-8' : 'lg:gap-14'}`}>
+          <div className={`grid grid-cols-1 gap-0 items-stretch bg-[#f7f7f7] ${currentLeader.id === 'vice-chairman' ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8' : 'lg:grid-cols-12'} ${currentLeader.id === 'deputy-md' ? 'lg:gap-8' : currentLeader.id === 'vice-chairman' ? '' : 'lg:gap-14'}`}>
 
             {/* Left / Top Column: Clean Portrait */}
-            <div className={`w-full overflow-hidden ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6 self-center py-4 sm:py-6' : currentLeader.id === 'vice-chairman' ? 'mt-4 self-start lg:col-span-6 lg:mt-6' : 'lg:col-span-5 aspect-[4/4.4] lg:aspect-auto lg:h-145 bg-neutral-200'}`}>
+            <div className={`w-full overflow-hidden ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6 self-center py-4 sm:py-6' : currentLeader.id === 'vice-chairman' ? 'mt-1 self-start lg:mt-2' : 'lg:col-span-5 aspect-[4/4.4] lg:aspect-auto lg:h-145 bg-neutral-200'}`}>
               <img
                 src={displayedPhoto}
                 alt={currentLeader.name}
@@ -89,9 +89,15 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
             </div>
 
             {/* Right / Bottom Column: Fixed Heading, Scrollable Message Body, Fixed Signature */}
-            <div className={`@container lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3 ${currentLeader.id === 'deputy-md' || currentLeader.id === 'vice-chairman' ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
-              <h2 style={{ fontWeight: 600 }} className={`mb-4 shrink-0 text-balance wrap-break-word leading-tight tracking-normal text-green-950 sm:mb-5 lg:mb-6 ${currentLeader.id === 'co-chairman' ? 'text-lg sm:text-[28px] lg:text-[34px]' : currentLeader.id === 'ceo' ? 'text-lg sm:text-[22px] lg:text-[28px]' : 'text-[22px] sm:text-[28px] lg:text-[38px]'}`}>
-                {headingText}
+            <div className={`@container lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3 ${currentLeader.id === 'vice-chairman' ? '' : currentLeader.id === 'deputy-md' ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
+              <h2 style={{ fontWeight: 600 }} className={`mb-4 shrink-0 text-balance wrap-break-word leading-tight tracking-normal text-green-950 sm:mb-5 lg:mb-6 ${currentLeader.id === 'co-chairman' ? 'text-lg sm:text-[28px] lg:text-[34px]' : currentLeader.id === 'ceo' ? 'text-lg sm:text-[22px] lg:text-[28px]' : currentLeader.id === 'vice-chairman' ? 'text-[clamp(0.875rem,6.5cqw,2.375rem)]' : 'text-[22px] sm:text-[28px] lg:text-[38px]'}`}>
+                {currentLeader.id === 'vice-chairman' ? (
+                  <>
+                    <span className="whitespace-nowrap">{headingText.slice(0, headingText.lastIndexOf(",") + 1)}</span>
+                    <br />
+                    {headingText.slice(headingText.lastIndexOf(",") + 1).trim()}
+                  </>
+                ) : headingText}
               </h2>
 
               <div className="h-40 sm:h-48 lg:h-auto lg:flex-1 lg:min-h-0 overflow-y-auto overscroll-contain touch-pan-y leader-message-scroll pr-3 sm:pr-5 lg:pr-6 space-y-4 text-sm sm:text-[15px] leading-[1.8] text-neutral-600">
