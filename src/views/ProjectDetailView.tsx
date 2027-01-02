@@ -167,7 +167,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
   const isSoaResort = project.id === 'soa-resort';
   const isSignatureBayHotel = project.id === 'signature-bay-hotel';
   const isAasceendTown = project.id === 'aasceend-town';
-  const heroImage = project.id === 'aasceend-green-town' ? '/assets/images/green-town-hero-poster.webp' : project.heroImage;
+  const heroImage = project.heroImage;
   const usesStrongerLogoCleanup = ['aasceend-river-view-town', 'purbachal-aasceend-town'].includes(project.id);
 
   // Responsive touch/tap highlight state so hover + scale effects also work on mobile/tablet
@@ -326,7 +326,20 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
                 {/* Specs List */}
 
-                <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+                {project.heroSpecs ? (
+                  <dl className="space-y-2.5 text-sm leading-relaxed sm:text-[15px]">
+                    {project.heroSpecs.map(([label, value]) => (
+                      <div key={label} className="flex items-start gap-2">
+                        <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-600" />
+                        <div>
+                          <dt className="inline font-bold text-white">{label}:</dt>{' '}
+                          <dd className="inline font-semibold text-green-100">{value}</dd>
+                        </div>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
 
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
@@ -344,15 +357,6 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                     </span>
                   </div>
 
-                  {project.id !== 'soa-resort' && (
-                    <div className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
-                      <span>
-                        <strong className="text-neutral-800 dark:text-neutral-100 font-medium">Total Plots:</strong>{' '}
-                        <span className="tabular-nums text-neutral-700 dark:text-neutral-300">{project.totalPlots}</span>
-                      </span>
-                    </div>
-                  )}
 
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
@@ -427,6 +431,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                   </div>
 
                 </div>
+                )}
               </div>
             </div>
 
@@ -456,7 +461,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               )}
 
               <div className="relative items-center gap-3 pr-4">
-                <h2 className={`text-2xl sm:text-3xl font-semibold font-heading ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white group-hover:text-[#006838] dark:group-hover:text-green-400 transition-colors'}`}>
+                <h2 className={`text-2xl text-green-700 sm:text-3xl font-semibold font-heading ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white group-hover:text-[#006838] dark:group-hover:text-green-400 transition-colors'}`}>
                   Project Overview
                 </h2>
               </div>
@@ -466,22 +471,22 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             </div>
 
             {/* Project Location */}
-            <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-gray-300  shadow-sm space-y-4">
+            <div className="space-y-6 rounded-3xl border border-green-800 bg-linear-to-br from-[#0c5132] to-[#062d20] p-5 shadow-lg shadow-green-950/15 sm:space-y-8 sm:p-10">
               <div className="flex items-center  gap-3">
-                <h3 className={`text-xl sm:text-2xl tracking-wide text-green-900  font-bold font-heading  ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white'}`}>
+                <h3 className="max-w-lg font-heading text-2xl font-bold leading-tight text-[#f7dfa0] sm:text-4xl">
                   Project Location &amp; Strategic Connectivity
                 </h3>
               </div>
 
               {project.locationDescription && project.locationDescription.length > 0 && (
-                <div className="space-y-3 text-base sm:text-lg text-neutral-700  dark:text-neutral-300 leading-relaxed">
+                <div className="space-y-3 text-base sm:text-lg text-green-50 leading-relaxed">
                   {project.locationDescription.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {project.locationHighlights.map((highlight, idx) => {
                   const cardKey = `location-${idx}`;
                   return (
@@ -489,9 +494,11 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                       key={idx}
                       data-active={activeCardKey === cardKey ? 'true' : undefined}
                       onClick={() => handleCardTap(cardKey)}
-                      className="group/card relative p-4 rounded-xl bg-neutral-50/60 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 flex items-start gap-2.5 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 transition-all duration-300 ease-in transform-gpu hover:z-10 hover:bg-green-800 hover:scale-[1.02] sm:hover:scale-[1.03] hover:text-white hover:border-green-800 hover:shadow-md active:z-10 active:bg-green-800 active:scale-[1.02] sm:active:scale-[1.03] active:text-white active:border-green-800 data-[active=true]:z-10 data-[active=true]:bg-green-800 data-[active=true]:scale-[1.02] sm:data-[active=true]:scale-[1.03] data-[active=true]:text-white data-[active=true]:border-green-800 data-[active=true]:shadow-md cursor-pointer touch-manipulation"
+                      className="relative flex items-center gap-3 rounded-xl border border-[#e7d08b] bg-linear-to-br from-[#fff0bd] to-[#f2da8d] p-3 text-sm font-semibold text-neutral-900 sm:gap-4 sm:p-4 sm:text-base transition-all duration-300 ease-in transform-gpu hover:z-10 hover:brightness-105 hover:scale-[1.02] sm:hover:scale-[1.03] hover:text-neutral-950 hover:border-[#d9c36f] hover:shadow-md active:z-10 active:brightness-95 active:scale-[1.02] sm:active:scale-[1.03] active:text-neutral-950 active:border-[#d9c36f] data-[active=true]:z-10 data-[active=true]:brightness-95 data-[active=true]:scale-[1.02] sm:data-[active=true]:scale-[1.03] data-[active=true]:text-neutral-950 data-[active=true]:border-[#d9c36f] data-[active=true]:shadow-md cursor-pointer touch-manipulation"
                     >
-                      <CheckCircle2 className="w-5 h-5 text-green-600 group-hover/card:text-white group-active/card:text-white group-data-[active=true]/card:text-white transition-colors shrink-0 mt-0.5" />
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#fae9ab] to-[#d8ad4a] text-green-950 sm:size-11">
+                        <Route aria-hidden="true" className="size-5" />
+                      </span>
                       <span>{highlight}</span>
                     </div>
                   );
@@ -525,7 +532,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                   <PurbachalRoadNetwork roads={project.roadNetwork} />
                 ) : (
                   <div className={showPlotSizesSection ? 'pt-4 border-t border-neutral-100 dark:border-neutral-800' : ''}>
-                    <h3 className="text-xl sm:text-2xl uppercase text-gray-600 font-semibold dark:text-white mb-3">
+                    <h3 className="text-xl text-green-700 sm:text-2x font-semibold dark:text-white mb-3">
                       Internal Road Network
                     </h3>
                     <div className="space-y-2.5 text-base sm:text-xl  py-2.5 text-neutral-700 dark:text-neutral-300">
@@ -552,7 +559,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {/* Why Invest in [Project Name] (From Video) */}
 
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
-              <h3 className={`font-heading ${project.id === 'aasceend-eastern-town' ? 'py-2 text-2xl font-bold leading-tight text-balance text-green-900 sm:text-3xl dark:text-green-300' : 'py-1.5 text-xl font-semibold sm:text-2xl'} ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : project.id !== 'aasceend-eastern-town' ? 'text-gray-600 dark:text-white' : ''}`}>
+              <h3 className={`font-heading text-green-700 ${project.id === 'aasceend-eastern-town' ? 'py-2 text-2xl font-bold leading-tight text-balance text-green-900 sm:text-3xl dark:text-green-300' : 'py-1.5 text-xl font-semibold sm:text-2xl'} ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : project.id !== 'aasceend-eastern-town' ? 'text-gray-600 dark:text-white' : ''}`}>
                 Why Invest In {project.name}?
               </h3>
               <div className={`pt-2 ${['aasceend-eastern-town', 'purbachal-aasceend-town'].includes(project.id) ? 'grid grid-cols-1 gap-3 sm:grid-cols-2' : 'space-y-3'}`}>
@@ -582,6 +589,41 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                 })}
               </div>
             </div>
+
+            {project.investmentBenefits && project.investmentBenefits.length > 0 && (
+              <section aria-labelledby="investment-benefits" className="space-y-4 rounded-xl bg-white p-5 shadow-sm sm:p-8 dark:border-neutral-700 dark:bg-neutral-900">
+                <h1 id="investment-benefits" className="font-heading text-2xl font-bold text-green-800 sm:text-3xl dark:text-green-400">
+                  Investment Benefits
+                </h1>
+                <ul className="grid list-none gap-3 text-sm text-neutral-700 sm:grid-cols-2 sm:text-base dark:text-neutral-200">
+                  {project.investmentBenefits.map((benefit) => (
+                    <li key={benefit} className="rounded-xl border border-neutral-300 px-3 py-2.5 dark:border-neutral-700">{benefit}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {isSoaResort && project.generalFacilities && project.generalFacilities.length > 0 && (
+              <section aria-labelledby="general-facilities" className="space-y-5 rounded-3xl border border-neutral-300 bg-white p-5 shadow-sm sm:p-8 dark:border-neutral-700 dark:bg-neutral-900">
+                <h2 id="general-facilities" className="font-heading text-2xl font-bold text-green-800 sm:text-3xl dark:text-green-400">
+                  General Facilities
+                </h2>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {project.generalFacilities.map(({ title, details }) => (
+                    <div key={title} className="space-y-2 rounded-xl border border-neutral-300 p-4 text-sm leading-relaxed text-neutral-700 dark:border-neutral-700 dark:text-neutral-200">
+                      <h3 className="text-base font-semibold text-green-800 dark:text-green-400">{title}</h3>
+                      {typeof details === 'string' ? (
+                        <p>{details}</p>
+                      ) : (
+                        <ul className="list-none space-y-1">
+                          {details.map((detail) => <li key={detail}>{detail}</li>)}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Project Features */}
             {project.projectFeatures && project.projectFeatures.length > 0 && (
@@ -653,7 +695,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {/* Civic Amenities (24+ items as in video) */}
             <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 sm:p-8 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
               <div>
-                <h3 className={`text-xl sm:text-2xl font-semibold font-heading ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white'}`}>
+                <h3 className={`text-xl sm:text-2xl text-green-700 font-semibold font-heading ${project.id === 'purbachal-aasceend-town' ? 'text-[#006838] dark:text-green-400' : 'text-gray-600 dark:text-white'}`}>
                   Project Features And Civic Amenities
                 </h3>
               </div>

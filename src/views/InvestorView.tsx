@@ -101,7 +101,7 @@ export const InvestorView: React.FC<InvestorViewProps> = ({ onNavigate, onReques
 
       {/* 4. Our Vision for the Future */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-100 dark:bg-neutral-800/60 rounded-3xl p-8 sm:p-10 border border-neutral-200 dark:border-neutral-700 text-center space-y-3">
+        <div className="bg-neutral-100 dark:bg-neutral-800/60 rounded-3xl p-8 sm:p-10 shadow-sm dark:border-neutral-700 text-center space-y-3">
           <h3 className="text-2xl font-semibold font-heading text-green-600 dark:text-white">
             Our Vision for the Future
           </h3>

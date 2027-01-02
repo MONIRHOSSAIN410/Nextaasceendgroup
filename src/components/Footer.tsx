@@ -10,15 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="relative isolate overflow-hidden bg-[#05291b] text-[#f7efd9] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#efcc77]">
-      <img
-        src="/assets/images/ag-footer-watermark.png"
-        alt=""
-        width={440}
-        height={220}
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-contain opacity-20"
-      />
+    <footer className="relative isolate overflow-hidden bg-green-950 text-[#f7efd9] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#efcc77]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start gap-6 border-b border-[#efcc77]/35 py-9 sm:py-12 md:flex-row md:items-center md:justify-between">
           <div className="border-l-3 border-[#efcc77] pl-4 sm:pl-6">
@@ -29,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
           <a
             href="tel:+8801896006310"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-linear-to-r from-[#f4d78f] to-[#d8ae54] px-5 py-3 font-semibold text-[#05291b] transition-colors hover:from-[#fae5ad] hover:to-[#efcc77]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-green-700 bg-green-900 px-5 py-3 font-semibold text-white transition-colors hover:bg-green-800"
           >
             <Phone aria-hidden="true" className="size-4" />
             +8801896-006310
@@ -59,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 href="https://www.facebook.com/AasceendGroup/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-[#efcc77]/45 hover:bg-[#efcc77] flex items-center justify-center text-[#f7efd9] hover:text-[#05291b] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efcc77] motion-safe:transition-[translate,background-color,color] motion-safe:hover:-translate-y-0.5"
+                className="w-9 h-9 rounded-lg border border-green-200 bg-green-100 hover:bg-green-200 flex items-center justify-center text-green-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efcc77] motion-safe:transition-[translate,background-color,color] motion-safe:hover:-translate-y-0.5"
                 aria-label="Aasceend Group on Facebook"
                 title="Aasceend Group on Facebook"
               >
@@ -69,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 href="https://www.youtube.com/@AasceendGreenTown"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-[#efcc77]/45 hover:bg-[#efcc77] flex items-center justify-center text-[#f7efd9] hover:text-[#05291b] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efcc77] motion-safe:transition-[translate,background-color,color] motion-safe:hover:-translate-y-0.5"
+                className="w-9 h-9 rounded-lg border border-green-200 bg-green-100 hover:bg-green-200 flex items-center justify-center text-green-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efcc77] motion-safe:transition-[translate,background-color,color] motion-safe:hover:-translate-y-0.5"
                 aria-label="Aasceend Green Town on YouTube"
                 title="Aasceend Green Town on YouTube"
               >
@@ -80,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 href="https://www.instagram.com/aasceendgroup/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-[#efcc77]/45 hover:bg-[#efcc77] flex items-center justify-center text-[#f7efd9] hover:text-[#05291b] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efcc77] motion-safe:transition-[translate,background-color,color] motion-safe:hover:-translate-y-0.5"
+                className="w-9 h-9 rounded-lg border border-green-200 bg-green-100 hover:bg-green-200 flex items-center justify-center text-green-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efcc77] motion-safe:transition-[translate,background-color,color] motion-safe:hover:-translate-y-0.5"
                 aria-label="Aasceend Group on Instagram"
                 title="Aasceend Group on Instagram"
               >

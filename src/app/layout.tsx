@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,100..900;1,100..900&display=swap"
         />
       </head>
       <body className="bg-neutral-50 text-neutral-900 antialiased selection:bg-green-600 selection:text-white">

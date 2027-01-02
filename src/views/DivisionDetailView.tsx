@@ -16,13 +16,14 @@ const propertyDevelopmentLogoOrder = [
   'aasceend-town',
 ];
 
-export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
+export const DivisionDetailView : React.FC<DivisionDetailViewProps> = ({
   divisionId,
   onNavigate,
   onRequestCall
 }) => {
   const division = DIVISIONS.find((d) => d.id === divisionId) || DIVISIONS[0];
   const isRealEstate = division.id === 'real-estate';
+  const isSystems = division.id === 'it-technology';
   const projectsWithoutCardExtras = [
     'purbachal-aasceend-town',
     'aasceend-eastern-town',
@@ -30,6 +31,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
     'aasceend-river-view-town',
     'ag-dhaka-town',
   ];
+  const usesWhiteVisionCard = ['town-development', 'holdings', 'it-technology'].includes(division.id);
   const matchedConcern = SISTER_CONCERNS.find((c) => c.divisionId === division.id);
 
   // Specific project filters if real-estate, town-development, or hospitality
@@ -51,60 +53,80 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
     <div className="pb-16 space-y-16">
       
       {/* 1. Hero Banner */}
-      <section
-        className={`relative pt-28 pb-16 bg-neutral-900 text-white overflow-hidden ${
-          isRealEstate ? 'lg:flex lg:min-h-svh lg:items-center lg:justify-center lg:pb-24' : ''
-        }`}
-      >
-        <div
-          className={`absolute inset-0 z-0 ${
-            isRealEstate ? 'pointer-events-none [clip-path:inset(0)]' : ''
+      {division.id === 'holdings' ? (
+        <section className="bg-neutral-900 pt-18">
+          <div className="relative">
+            <img
+              src="/assets/sectors/holdings-building-hero.webp"
+              alt=""
+              width={1672}
+              height={941}
+              fetchPriority="high"
+              className="block h-auto w-full lg:max-h-[calc(100svh-72px)] lg:object-cover lg:object-bottom"
+            />
+            <h1 className="sr-only">{division.name}</h1>
+          </div>
+        </section>
+      ) : (
+        <section
+          className={`relative pt-28 pb-16 bg-neutral-900 text-white overflow-hidden ${
+            isRealEstate || isSystems ? 'lg:flex lg:min-h-svh lg:items-center lg:justify-center lg:pb-24' : ''
           }`}
         >
-          <img
-            src={division.heroImage}
-            alt={division.name}
-            fetchPriority={isRealEstate ? 'high' : undefined}
-            className={
-              isRealEstate
-                ? 'w-full h-full object-cover opacity-30 object-center lg:fixed lg:inset-0 lg:h-svh lg:opacity-100 lg:object-[center_65%] lg:motion-reduce:absolute lg:motion-reduce:h-full'
-                : `w-full h-full object-cover ${division.id === 'holdings' ? 'lg:opacity-30' : 'opacity-30'} ${
-                    division.id === 'education' ? 'object-top' : 'object-center'
-                  }`
-            }
-          />
           <div
-            className={
-              isRealEstate
-                ? 'absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent lg:from-neutral-950/70 lg:via-neutral-950/30 lg:to-neutral-950/35'
-                : `absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent ${division.id === 'holdings' ? 'hidden lg:block' : ''}`
-            }
-          />
-        </div>
-
-        <div
-          className={`relative z-10 mx-auto px-4 text-center space-y-3 ${
-            isRealEstate ? 'max-w-5xl' : 'max-w-4xl'
-          } ${division.id === 'holdings' ? 'max-lg:[text-shadow:0_1px_3px_#000,0_2px_10px_#000,0_4px_18px_#000]' : ''}`}
-        >
-         
-          <h1
-            className={`text-3xl sm:text-5xl font-semibold font-heading text-white ${
-              isRealEstate ? 'lg:text-6xl lg:leading-tight lg:drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]' : ''
+            className={`absolute inset-0 z-0 ${
+              isRealEstate ? 'pointer-events-none [clip-path:inset(0)]' : ''
             }`}
           >
-            {division.name}
-          </h1>
-          <p className="text-base sm:text-lg  font-light max-w-xl mx-auto">
-            {division.subtitle}
-          </p>
-        </div>
-      </section>
+            <img
+              src={isSystems ? '/assets/sectors/holdings.jpg' : division.heroImage}
+              alt={division.name}
+              fetchPriority={isRealEstate || isSystems ? 'high' : undefined}
+              className={
+                isRealEstate
+                  ? 'w-full h-full object-cover opacity-30 object-center lg:fixed lg:inset-0 lg:h-svh lg:opacity-100 lg:object-[center_65%] lg:motion-reduce:absolute lg:motion-reduce:h-full'
+                  : isSystems
+                  ? 'w-full h-full object-cover object-center'
+                  : `w-full h-full object-cover opacity-30 ${
+                      division.id === 'education' ? 'object-top' : 'object-center'
+                    }`
+              }
+            />
+            <div
+              className={
+                isRealEstate
+                  ? 'absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent lg:from-neutral-950/70 lg:via-neutral-950/30 lg:to-neutral-950/35'
+                  : isSystems
+                    ? 'absolute inset-0 bg-neutral-950/40'
+                    : 'absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-900/80 to-transparent'
+              }
+            />
+          </div>
+
+          <div
+            className={`relative z-10 mx-auto px-4 text-center space-y-3 ${
+              isRealEstate ? 'max-w-5xl' : 'max-w-4xl'
+            }`}
+          >
+         
+            <h1
+              className={`text-3xl sm:text-5xl font-semibold font-heading text-white ${
+                isRealEstate ? 'lg:text-6xl lg:leading-tight lg:drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]' : ''
+              }`}
+            >
+              {division.name}
+            </h1>
+            <p className="text-base sm:text-lg  font-light max-w-xl mx-auto">
+              {division.subtitle}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 2. Primary Sector Overview Image & Introductory Statement */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div
-          className={`rounded-3xl overflow-hidden shadow-2xl relative border border-neutral-200 dark:border-neutral-800 ${
+          className={`rounded-xl overflow-hidden shadow-sm relative dark:border-neutral-800 ${
             division.id === 'education'
               ? 'w-full aspect-16/10'
               : 'aspect-16/10 sm:aspect-21/9'
@@ -160,6 +182,7 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
       </section>
 
       {/* 4. Division Specific Projects (For Real Estate & Hospitality as seen in video) */}
+
       {relatedProjects.length > 0 && (
         <section className="bg-neutral-100/70 dark:bg-neutral-900/40 py-16 border-y border-neutral-200 dark:border-neutral-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -235,12 +258,12 @@ export const DivisionDetailView: React.FC<DivisionDetailViewProps> = ({
       )}
 
       {/* 5. Vision Statement */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="bg-green-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-green-700 text-center space-y-4">
-          <h3 className="text-xl sm:text-2xl font-semibold font-heading text-white">
+      <section className={usesWhiteVisionCard ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" : "max-w-4xl mx-auto px-4 sm:px-6"}>
+        <div className={usesWhiteVisionCard ? "space-y-4 rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-8" : "bg-green-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-green-700 text-center space-y-4"}>
+          <h3 className={usesWhiteVisionCard ? "font-heading text-xl font-semibold text-green-900 sm:text-2xl" : "text-xl sm:text-2xl font-semibold font-heading text-white"}>
             Vision in {division.name}
           </h3>
-          <p className="text-sm sm:text-base text-green-100 leading-relaxed max-w-2xl mx-auto">
+          <p className={usesWhiteVisionCard ? "text-sm leading-relaxed text-neutral-700 sm:text-base" : "text-sm sm:text-base text-green-100 leading-relaxed max-w-2xl mx-auto"}>
             {division.vision}
           </p>
         </div>

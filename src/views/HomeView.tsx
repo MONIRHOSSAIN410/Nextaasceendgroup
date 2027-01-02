@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useInView } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Building, ShieldCheck, Trees, Users, Layers, TrendingUp,ArrowLeft,ArrowRight,Building2,Hotel,LandPlot,Briefcase,PieChart,Star,Quote} from 'lucide-react';
 import { PageView } from '../types';
 import { PROJECTS, DIVISIONS } from '../data/mockData';
@@ -10,7 +10,10 @@ interface HomeViewProps {
   onRequestCall: () => void;
 }
 
-const greenTownCoverImage = '/assets/images/green-town-home-cover-v2.webp';
+const greenTownCoverImage = '/assets/images/green_town_featured.optimized.webp';
+
+// Keep the project carousel available while the memorial is displayed.
+const SHOW_MEMORIAL_HERO = true;
 
 const HERO_SLIDES = [
   {
@@ -286,64 +289,9 @@ const CLIENT_TESTIMONIALS: Testimonial[] = [
   }
 ];
 
-interface StatCounterProps {
-  value: number;
-  suffix?: string;
-  padZero?: boolean;
-  duration?: number;
-  trigger?: boolean;
-}
-
-const StatCounter: React.FC<StatCounterProps> = ({ 
-  value, 
-  suffix = '', 
-  padZero = false, 
-  duration = 2,
-  trigger = true 
-}) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!trigger) return;
-
-    let startTimestamp: number | null = null;
-    let animId: number;
-
-    const animateCount = (timestamp: number) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const elapsed = (timestamp - startTimestamp) / 1000;
-      const progress = Math.min(elapsed / duration, 1);
-      
-      // Smooth deceleration: easeOutExpo
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = Math.round(ease * value);
-      setCount(current);
-
-      if (progress < 1) {
-        animId = requestAnimationFrame(animateCount);
-      } else {
-        setCount(value);
-      }
-    };
-
-    animId = requestAnimationFrame(animateCount);
-    return () => cancelAnimationFrame(animId);
-  }, [trigger, value, duration]);
-
-  const formatted = padZero && count < 10 ? `0${count}` : `${count}`;
-
-  return (
-    <span className="inline-block tabular-nums">
-      {formatted}{suffix}
-    </span>
-  );
-};
-
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall }) => {
   const [touchSector, setTouchSector] = useState<string | null>(null);
   const sectorPointerType = React.useRef('');
-  const atAGlanceRef = React.useRef<HTMLDivElement>(null);
-  const isAtAGlanceInView = useInView(atAGlanceRef, { once: true, margin: '-50px' });
 
   // Real Estate Carousel State
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -389,6 +337,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
   // Auto-play carousel timer (advances every 5 seconds)
 
   useEffect(() => {
+    if (SHOW_MEMORIAL_HERO) return;
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
@@ -397,6 +347,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
 
   // Preload the next hero slide image so carousel transitions are instant
   useEffect(() => {
+    if (SHOW_MEMORIAL_HERO) return;
+
     const nextIdx = (currentSlide + 1) % HERO_SLIDES.length;
     const img = new Image();
     img.src = HERO_SLIDES[nextIdx].image;
@@ -487,6 +439,19 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       
       {/* 1. HERO SECTION WITH RUNNING REAL ESTATE CAROUSEL */}
     
+      {SHOW_MEMORIAL_HERO ? (
+        <section id="hero-section" className="bg-white pt-18 lg:pt-20">
+          <h1 className="sr-only">Aasceend Group</h1>
+          <img
+            src="/assets/images/home-memorial-banner.jpg"
+            alt="খন্দকার রেজাউর রহমানের প্রথম মৃত্যুবার্ষিকীতে এসেন্ড গ্রুপের শ্রদ্ধাঞ্জলি"
+            width={1499}
+            height={874}
+            fetchPriority="high"
+            className="block h-auto max-h-[calc(100svh-5rem)] w-full object-contain"
+          />
+        </section>
+      ) : (
 <section id="hero-section" className="relative bg-green-950 min-h-svh lg:min-h-screen flex items-center pt-24 pb-8 lg:pb-24 overflow-hidden">
         
   {/* Carousel Background Images with Smooth Crossfade */}
@@ -494,7 +459,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     <AnimatePresence initial={false} mode="sync">
       <motion.div
         key={HERO_SLIDES[currentSlide].id}
-        initial={{ opacity: 0, scale: HERO_SLIDES[currentSlide].id === 'green' ? 1 : 1.06 }}
+        initial={{ opacity: 0, scale: 1.06 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 1.2, ease: 'easeInOut' }}
@@ -505,8 +470,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           alt={HERO_SLIDES[currentSlide].title}
           fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
           decoding="async"
-          className={`w-full h-full object-cover ${HERO_SLIDES[currentSlide].id === 'green' ? 'object-top max-lg:absolute max-lg:bottom-0 max-lg:h-[140%] max-lg:object-[76%_bottom] lg:translate-y-4' : 'object-center'}`}
+          className={`w-full h-full object-cover object-center ${
+            HERO_SLIDES[currentSlide].id === 'green' ? 'brightness-90' : ''
+          }`}
         />
+        {HERO_SLIDES[currentSlide].id === 'green' && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 via-black/45 to-black/60 lg:bg-linear-to-r lg:from-black/75 lg:via-black/45 lg:to-black/20"
+          />
+        )}
       </motion.div>
     </AnimatePresence>
   </div>
@@ -522,15 +495,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
         className="space-y-6"
       >
         <h1
-          style={{ fontWeight: 800, textShadow: '0 2px 12px rgba(0, 0, 0, 0.85), 0 4px 24px rgba(0, 0, 0, 0.5)' }}
-          className="text-[2.65rem] sm:text-6xl lg:text-7xl font-heading tracking-tight text-white leading-[1.08]"
+          style={{ fontWeight: 500, textShadow: '0 2px 12px rgba(0, 0, 0, 0.95), 0 4px 24px rgba(0, 0, 0, 0.65)' }}
+          className="text-4xl sm:text-5xl lg:text-6xl font-heading uppercase tracking-[-0.025em]! text-white leading-[1.08]"
         >
           Aasceend Group
         </h1>
 
         <div
           style={{ textShadow: '0 2px 10px rgba(0, 0, 0, 0.85), 0 4px 18px rgba(0, 0, 0, 0.45)' }}
-          className="text-2xl sm:text-3xl lg:text-4xl font-semibold font-heading text-white leading-snug"
+          className="text-2xl sm:text-3xl lg:text-4xl font-semibold hero-heading uppercase tracking-[0.025em]! text-white leading-snug"
         >
           Your Dreams,<br className="lg:hidden" />{' '}Our Commitment.
         </div>
@@ -581,6 +554,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
     </div>
   </div>
 </section>
+      )}
 
 
       {/* 2. FEATURED PROJECTS SECTION */}
@@ -648,14 +622,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg font-medium leading-snug transition-colors cursor-pointer flex items-center gap-2 ${
             projectFilter === "hospitality"
               ? "bg-[#006838] text-white shadow-sm"
-              : "text-green-900 dark:text-green-200 hover:text-[#006838] hover:bg-emerald-50 dark:hover:bg-neutral-700"
+              : "text-green-900 dark:text-green-200 hover:text-[#006838] hover:bg-green-50 dark:hover:bg-neutral-700"
           }`}
         >
           <span>Resorts & Hotels</span>
           <span className={`text-[11px] px-1.5 py-0.5 rounded-full tabular-nums font-medium ${
             projectFilter === "hospitality"
               ? "bg-white/20 text-white"
-              : "bg-emerald-100 dark:bg-neutral-700 text-green-800 dark:text-green-300"
+              : "bg-green-100 dark:bg-neutral-700 text-green-800 dark:text-green-300"
           }`}>
             {
               featuredProjects.filter(
@@ -849,160 +823,40 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
       </section>
 
       {/* 4. AT A GLANCE BANNER SECTION */}
-      <section aria-labelledby="at-a-glance-heading">
-        <motion.div 
-          ref={atAGlanceRef}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative isolate overflow-hidden bg-slate-950 lg:min-h-138 flex items-center"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 [clip-path:inset(0)]"
-          >
-            <img
-              src="/assets/images/at_a_glance_bg.jpg"
-              alt=""
-              decoding="async"
-              className="fixed inset-0 size-full object-cover object-left brightness-125 md:object-center motion-reduce:absolute"
-            />
-          </div>
+      <section aria-labelledby="at-a-glance-heading" className="relative isolate overflow-hidden bg-green-950 text-white">
+        <img
+          src="/assets/images/at_a_glance_bg.jpg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 -z-20 size-full object-cover object-center"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-[#103d2c]/15 via-[#082e21]/20 to-[#041a13]/30" />
 
-          {/* Banner Content Container */}
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28 [text-shadow:0_1px_3px_#000,0_2px_8px_#000a]">
-            <div className="grid items-start gap-8 md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-50">
-              
-              {/* Section title */}
-              <div className="">
-                <h2 id="at-a-glance-heading" className="font-heading text-[32px] font-semibold uppercase leading-tight text-[#FFE500] lg:text-[42px]">
-                  AT A GLANCE
-                </h2>
-              </div>
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-26 pb-14 sm:px-6 sm:pt-33 sm:pb-20 lg:min-h-[clamp(32rem,40vw,42rem)] lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16 lg:px-8 lg:pt-38 lg:pb-24">
+          <h2 id="at-a-glance-heading" className="hero-heading text-3xl font-normal! uppercase leading-tight tracking-[0.02em]! text-yellow-300 sm:text-4xl lg:self-start">
+            At a Glance
+          </h2>
 
-              {/* Right Column: 6 Stats Grid (2 Columns x 3 Rows) */}
-              <div className="min-w-0">
-                <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:gap-y-18">
-                  
-                  {/* 1. Active Concerns */}
-                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 -translate-x-1 sm:-translate-x-2 lg:-translate-x-3">
-                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
-                      <Briefcase 
-                        className="size-full" 
-                        strokeWidth={1.5} 
-                      />
-                    </div>
-                    <div className="contents">
-                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
-
-                        <StatCounter value={12} trigger={isAtAGlanceInView} duration={1.8} />
-
-                       
-
-                      </div>
-                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
-                        ACTIVE CONCERNS
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 2. Employees */}
-                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 pl-2 sm:pl-3 lg:pl-4">
-                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
-                      <Users 
-                        className="size-full" 
-                        strokeWidth={1.5} 
-                      />
-                    </div>
-                    <div className="contents">
-                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
-                        <StatCounter value={1000} suffix="+" trigger={isAtAGlanceInView} duration={2.2} />
-                      </div>
-                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
-                        EMPLOYEES
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 3. Sectors */}
-                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 -translate-x-1 sm:-translate-x-2 lg:-translate-x-3">
-                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
-                      <PieChart 
-                        className="size-full" 
-                        strokeWidth={1.5} 
-                      />
-                    </div>
-                    <div className="contents">
-                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
-                        <StatCounter value={9} padZero={true} trigger={isAtAGlanceInView} duration={1.8} />
-                      </div>
-                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
-                        SECTORS
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 4. Land Projects */}
-                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 pl-2 sm:pl-3 lg:pl-4">
-                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
-                      <LandPlot 
-                        className="size-full" 
-                        strokeWidth={1.5} 
-                      />
-                    </div>
-                    <div className="contents">
-                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
-                        <StatCounter value={7} padZero={true} trigger={isAtAGlanceInView} duration={1.8} />
-                      </div>
-                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
-                        LAND PROJECTS
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 5. Resort & Hotel Projects */}
-                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 -translate-x-1 sm:-translate-x-2 lg:-translate-x-3">
-                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
-                      <Hotel 
-                        className="size-full" 
-                        strokeWidth={1.5} 
-                      />
-                    </div>
-                    <div className="contents">
-                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
-                        <StatCounter value={5} padZero={true} trigger={isAtAGlanceInView} duration={1.8} />
-                      </div>
-                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
-                        RESORT & HOTEL PROJECTS
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 6. Apartment Projects */}
-                  <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-2.5 sm:gap-x-4 lg:gap-x-8 pl-2 sm:pl-3 lg:pl-4">
-                    <div className="col-start-1 row-start-1 size-6 self-center text-[#FFE500] sm:size-7 lg:size-8">
-                      <Building2 
-                        className="size-full" 
-                        strokeWidth={1.5} 
-                      />
-                    </div>
-                    <div className="contents">
-                      <div className="col-start-2 row-start-1 self-center text-[28px] font-normal leading-tight text-white tabular-nums sm:text-[32px] lg:text-[38px]">
-                        <StatCounter value={34} suffix="+" trigger={isAtAGlanceInView} duration={2.0} />
-                      </div>
-                      <div className="col-start-2 row-start-2 mt-2 text-sm font-medium leading-snug text-slate-200 lg:mt-3 lg:text-base">
-                        APARTMENT PROJECTS
-                      </div>
-                    </div>
-                  </div>
-
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-10 sm:gap-y-10 lg:self-start">
+            {[
+              { label: 'Active Concerns', value: '12', icon: Briefcase },
+              { label: 'Employees', value: '1000+', icon: Users },
+              { label: 'Sectors', value: '09', icon: PieChart },
+              { label: 'Land Projects', value: '07', icon: LandPlot },
+              { label: 'Resort & Hotel Projects', value: '05', icon: Hotel },
+              { label: 'Apartment Projects', value: '34+', icon: Building2 },
+            ].map(({ label, value, icon: Icon }) => (
+              <div key={label} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 sm:gap-x-5 lg:gap-x-8">
+                <Icon aria-hidden="true" strokeWidth={1.5} className="size-6 text-yellow-300 sm:size-9 lg:size-11" />
+                <div className="flex min-w-0 flex-col-reverse gap-2 sm:gap-3">
+                  <dt className="text-xs leading-snug text-yellow-100 sm:text-sm lg:text-base">{label}</dt>
+                  <dd className="hero-heading text-2xl leading-none text-white tabular-nums sm:text-4xl lg:text-5xl">{value}</dd>
                 </div>
               </div>
-
-            </div>
-          </div>
-        </motion.div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       <section aria-labelledby="business-sectors-heading" className="mx-auto max-w-340 px-4 pt-10 pb-14 sm:px-6 lg:px-8 lg:pt-14 lg:pb-18">
@@ -1010,8 +864,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
           Our Business Sectors
         </h2>
 
-        <div className="grid grid-cols-1 gap-2 rounded-xl bg-[#112720] p-2 sm:gap-3 sm:p-3 md:grid-cols-3 lg:h-[clamp(23rem,82vw,56rem)] lg:grid-cols-4">
-          {['grid-rows-[minmax(0,0.93fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.16fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.04fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.94fr)]'].map((rows, column) => (
+        <div className="grid grid-cols-1 gap-2 rounded-xl bg-green-950 p-2 sm:gap-3 sm:p-3 md:grid-cols-3 lg:h-[clamp(52rem,65vw,62rem)] lg:grid-cols-4">
+          {['grid-rows-[minmax(0,0.93fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.16fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.04fr)_minmax(0,1fr)]', 'grid-rows-[minmax(0,1.55fr)_minmax(0,1fr)_minmax(0,0.94fr)]'].map((rows, column) => (
             <div key={rows} className={`contents lg:grid lg:min-h-0 lg:min-w-0 lg:gap-3 ${rows}`}>
               {BUSINESS_SECTORS.filter((_, index) => (index === BUSINESS_SECTORS.length - 1 ? 3 : index % 4) === column).map((sector) => {
                 const isPreviewing = touchSector === sector.id;
@@ -1032,7 +886,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105 motion-safe:group-data-[touch-preview]:scale-105"
+                      className="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 ease-out motion-safe:group-data-[touch-preview]:scale-105"
                     />
                     <button
                       type="button"
@@ -1063,50 +917,56 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onRequestCall })
                       className="absolute inset-0 z-10 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-200"
                     />
 
-                    <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#061b14] via-[#061b14]/55 to-transparent transition-opacity [@media(hover:none)]:opacity-0 lg:[@media(hover:hover)]:bg-none lg:[@media(hover:hover)]:bg-[#006838]/85 duration-300 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100 lg:[@media(hover:hover)]:group-focus-within:opacity-100 motion-reduce:transition-none" />
+                    <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#061b14] via-[#061b14]/55 to-transparent transition-opacity [@media(hover:none)]:opacity-0 duration-300 lg:[@media(hover:hover)]:hidden motion-reduce:transition-none" />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[125%] -translate-y-full rounded-b-[55%_45%_/_16%_10%] bg-linear-to-b from-transparent from-50% via-green-950/5 to-green-950/16 transition-transform duration-[1400ms] ease-in-out lg:[@media(hover:hover)]:block group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:transition-none" />
 
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/90 via-[#071d16]/70 to-transparent opacity-0 transition-opacity duration-300 group-data-[touch-preview]:opacity-100 [@media(hover:none)]:group-has-[:focus-visible]:opacity-100 motion-reduce:transition-none" />
 
-                    <div
-                      className={`pointer-events-none relative z-20 max-h-full overflow-y-auto p-3 text-white [text-shadow:0_1px_3px_#000b] transition-[opacity,translate,visibility] duration-500 sm:p-2.5 lg:p-4 motion-reduce:transition-none ${
-                        isPreviewing
-                          ? 'visible translate-y-0 opacity-100'
-                          : '[@media(hover:none)]:invisible [@media(hover:none)]:opacity-0 motion-safe:[@media(hover:none)]:-translate-y-2 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 motion-safe:lg:[@media(hover:hover)]:-translate-y-2 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100 lg:[@media(hover:hover)]:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0'
-                      }`}
-                    >
-                      <h3 id={`business-sector-${sector.id}`} className="text-balance wrap-break-word text-sm uppercase leading-snug lg:text-base">
-                        {sector.titleLines.join(' ')}
-                      </h3>
+                    <div className="pointer-events-none absolute inset-x-0 bottom-2 z-20 mx-2 flex max-h-[calc(100%-1rem)] flex-col-reverse">
+                      <div
+                        className={`pointer-events-none relative mx-auto min-h-0 w-fit max-w-full overflow-y-auto rounded-lg bg-green-950/75 px-3 py-2 text-white [text-shadow:0_1px_3px_#000b] transition-[opacity,translate,visibility] duration-[1100ms] ease-in-out motion-reduce:transition-none ${
+                          isPreviewing
+                            ? 'visible translate-y-0 opacity-100'
+                            : '[@media(hover:none)]:invisible [@media(hover:none)]:opacity-0 motion-safe:[@media(hover:none)]:-translate-y-2 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 motion-safe:lg:[@media(hover:hover)]:-translate-y-2 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100 lg:[@media(hover:hover)]:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0'
+                        }`}
+                      >
+                        {sector.concerns ? (
+                          <ul className="list-disc space-y-1 pl-3 text-xs leading-snug text-white/95 marker:text-yellow-200 wrap-break-word">
+                            {sector.concerns.map((concern) => {
+                              const concernPage: PageView | undefined = concern.projectId
+                                ? { type: 'project', projectId: concern.projectId }
+                                : concern.divisionId
+                                  ? { type: 'division', divisionId: concern.divisionId }
+                                  : undefined;
 
-                      {sector.concerns ? (
-                        <ul className="mt-1.5 space-y-1 wrap-break-word text-xs leading-relaxed text-white/95">
-                          {sector.concerns.map((concern) => {
-                            const concernPage: PageView | undefined = concern.projectId
-                              ? { type: 'project', projectId: concern.projectId }
-                              : concern.divisionId
-                                ? { type: 'division', divisionId: concern.divisionId }
-                                : undefined;
-
-                            return (
-                              <li key={concern.name}>
-                                {concernPage ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => onNavigate(concernPage)}
-                                    className="pointer-events-auto cursor-pointer rounded-sm text-left hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-green-200"
-                                  >
-                                    {concern.name}
-                                  </button>
-                                ) : concern.name}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : (
-                        <div className="mt-1.5 text-[11px] leading-snug text-green-100">{sector.concernName}</div>
-                      )}
+                              return (
+                                <li key={concern.name}>
+                                  {concernPage ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => onNavigate(concernPage)}
+                                      className="pointer-events-auto cursor-pointer rounded-sm text-left hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-green-200"
+                                    >
+                                      {concern.name}
+                                    </button>
+                                  ) : concern.name}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        ) : (
+                          <div className="mt-1.5 text-[11px] leading-snug text-green-100">{sector.concernName}</div>
+                        )}
+                      </div>
+                      <div className={`pointer-events-none z-20 grid shrink-0 content-end justify-items-center gap-1 bg-linear-to-t from-green-950/80 via-green-950/40 to-transparent rounded-lg px-2 py-2 text-center transition-opacity duration-[1000ms] ease-in-out lg:[@media(hover:hover)]:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 group-data-[touch-preview]:opacity-100 motion-reduce:transition-none`}>
+                        <h3 id={`business-sector-${sector.id}`} className="min-w-0 text-balance wrap-break-word text-sm font-semibold leading-tight text-white lg:text-base">
+                          {sector.titleLines.join(' ')}
+                        </h3>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-yellow-200">
+                          Learn More <ArrowRight aria-hidden="true" className="size-3.5" />
+                        </span>
+                      </div>
                     </div>
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-0.75 origin-left scale-x-0 bg-green-100 transition-transform duration-300 group-hover:scale-x-100 group-focus-within:scale-x-100 group-data-[touch-preview]:scale-x-100 motion-reduce:transition-none" />
                   </article>
                 );
               })}

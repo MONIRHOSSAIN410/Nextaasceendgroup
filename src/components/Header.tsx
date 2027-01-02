@@ -596,7 +596,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onMouseEnter={() => setActiveDropdown('projects')}
                 className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   currentView.type === 'project'
-                    ? 'text-emerald-400 font-bold'
+                    ? 'text-green-400 font-bold'
                     : 'text-neutral-200 hover:text-green-400 font-medium'
                 }`}
               >
@@ -609,7 +609,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onMouseLeave={() => setActiveDropdown(null)}
                   className="absolute left-0 top-full w-80 bg-white backdrop-blur-md rounded-xl shadow-2xl border border-neutral-200 py-2.5 z-50 text-neutral-800 text-sm"
                 >
-                  <div className="mx-2 rounded-md bg-emerald-50 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-800">
+                  <div className="mx-2 rounded-md bg-green-200 px-2 py-1.5 text-sm font-bold tracking-wide text-green-950">
                     Mega Townships
                   </div>
                   {NAVBAR_PROJECTS.filter(p => p.category === 'township').map((proj) => (
@@ -629,8 +629,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </a>
                   ))}
 
-                  <div className="h-px bg-neutral-200 my-1" />
-                  <div className="mx-2 rounded-md bg-emerald-50 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-800">
+                  <div className="mx-2 rounded-md bg-green-200 px-2 py-1.5 text-sm font-bold tracking-wide text-green-950">
                     Hotel & Resorts
                   </div>
                   {NAVBAR_PROJECTS.filter(p => p.category !== 'township').map((proj) => (
@@ -716,8 +715,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onMouseEnter={() => setActiveDropdown('sustainability')}
                 className={`flex items-center gap-1 h-9 px-2.5 2xl:px-3 leading-none rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   currentView.type === 'sustainability'
-                    ? 'text-green-500 font-bold'
-                    : 'text-neutral-200 hover:text-green-500 font-medium'
+                    ? 'text-green-400 font-bold'
+                    : 'text-neutral-200 hover:text-green-400 font-medium'
                 }`}
               >
                 <span>Sustainability</span>
@@ -773,7 +772,7 @@ export const Header: React.FC<HeaderProps> = ({
               href="https://wa.me/8801896006310"
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white h-9 px-3.5 xl:px-4 rounded-lg text-sm font-bold leading-none tracking-wide shadow-sm transition-transform active:scale-95 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 bg-green-700 hover:bg-green-900  text-white h-9 px-3.5 xl:px-4 rounded-lg text-sm font-bold leading-none tracking-wide shadow-sm transition-transform active:scale-95 whitespace-nowrap"
             >
               <Phone className="w-4 h-4 shrink-0" />
               <span className="font-mono text-sm font-bold leading-none">01896-006310</span>
@@ -856,7 +855,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://wa.me/8801896006310"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-[#006838] hover:bg-green-800 text-white px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide shadow-sm transition-colors w-full justify-center"
+            className="inline-flex items-center gap-2 bg-[#006838] hover:bg-green-900 text-white px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide shadow-sm transition-colors w-full justify-center"
           >
             <Phone className="w-4 h-4" />
             <span className="font-mono">01896-006310</span>
@@ -1085,7 +1084,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {mobileAccordions.projects && (
             <div className="ml-3 space-y-2 border-l border-white/15 pb-3 pl-3 pt-1">
-              <div className="rounded-md bg-emerald-300/10 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
+              <div className="rounded-md bg-green-700/70 px-2 py-1.5 text-sm font-bold tracking-wide text-green-50">
                 Mega Townships
               </div>
               <div className="space-y-0.5">
@@ -1103,9 +1102,8 @@ export const Header: React.FC<HeaderProps> = ({
                 ))}
               </div>
 
-              <div className="h-px bg-white/15 my-1" />
 
-              <div className="rounded-md bg-emerald-300/10 px-2 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
+              <div className="rounded-md bg-green-700/70 px-2 py-1.5 text-sm font-bold tracking-wide text-green-50">
                 Hotel &amp; Resorts
               </div>
               <div className="space-y-0.5">

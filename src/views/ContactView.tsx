@@ -32,19 +32,20 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onRequestC
     <div className="space-y-12 sm:space-y-16">
       
       {/* Contact Hero */}
-      <section className="mb-0! bg-neutral-950 pt-18 lg:pt-0">
+      <section className="mb-0! bg-neutral-950">
         <h1 className="sr-only">Contact Aasceend Group</h1>
         <img
           src="/assets/images/contact-hero.webp"
           alt=""
           width={1344}
           height={756}
-          className="block h-auto w-full lg:h-svh lg:min-h-[40vw] lg:object-cover lg:object-[center_10%]"
+          className="block h-auto w-full md:aspect-2/1 md:object-cover md:object-[center_10%] lg:h-svh lg:min-h-[40vw] lg:aspect-auto"
         />
       </section>
 
       {/* 2. Main Contact Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pt-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Left Form */}

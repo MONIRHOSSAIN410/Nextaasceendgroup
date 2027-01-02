@@ -9,10 +9,10 @@ interface LeaderViewProps {
 }
 
 const LEADER_HEADINGS: Record<string, string> = {
-  ceo: 'MESSAGE FROM  Managing Director & CEO',
-  'co-chairman': 'Message from Chairman & COO',
-  'vice-chairman': 'MESSAGE FROM VICE CHAIRMAN',
-  'deputy-md': 'MESSAGE FROM DEPUTY Managing Director',
+  ceo: 'Founder, Senior Chief Advisor, Managing Director & CEO',
+  'co-chairman': 'Founder, Chief Advisor, Chairman & COO',
+  'vice-chairman': 'Founder, Vice Chief Advisor, Vice Chairman',
+  'deputy-md': 'Founder, Vice Chief Advisor, Deputy Managing Director',
 };
 
 export const LeaderView: React.FC<LeaderViewProps> = ({
@@ -76,21 +76,21 @@ export const LeaderView: React.FC<LeaderViewProps> = ({
 
       {/* Leader Portrait & Message Section */}
       <section className="py-10 sm:py-14 pb-16 sm:pb-20 bg-white lg:bg-[#f7f7f7]">
-        <div className={`max-w-xl mx-auto px-4 sm:px-6 lg:px-8 ${currentLeader.id === 'deputy-md' ? 'lg:max-w-7xl' : 'lg:max-w-6xl'}`}>
-          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch bg-[#f7f7f7] ${currentLeader.id === 'deputy-md' ? 'lg:gap-8' : 'lg:gap-14'}`}>
+        <div className={`max-w-xl mx-auto px-4 sm:px-6 lg:px-8 ${currentLeader.id === 'deputy-md' ? 'lg:max-w-7xl' : currentLeader.id === 'vice-chairman' ? 'lg:max-w-[78rem]' : 'lg:max-w-6xl'}`}>
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch bg-[#f7f7f7] ${currentLeader.id === 'deputy-md' || currentLeader.id === 'vice-chairman' ? 'lg:gap-8' : 'lg:gap-14'}`}>
 
             {/* Left / Top Column: Clean Portrait */}
-            <div className={`w-full overflow-hidden ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6 self-center py-4 sm:py-6' : 'lg:col-span-5 aspect-[4/4.4] lg:aspect-auto lg:h-145 bg-neutral-200'}`}>
+            <div className={`w-full overflow-hidden ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6 self-center py-4 sm:py-6' : currentLeader.id === 'vice-chairman' ? 'mt-4 self-start lg:col-span-6 lg:mt-6' : 'lg:col-span-5 aspect-[4/4.4] lg:aspect-auto lg:h-145 bg-neutral-200'}`}>
               <img
                 src={displayedPhoto}
                 alt={currentLeader.name}
-                className={currentLeader.id === 'deputy-md' ? 'mx-auto block w-full h-auto lg:w-[95%] lg:aspect-square lg:object-cover lg:object-right' : 'w-full h-full object-cover object-top'}
+                className={currentLeader.id === 'deputy-md' ? 'mx-auto block w-full h-auto lg:w-[95%] lg:aspect-square lg:object-cover lg:object-right' : currentLeader.id === 'vice-chairman' ? 'block h-auto w-full' : 'w-full h-full object-cover object-top'}
               />
             </div>
 
             {/* Right / Bottom Column: Fixed Heading, Scrollable Message Body, Fixed Signature */}
-            <div className={`@container lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3 ${currentLeader.id === 'deputy-md' ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
-              <h2 style={{ fontWeight: 600 }} className={`tracking-normal text-neutral-800 leading-snug mb-4 sm:mb-5 lg:mb-6 shrink-0 ${currentLeader.id === 'co-chairman' ? 'text-balance wrap-break-word text-xl sm:text-3xl lg:text-[36px]' : 'uppercase text-balance text-2xl sm:text-3xl lg:text-[40px]'}`}>
+            <div className={`@container lg:h-145 flex flex-col justify-between p-6 sm:p-8 lg:p-0 lg:py-3 ${currentLeader.id === 'deputy-md' || currentLeader.id === 'vice-chairman' ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
+              <h2 style={{ fontWeight: 600 }} className={`mb-4 shrink-0 text-balance wrap-break-word leading-tight tracking-normal text-green-950 sm:mb-5 lg:mb-6 ${currentLeader.id === 'co-chairman' ? 'text-lg sm:text-[28px] lg:text-[34px]' : currentLeader.id === 'ceo' ? 'text-lg sm:text-[22px] lg:text-[28px]' : 'text-[22px] sm:text-[28px] lg:text-[38px]'}`}>
                 {headingText}
               </h2>
 

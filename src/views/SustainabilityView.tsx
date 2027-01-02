@@ -81,8 +81,8 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
         <div className="space-y-16">
           
           {/* Philosophy Section from Video */}
-          <section className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="bg-white dark:bg-neutral-900 rounded-xl shadow-sm p-5 sm:p-8 lg:p-12 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white dark:bg-neutral-900 rounded-xl w-full shadow-sm p-5 sm:p-8 lg:p-12 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
               <div className="text-center pb-2">
                 <h2 className="text-2xl sm:text-3xl font-bold font-heading text-green-600 dark:text-white">
                   The Balance of Progress
@@ -117,7 +117,7 @@ export const SustainabilityView: React.FC<SustainabilityViewProps> = ({ tab }) =
           </section>
 
           {/* Strategic Objectives (From Video) */}
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
               <h2 className="text-2xl sm:text-3xl font-bold font-heading text-green-600 dark:text-white">
                 Strategic Objectives

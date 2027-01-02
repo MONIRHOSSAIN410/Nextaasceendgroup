@@ -13,6 +13,7 @@ export type PageView =
   | { type: 'contact' };
 
 export interface ProjectData {
+  heroSpecs?: [label: string, value: string][];
   id: string;
   name: string;
   tagline: string;
@@ -38,6 +39,8 @@ export interface ProjectData {
   locationDescription?: string[];
   locationHighlights: string[];
   investmentReasons: string[];
+  investmentBenefits?: string[];
+  generalFacilities?: { title: string; details: string | string[] }[];
   roadNetwork: string[];
   amenities: string[];
   projectFeatures?: string[];

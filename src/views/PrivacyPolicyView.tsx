@@ -384,9 +384,6 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = () => {
 
                 </div>
 
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 italic pt-1">
-                  Requests will be assessed on a case-by-case basis in accordance with relevant legal exemptions.
-                </p>
               </div>
             </section>
 

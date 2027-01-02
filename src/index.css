@@ -2,15 +2,22 @@
 
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
-h1, h2, h3 {
-  font-family: 'Manrope', sans-serif;
+h1, .hero-heading {
+  font-family: "Barlow", var(--font-sans);
+  letter-spacing: -0.06em;
+}
+
+h2, h3 {
+  font-family: var(--font-sans);
 }
 
 :where(h4, h5, h6, .font-heading):lang(en) {
